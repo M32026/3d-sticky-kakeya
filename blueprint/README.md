@@ -69,8 +69,7 @@ anchors for every blueprint declaration. Build logs are kept under
 The first documentation build also processes the imported Mathlib and Lean
 libraries. When its input fingerprint matches a complete cache, subsequent
 builds skip the doc-gen4 Lake invocation, validate the cached documentation,
-and refresh source links to the current commit. This avoids the UnicodeBasic
-input-order bug described in [the CI investigation](notes/ci-docgen-rebuild.md).
+and refresh source links to the current commit.
 After a successful full build, a text-only edit can be previewed with:
 
 ```sh
@@ -202,6 +201,15 @@ python blueprint/scripts/check.py
 ```
 
 The audit establishes declaration existence and axiom dependencies. Comparing a mathematical statement with its Lean type still requires reading both. The manuscript's completion marks are deliberately more conservative than a list of existing declarations.
+
+After `python blueprint/scripts/check.py --lean`, run the Core interface and
+proof dependency audits from the repository root:
+
+```sh
+mkdir -p blueprint/build/core-integration
+lake env lean blueprint/scripts/core_contracts.lean > blueprint/build/core-integration/core-contracts.log
+python blueprint/scripts/check_core_proof.py
+```
 
 ## Expert roadmap and actual Lean dependencies
 
