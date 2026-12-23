@@ -19,7 +19,8 @@ import check
 class DocumentationCacheTests(unittest.TestCase):
     def setUp(self):
         self.enterContext(patch.object(docs, "compatibility_digest", return_value="config"))
-        self.enterContext(patch.object(docs, "stabilize_unicode_order"))
+        self.load_dependencies = self.enterContext(patch.object(docs.subprocess, "run"))
+        self.stabilize_unicode_order = self.enterContext(patch.object(docs, "stabilize_unicode_order"))
 
     def test_changed_environment_discards_database_and_pages_together(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -121,6 +122,7 @@ class DocumentationCacheTests(unittest.TestCase):
                  patch.object(docs, "finish_docs") as finish:
                 docs.build_docs()
                 docs.check_fresh_docs()
+                self.load_dependencies.assert_not_called()
                 run.assert_not_called()
                 finish.assert_called_once_with()
             self.assertEqual(database.read_text(), "cached data")
@@ -164,6 +166,8 @@ class DocumentationCacheTests(unittest.TestCase):
                     # Even a matching stamp cannot reuse an incomplete cache.
                     (build / "api-docs.db").unlink()
                 events = []
+                self.load_dependencies.side_effect = lambda *args, **kwargs: events.append("load dependencies")
+                self.stabilize_unicode_order.side_effect = lambda: events.append("stabilize inputs")
                 with patch.object(docs, "DOC_BUILD", build), patch.object(docs, "STAMP", stamp), \
                      patch.object(docs, "BUILD", build / "logs"), \
                      patch.object(docs, "input_digest", return_value="same"), \
@@ -171,11 +175,15 @@ class DocumentationCacheTests(unittest.TestCase):
                      patch.object(docs, "run_logged", side_effect=lambda *_: events.append("build")) as run, \
                      patch.object(docs, "finish_docs", side_effect=lambda: events.append("validate")):
                     docs.build_docs()
+                self.load_dependencies.assert_called_with(
+                    ["lake", "--no-cache", "-d", "docbuild", "env"],
+                    cwd=docs.ROOT, check=True, stdout=subprocess.DEVNULL,
+                )
                 run.assert_called_once_with(
                     ["lake", "--no-cache", "-d", "docbuild", "build", "Documentation:docs"],
                     build / "logs/docgen.log",
                 )
-                self.assertEqual(events, ["build", "validate"])
+                self.assertEqual(events, ["load dependencies", "stabilize inputs", "build", "validate"])
                 self.assertFalse(stamp.exists())
 
     def test_failed_build_cannot_leave_a_valid_stamp(self):

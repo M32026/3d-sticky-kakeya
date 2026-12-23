@@ -356,10 +356,12 @@ def build_docs() -> None:
     # UnicodeBasic's unsorted C inputs can invalidate Lake's traces on another
     # runner. A complete cache with matching source inputs needs no Lake call.
     if prepare_docs():
+        lake = ["lake", "--no-cache", "-d", "docbuild"]
+        # Load the locked dependencies before editing UnicodeBasic's lakefile.
+        subprocess.run([*lake, "env"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
         stabilize_unicode_order()
         BUILD.mkdir(exist_ok=True)
-        run_logged(["lake", "--no-cache", "-d", "docbuild", "build", "Documentation:docs"],
-                   BUILD / "docgen.log")
+        run_logged([*lake, "build", "Documentation:docs"], BUILD / "docgen.log")
     finish_docs()
 
 
