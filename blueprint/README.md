@@ -399,6 +399,8 @@ After that stage succeeds, Actions saves a new cache before running PDF/HTML
 checks, so a later layout failure does not lose the completed documentation.
 An exact cache hit needs no new cache upload.
 
-To enable publication, choose **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository. Push the commit to `main` or run the **Blueprint** workflow manually. Its deployment target is <https://yu-misaka.github.io/3d-sticky-kakeya/>. The Pages setting and a successful deployment are required before that address is available.
+To enable publication, choose **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository. Push the commit to `main` or run the **Blueprint** workflow manually on `main`. After a successful deployment, **Settings → Pages** shows the published URL.
+
+The blueprint links to the repository named by `GITHUB_REPOSITORY` in Actions, or by the checkout's GitHub `origin` when built locally.
 
 The workflow uses pinned action revisions, a read-only build job, and a separate Pages deployment job. There is no publishing step in the local build command.

@@ -1,6 +1,7 @@
 """Regression checks for documentation cache invalidation and declaration links."""
 
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -16,8 +17,14 @@ import docs
 import check
 
 
+def add_doc_entry(database, slug):
+    url = f"https://github.com/{slug}/blob/{'a' * 40}/docbuild/Documentation.lean"
+    database.execute("INSERT INTO modules VALUES ('Documentation', ?)", (url,))
+
+
 class DocumentationCacheTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.dict(os.environ, GITHUB_REPOSITORY="example/project"))
         self.enterContext(patch.object(docs, "compatibility_digest", return_value="config"))
         self.load_dependencies = self.enterContext(patch.object(docs.subprocess, "run"))
         self.stabilize_unicode_order = self.enterContext(patch.object(docs, "stabilize_unicode_order"))
@@ -61,11 +68,14 @@ class DocumentationCacheTests(unittest.TestCase):
             database_path = build / "api-docs.db"
             with sqlite3.connect(database_path) as database:
                 database.execute("CREATE TABLE modules (name TEXT, source_url TEXT)")
+                add_doc_entry(database, "example/project")
                 database.execute("INSERT INTO modules VALUES ('Mathlib', 'https://example.org/Mathlib.lean')")
+            (build / "docbuild").mkdir()
+            (build / "docbuild/Documentation.lean").touch()
             stamp = build / "blueprint-docs.json"
             stamp.write_text(json.dumps({"inputs": "old", "compatibility": "config"}))
             with patch.object(docs, "DOC_BUILD", build), patch.object(docs, "STAMP", stamp), \
-                 patch.object(docs, "BUILD", build / "logs"), \
+                 patch.object(docs, "ROOT", build), patch.object(docs, "BUILD", build / "logs"), \
                  patch.object(docs, "input_digest", return_value="new"), \
                  patch.object(docs, "check_docbuild_config"), \
                  patch.object(docs, "run_logged") as run, patch.object(docs, "finish_docs") as finish:
@@ -84,7 +94,8 @@ class DocumentationCacheTests(unittest.TestCase):
                              "doc-data/references.json", "doc-data/references.json.trace"):
                 self.assertEqual((build / relative).read_text(), "cached output")
             with sqlite3.connect(database_path) as database:
-                self.assertEqual(database.execute("SELECT name FROM modules").fetchall(), [("Mathlib",)])
+                self.assertEqual(database.execute("SELECT name FROM modules ORDER BY name").fetchall(),
+                                 [("Documentation",), ("Mathlib",)])
 
     def test_legacy_cache_compares_its_revision_configuration(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -114,7 +125,10 @@ class DocumentationCacheTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("cached output")
             database = build / "api-docs.db"
-            database.write_text("cached data")
+            with sqlite3.connect(database) as connection:
+                connection.execute("CREATE TABLE modules (name TEXT, source_url TEXT)")
+                add_doc_entry(connection, "example/project")
+            original = database.read_bytes()
             with patch.object(docs, "DOC_BUILD", build), patch.object(docs, "STAMP", stamp), \
                  patch.object(docs, "input_digest", return_value="same"), \
                  patch.object(docs, "check_docbuild_config"), \
@@ -122,10 +136,13 @@ class DocumentationCacheTests(unittest.TestCase):
                  patch.object(docs, "finish_docs") as finish:
                 docs.build_docs()
                 docs.check_fresh_docs()
+                with patch.dict(os.environ, GITHUB_REPOSITORY="contributor/project"):
+                    with self.assertRaisesRegex(ValueError, "stale"):
+                        docs.check_fresh_docs()
                 self.load_dependencies.assert_not_called()
                 run.assert_not_called()
                 finish.assert_called_once_with()
-            self.assertEqual(database.read_text(), "cached data")
+            self.assertEqual(database.read_bytes(), original)
 
     def test_missing_database_invalidates_otherwise_matching_cache(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -226,8 +243,9 @@ class DocumentationCacheTests(unittest.TestCase):
             page = build / "doc/Example.html"
             page.parent.mkdir()
             old_revision, revision = "a" * 40, "b" * 40
-            source = f'{docs.REPOSITORY}/blob/{old_revision}/Example.lean'
-            page.write_text(f'<div id="Example.result"><a href="{source}">source</a></div>')
+            source = f'https://github.com/example/project/blob/{old_revision}/Example.lean'
+            external = f'https://github.com/contributor/project/blob/{old_revision}/Other.lean'
+            page.write_text(f'<div id="Example.result"><a href="{source}">source</a><a href="{external}">other</a></div>')
             for relative in ("index.html", "Documentation.html", "find/index.html", "find/find.js",
                              "search.html", "search.js", "declaration-data.js", "style.css"):
                 path = page.parent / relative
@@ -259,7 +277,8 @@ class DocumentationCacheTests(unittest.TestCase):
                 run.assert_not_called()
                 validate.assert_called_once_with(records)
             self.assertIn(f"/blob/{revision}/", page.read_text())
-            self.assertNotIn(old_revision, page.read_text())
+            self.assertNotIn(source, page.read_text())
+            self.assertIn(external, page.read_text())
             self.assertIn(f"/blob/{revision}/", index.read_text())
             self.assertEqual(json.loads(stamp.read_text()),
                              {"inputs": "same", "revision": revision, "compatibility": "config"})
@@ -392,6 +411,11 @@ class UnicodeInputOrderTests(unittest.TestCase):
 
 class RemovedModuleTests(unittest.TestCase):
     def test_removed_module_rows_and_markers_are_pruned_with_foreign_keys(self):
+        for slug in ("example/project", "contributor/project"):
+            with self.subTest(slug=slug), patch.dict(os.environ, GITHUB_REPOSITORY=slug):
+                self.check_removed_module(slug)
+
+    def check_removed_module(self, slug):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             build = root / "build"
@@ -408,9 +432,9 @@ class RemovedModuleTests(unittest.TestCase):
                 database.execute("CREATE TABLE declarations (name TEXT, module_name TEXT "
                                  "REFERENCES modules(name) ON DELETE CASCADE)")
                 for module, source in (
-                    ("Example.Removed", f"{docs.REPOSITORY}/blob/{'a' * 40}/Example/Removed.lean"),
-                    ("Example.Present", f"{docs.REPOSITORY}/blob/{'a' * 40}/Example/Present.lean"),
-                    ("Mathlib.Remote", "https://github.com/leanprover-community/mathlib4/blob/old/Remote.lean"),
+                    ("Example.Removed", f"https://github.com/{slug}/blob/{'a' * 40}/Example/Removed.lean"),
+                    ("Example.Present", f"https://github.com/{slug}/blob/{'a' * 40}/Example/Present.lean"),
+                    ("Mathlib.Remote", f"https://github.com/leanprover-community/mathlib4/blob/{'a' * 40}/Remote.lean"),
                 ):
                     database.execute("INSERT INTO modules VALUES (?, ?)", (module, source))
                     database.execute("INSERT INTO declarations VALUES (?, ?)", (module + ".result", module))

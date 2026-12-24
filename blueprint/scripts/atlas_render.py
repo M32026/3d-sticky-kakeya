@@ -40,14 +40,14 @@ STATUS = {
     "unused-constructor": "Constructor · outside root",
     "unmatched": "No primary Lean correspondence",
 }
-def source_url(metadata: dict, revision: str) -> str:
+
+
+def source_url(metadata: dict, repository: str, revision: str) -> str:
     module = metadata["module"]
     if module.startswith("Mathlib."):
         packages = json.loads((ROOT / "lake-manifest.json").read_text())["packages"]
         revision = next(p["rev"] for p in packages if p["name"].strip("«»") == "mathlib")
         repository = "https://github.com/leanprover-community/mathlib4"
-    else:
-        repository = "https://github.com/Yu-Misaka/3d-sticky-kakeya"
     url = f"{repository}/blob/{revision}/{quote(module.replace('.', '/') + '.lean')}"
     return url + (f"#L{metadata['line']}" if metadata.get("line") else "")
 
@@ -301,7 +301,8 @@ def atlas_links(data: dict) -> list[str]:
     return links
 
 
-def page_data(atlas: dict, nodes: dict[str, dict], cards: list[dict], evidence: dict, revision: str) -> dict:
+def page_data(atlas: dict, nodes: dict[str, dict], cards: list[dict], evidence: dict,
+              repository: str, revision: str) -> dict:
     """Everything the atlas page draws: nodes and cards, layouts, connections and witnesses."""
     paths: dict[str, int] = {}
     table: list[list] = []
@@ -362,7 +363,7 @@ def page_data(atlas: dict, nodes: dict[str, dict], cards: list[dict], evidence: 
         located[name] = [modules.setdefault(metadata["module"], len(modules)), metadata.get("line")]
     packages = json.loads((ROOT / "lake-manifest.json").read_text())["packages"]
     return {"format": 2, "root": atlas["root"], "root_node": atlas["root_node"], "counts": atlas["counts"],
-            "repository": "https://github.com/Yu-Misaka/3d-sticky-kakeya", "revision": revision,
+            "repository": repository, "revision": revision,
             "mathlib_revision": next(p["rev"] for p in packages if p["name"].strip("«»") == "mathlib"),
             "views": [{"id": view["id"], "title": view["title"], "description": view["description"],
                        "count": len(view["nodes"])} for view in atlas["views"] if view["id"] != "all"],
@@ -372,7 +373,8 @@ def page_data(atlas: dict, nodes: dict[str, dict], cards: list[dict], evidence: 
             "paths": table, "modules": list(modules), "sources": located}
 
 
-def write_atlas(site: Path, report: dict, paper_nodes: list[dict], paper_html: str) -> None:
+def write_atlas(site: Path, report: dict, paper_nodes: list[dict], paper_html: str,
+                repository: str, revision: str) -> None:
     from jinja2 import Environment, FileSystemLoader, select_autoescape
     from markupsafe import Markup
 
@@ -380,7 +382,6 @@ def write_atlas(site: Path, report: dict, paper_nodes: list[dict], paper_html: s
     environment = Environment(loader=FileSystemLoader(BLUEPRINT / "templates"),
                               autoescape=select_autoescape(["html"]))
     atlas = make_atlas(report, expert, mapping, paper_nodes)
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     atlas["provenance"] = {"expert_sources": expert["sources"], "revision": revision,
         "expert_sha256": hashlib.sha256(EXPERT.read_bytes()).hexdigest(),
         "mapping_sha256": hashlib.sha256(MAPPING.read_bytes()).hexdigest(),
@@ -395,7 +396,8 @@ def write_atlas(site: Path, report: dict, paper_nodes: list[dict], paper_html: s
     paper.statements.update(manuscript_statements(site / "blueprint"))
 
     def source_link(name):
-        return '<a href="' + html.escape(source_url(evidence[name], revision), quote=True) + '"><code>' + html.escape(name) + '</code></a>'
+        url = source_url(evidence[name], repository, revision)
+        return '<a href="' + html.escape(url, quote=True) + '"><code>' + html.escape(name) + '</code></a>'
 
     def path_html(path):
         if not path:
@@ -426,11 +428,11 @@ def write_atlas(site: Path, report: dict, paper_nodes: list[dict], paper_html: s
         for entry in node["versions"]:
             card["versions"].append({**entry, "status_label": STATUS.get(entry["status"], entry["status"]),
                 "role": declaration_role(entry), "doc_url": "../lean/find/#doc/" + quote(entry["name"], safe="."),
-                "source_url": source_url(entry, revision), "path_html": Markup(path_html(entry["path"]))})
+                "source_url": source_url(entry, repository, revision), "path_html": Markup(path_html(entry["path"]))})
         card["heading"] = plain(node_heading(node)[0])
         cards.append(card)
     destination = site / "blueprint"
-    data = page_data(atlas, nodes, cards, evidence, revision)
+    data = page_data(atlas, nodes, cards, evidence, repository, revision)
     (destination / "atlas-view.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     branch_views = [view for view in atlas["views"] if view["id"] != "all"]
     (destination / "lean_dependencies.html").write_text(environment.get_template("atlas.html").render(
@@ -467,7 +469,8 @@ def write_atlas(site: Path, report: dict, paper_nodes: list[dict], paper_html: s
     statuses = atlas["counts"]["node_statuses"]
     tally = [(key, statuses[key]) for key in order if statuses.get(key)]
     (site / "index.html").write_text(environment.get_template("home.html").render(
-        atlas=atlas, counts=atlas["counts"], views=branch_views, status=STATUS, diff_titles=DIFF_TITLE,
+        repository=repository, revision=revision, atlas=atlas, counts=atlas["counts"],
+        views=branch_views, status=STATUS, diff_titles=DIFF_TITLE,
         node_tally=tally, marks={key: Markup(status_mark(key)) for key, _ in tally},
         edge_total=sum(atlas["counts"]["unified_diff"].values()),
         statement={**root, "content": Markup(statement_content(root["content"], "home", root["url"].split("#")[0]))}))

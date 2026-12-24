@@ -18,12 +18,12 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 
 from check import (BUILD, ROOT, check_docbuild_config, check_registry,
                    inspect_content, lean_modules, run_logged, source_digest)
+from projectrepo import repository_url
 
 DOCBUILD = ROOT / "docbuild"
 DOC_BUILD = DOCBUILD / ".lake/build"
 DOCS = DOC_BUILD / "doc"
 STAMP = DOC_BUILD / "blueprint-docs.json"
-REPOSITORY = "https://github.com/Yu-Misaka/3d-sticky-kakeya"
 CONFIG_INPUTS = (
     "lean-toolchain", "lakefile.toml", "lakefile.lean", "lake-manifest.json",
     "docbuild/lean-toolchain", "docbuild/lakefile.toml", "docbuild/lake-manifest.json",
@@ -135,10 +135,18 @@ def compatibility_digest(revision: str | None = None) -> str | None:
 
 
 def cache_complete() -> bool:
-    return all((DOC_BUILD / name).is_file() for name in (
+    if not all((DOC_BUILD / name).is_file() for name in (
         "api-docs.db", "doc-manifest.json", "doc/Documentation.html",
         "doc/declarations/declaration-data.bmp",
-    ))
+    )):
+        return False
+    # Otherwise a checkout that switched remotes could publish the old clone's links.
+    try:
+        with sqlite3.connect(DOC_BUILD / "api-docs.db") as database:
+            row = database.execute("SELECT source_url FROM modules WHERE name = 'Documentation'").fetchone()
+    except sqlite3.DatabaseError:
+        return False
+    return bool(row and isinstance(row[0], str) and row[0].startswith(repository_url() + "/blob/"))
 
 
 def cache_stamp() -> dict:
@@ -202,7 +210,7 @@ def stabilize_unicode_order() -> None:
 
 def prune_removed_modules() -> None:
     """Delete removed project modules before doc-gen4 replaces changed ones."""
-    prefix = REPOSITORY + "/blob/"
+    prefix = repository_url() + "/blob/"
     with sqlite3.connect(DOC_BUILD / "api-docs.db") as database:
         database.execute("PRAGMA foreign_keys = ON")
         modules = database.execute("SELECT name, source_url FROM modules").fetchall()
@@ -326,11 +334,12 @@ def refresh_source_links() -> str:
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     if not re.fullmatch(r"[0-9a-f]{40,64}", revision):
         raise ValueError("Cannot determine the source revision")
-    old_link = re.compile(re.escape(REPOSITORY) + r"/blob/[0-9a-f]{40,64}/")
+    repository = repository_url()
+    old_link = re.compile(re.escape(repository) + r"/blob/[0-9a-f]{40,64}/")
     for pattern in ("**/*.html", "declarations/*.bmp"):
         for path in DOCS.glob(pattern):
             text = path.read_text()
-            updated = old_link.sub(f"{REPOSITORY}/blob/{revision}/", text)
+            updated = old_link.sub(f"{repository}/blob/{revision}/", text)
             if updated != text:
                 path.write_text(updated)
     return revision

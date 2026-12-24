@@ -14,6 +14,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 
+from projectrepo import repository_url
+
 ROOT = Path(__file__).resolve().parents[2]
 BLUEPRINT = ROOT / "blueprint"
 REPORT = BLUEPRINT / "lean-dependencies.json"
@@ -309,12 +311,13 @@ def redirect_page(target: str, title: str) -> str:
 def write_site(site: Path, report: dict, paper_nodes: list[dict]) -> None:
     """Publish the reviewed atlas and its audits."""
     entries = {entry["name"]: entry for entry in report["declarations"]}
+    repository = repository_url()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 
     def source_link(name: str, label: str | None = None) -> str:
         from atlas_render import source_url
         metadata = report["evidence"].get(name, entries.get(name))
-        url = source_url(metadata, revision)
+        url = source_url(metadata, repository, revision)
         caption = html.escape(label) if label else f'<code>{html.escape(name)}</code>'
         return f'<a href="{html.escape(url, quote=True)}">{caption}</a>'
 
@@ -367,7 +370,7 @@ def write_site(site: Path, report: dict, paper_nodes: list[dict]) -> None:
         redirect_page("lean_dependencies.html", "the proof atlas"))
     (site / "blueprint/lean-dependencies.json").write_text(json.dumps(report, ensure_ascii=False) + "\n")
     from atlas_render import write_atlas
-    write_atlas(site, report, paper_nodes, text)
+    write_atlas(site, report, paper_nodes, text, repository, revision)
     # The atlas has read plasTeX's statements; now give the manuscript the site's design.
     from manuscript import restyle_manuscript
     converted = restyle_manuscript(site / "blueprint")
