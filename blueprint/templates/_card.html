@@ -1,0 +1,36 @@
+{# One node card, as printed on atlas-cards.html; the atlas shows the same content from atlas-view.json. #}
+{% macro card_body(card) -%}
+            <div class="cardtop"><span class="group g-{{ card.group }}">{{ card.group_name }} <span class="origin">{{ card.origin }}</span></span><code>{{ card.id }}</code></div>
+            <h3>{{ card.paper }}</h3><p class="subtitle">{{ card.title }}</p>
+            {% if card.source %}<p class="source">Expert source: {{ card.source }}</p>{% endif %}
+            <p class="status {{ card.status }}">{{ card.status_label }}</p>
+            {% for statement in card.statements %}
+            <section class="mathematical-statement">
+              <h4>Reviewed manuscript · {{ statement.heading }}</h4>
+              {{ statement.content }}
+              <p class="statement-link"><a href="{{ statement.url }}">Read the statement and proof outline</a></p>
+            </section>
+            {% endfor %}
+            <aside class="correspondence-remark" aria-label="Correspondence Remark">
+              <h4>Remark · mathematical and Lean correspondence</h4><p>{{ card.remark }}</p>
+              {% if card.remark_links %}<p class="remark-links">Related Remarks: {% for link in card.remark_links %}<a href="{{ link.url }}">{{ link.label.removeprefix('rem:') }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+            </aside>
+            {% if card.expert %}<details class="expert-formulation"><summary>Compare the original expert formulation</summary>{{ card.expert_statement_html }}<p class="mini muted">This is source material for comparison. The expert's Lean blocks were pseudocode; only the declarations below were audited.</p></details>{% endif %}
+            {% if card.versions %}
+            <details class="lean-versions"><summary>{{ card.versions|length }} actual Lean {{ 'version' if card.versions|length == 1 else 'versions' }} · types, usage and source</summary>
+              {% for version in card.versions %}
+              <section class="lean-version">
+                <p><span class="status {{ version.status }}">{{ version.status_label }}</span> <span class="mini">{{ version.kind }}{% if version.name == card.primary %} · graph anchor{% else %} · related version{% endif %}</span></p>
+                <a href="{{ version.doc_url }}"><code>{{ version.name }}</code></a>
+                {% if version.role == 'interface' %}<p class="mini">This declaration defines a proposition. Referencing it does not construct a proof of it.</p>{% elif version.role == 'constructor' %}<p class="mini">This constructor requires its fields as arguments; its existence does not supply those arguments.</p>{% elif version.role == 'proof' %}<p class="mini">The proof establishes its own Lean type, including every hypothesis shown there. The correspondence Remark records differences from the expert statement.</p>{% endif %}
+                <pre><code>{{ version.name }} : {{ version.expanded_type or version.type }}{% if version.definition %}
+:= {{ version.definition }}{% endif %}</code></pre>
+                {% if version.expanded_type and version.expanded_type != version.type %}<p class="mini muted">The named statement head is unfolded from the compiled type so that its hypotheses are visible.</p>{% endif %}
+                <div class="jump"><a href="{{ version.doc_url }}">Lean declaration</a><a href="{{ version.source_url }}">Source</a></div>
+                {{ version.path_html }}
+              </section>
+              {% endfor %}
+            </details>
+            {% else %}<p class="mini muted">No independently identified Lean declaration is assigned to this operation. Its connections remain visible in the roadmap layer.</p>{% endif %}
+            <div class="jump card-links"><a href="lean_dependencies.html#node-{{ card.id }}">Open in the proof atlas</a><a href="atlas-audit.html#expert-connections">Compare recorded connections</a></div>
+{%- endmacro %}

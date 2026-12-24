@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Which Lean version of each manuscript result the compiled sticky Kakeya proof uses.">
+  <title>Sticky Kakeya · Lean versions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body class="doc">
+{{SITEBAR}}
+<main class="doc-main versions">
+  <p class="kicker">Theorem 5.2 · Evidence</p>
+  <h1>Which Lean version of each result is used?</h1>
+  <p class="lead">Root: <code>{{ROOT}}</code>. {{COUNTS}}</p>
+  <nav class="doc-toc" aria-label="Related pages"><a href="atlas-audit.html">Roadmap evidence</a><a href="atlas-cards.html">All node cards</a><a href="../lean/Documentation.html">Lean documentation</a></nav>
+  <section class="doc-section">
+    <p>The middle column records the manuscript's manual proof mark. The last column is computed from Lean and treats each declaration version separately. A used type or proposition-valued definition is not counted as a proof. “Not used” refers only to this root's stored dependency closure.</p>
+    <details><summary>How the dependencies are computed</summary>
+    <p>References in declaration types, proof bodies, private helpers and inductive data are followed. Unlinked helpers are folded into edges and redundant edges are removed for readability. The <a href="lean_dependencies.html">proof atlas</a> shows every reached blueprint-linked declaration in its whole-proof graph with every frame open, and shows the witness of each arrow when you select it. Lean and Mathlib are library boundaries; explicitly linked Mathlib declarations are terminal nodes.</p>
+    <p>These are references in the stored proof term, not a claim of minimal logical necessity. Type annotations, unused let bindings and arguments passed to a theorem still count. A reached theorem does not by itself establish equivalence to every informal formulation.</p></details>
+    <label class="visually-hidden" for="filter">Filter by paper label, Lean name or usage</label>
+    <input class="find" id="filter" type="search" placeholder="Filter by paper label, Lean name or usage, for example: marstrand, not used" autocomplete="off">
+    <div class="table-wrap"><table>
+      <thead><tr><th>Blueprint node</th><th>Paper proof mark</th><th>Lean declarations and witnesses</th></tr></thead>
+      <tbody>{{ROWS}}</tbody>
+    </table></div>
+    <p><a href="lean-dependencies.json">Download the audited graph and witness data</a>. Source checkout: <code>{{SHA}}</code>.</p>
+  </section>
+</main>
+<script>
+  document.getElementById('filter').addEventListener('input', event => {
+    const query = event.target.value.toLowerCase();
+    document.querySelectorAll('tbody tr').forEach(row => {
+      row.hidden = !row.textContent.toLowerCase().includes(query);
+    });
+  });
+</script>
+</body></html>

@@ -1,0 +1,22 @@
+{% from "_card.html" import card_body %}{% from "_sitebar.html" import sitebar, head %}<!doctype html>
+<html lang="en">
+<head>
+  {{ head("Sticky Kakeya · All atlas node cards", "Every node card of the sticky Kakeya proof atlas on one page, for reading, searching and printing.") }}
+  <link rel="stylesheet" href="../assets/pages.css">
+  {% include "_mathjax.html" %}
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+  {{ sitebar("atlas") }}
+  <main class="doc-main narrow">
+    <p class="kicker">Proof atlas · node cards</p>
+    <h1>All {{ cards|length }} atlas node cards</h1>
+    <p class="lead">The cards shown beside the <a href="lean_dependencies.html">proof atlas</a>, in its order, on one page. Use the browser's search, or print this page.</p>
+    <div class="cards">
+    {% for card in cards %}
+    <article class="nodecard" id="node-{{ card.id }}">{{ card_body(card) }}</article>
+    {% endfor %}
+    </div>
+  </main>
+</body>
+</html>

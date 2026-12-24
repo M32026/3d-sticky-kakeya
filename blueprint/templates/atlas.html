@@ -1,0 +1,90 @@
+{% from "_sitebar.html" import sitebar, head %}<!doctype html>
+<html lang="en">
+<head>
+  {{ head("Sticky Kakeya · Proof atlas", "The expert's sticky Kakeya roadmap compared with the compiled Lean proof, with witnessed dependencies and statement differences.") }}
+  <link rel="stylesheet" href="../assets/atlas.css">
+  {% include "_mathjax.html" %}
+  <script>
+    // The atlas typesets each panel itself once MathJax is ready.
+    window.MathJax.startup = {typeset: false, ready() {
+      MathJax.startup.defaultReady();
+      MathJax.startup.promise.then(() => window.atlasMathReady && window.atlasMathReady());
+    }};
+  </script>
+  <script defer src="../assets/atlas.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body class="app">
+  {{ sitebar("atlas", search=True) }}
+  <main class="atlas" id="atlas" data-root-node="{{ atlas.root_node }}">
+    <nav class="rail" aria-label="Atlas views">
+      <p class="rail-label">Branches of the roadmap</p>
+      <ol class="views" id="view-list">
+        {% for view in views %}<li><button class="vbtn" data-view="{{ view.id }}"><span class="num">{{ loop.index }}</span><span>{{ view.title }}</span><span class="cnt">{{ view.nodes|length }}</span></button></li>
+        {% endfor %}
+      </ol>
+      <p class="rail-label">Complete graph</p>
+      <button class="vbtn whole" data-view="all"><span class="num"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/><path d="M7 4.5h4.5V9M9 11.5H4.5V7"/></svg></span><span>Whole proof</span><span class="cnt">{{ atlas.nodes|length }}</span></button>
+      <p class="rail-note">Switch between the expert roadmap and the Lean proof without moving the nodes. Arrows point from prerequisites to results. Node marks always show Lean status. <a href="atlas-audit.html">Compare the evidence</a></p>
+    </nav>
+    <div class="canvas" id="canvas-wrap">
+      <svg id="canvas" aria-label="Dependency graph" role="application">
+        <defs id="markers"></defs>
+        <g id="world"><g id="l-clusters"></g><g id="l-edges"></g><g id="l-nodes"></g></g>
+      </svg>
+      <p class="loading" id="loading" role="status">Loading the atlas…</p>
+      <div class="ov ov-top">
+        <div class="vt-block panel">
+          <label class="visually-hidden" for="view-select">Atlas view</label>
+          <select id="view-select" class="mobile-only">
+            {% for view in views %}<option value="{{ view.id }}">{{ loop.index }}. {{ view.title }}</option>{% endfor %}
+            <option value="all">Whole proof</option>
+          </select>
+          <h1 id="view-title" class="desk-title">Proof atlas</h1>
+          <p id="view-desc"></p>
+        </div>
+        <div class="connection-control panel" role="group" aria-label="Connection source">
+          <span>Connections</span>
+          <button class="seg" data-layer="roadmap" aria-pressed="true">Roadmap</button>
+          <button class="seg" data-layer="lean" aria-pressed="false">Lean</button>
+          <span id="layer-status" class="visually-hidden" role="status" aria-live="polite"></span>
+        </div>
+        <div class="frames panel" id="frames" hidden></div>
+      </div>
+      <div class="ov ov-zoom panel" role="group" aria-label="Zoom">
+        <button class="zbtn" data-zoom="out" aria-label="Zoom out">−</button>
+        <output id="zoom-level">100%</output>
+        <button class="zbtn" data-zoom="in" aria-label="Zoom in">+</button>
+        <span class="zsep"></span>
+        <button class="zbtn txt" data-zoom="fit">Fit</button>
+        <button class="zbtn txt insp-open" data-insp="show">Details</button>
+      </div>
+      <div class="ov ov-legend panel" id="legend">
+        <div class="lg-head"><b>Arrow legend</b><button id="lg-min" aria-expanded="true">Hide</button></div>
+        <ul class="lg-list" id="lg-list"></ul>
+        <div class="lg-nodes" id="lg-nodes"></div>
+      </div>
+      <canvas id="minimap" class="ov ov-mini" hidden aria-label="Overview map"></canvas>
+      <p class="ov ov-hint">Drag to pan · ⌘/Ctrl + scroll to zoom · / to search</p>
+    </div>
+    <aside class="inspector" id="inspector" data-sheet="peek" aria-label="Details">
+      <div class="insp-resize" id="insp-resize" role="separator" aria-orientation="vertical" aria-controls="inspector" aria-label="Resize the details panel" title="Drag to resize · double-click to reset" tabindex="0"></div>
+      <div class="sheet-handle"><button id="sheet-toggle" aria-label="Resize the details sheet"></button></div>
+      <div class="insp-body" id="insp-body"></div>
+    </aside>
+  </main>
+  <dialog id="palette" aria-label="Search nodes">
+    <div class="pal-in"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+      <input id="pal-input" type="search" placeholder="Paper number, ID, title or Lean name. For example: 6.3, Frostman" autocomplete="off" spellcheck="false" role="combobox" aria-controls="pal-list" aria-expanded="true" aria-label="Search nodes"></div>
+    <ol id="pal-list" role="listbox" aria-label="Matching nodes"></ol>
+    <p class="pal-foot">↑ ↓ to choose · Enter to open in the atlas · Esc to close</p>
+  </dialog>
+  <noscript>
+    <section class="noscript">
+      <h1>Proof atlas</h1>
+      <p>The interactive atlas needs JavaScript. Every node card is also on <a href="atlas-cards.html">one page</a>, and every roadmap connection with its evidence is on <a href="atlas-audit.html">the evidence page</a>.</p>
+      <ol>{% for node in atlas.nodes %}<li id="node-{{ node.id }}"><a href="atlas-cards.html#node-{{ node.id }}">{{ node.paper if node.expert else node.title }}</a> <code>{{ node.id }}</code></li>{% endfor %}</ol>
+    </section>
+  </noscript>
+</body>
+</html>

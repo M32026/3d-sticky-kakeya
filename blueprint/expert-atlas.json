@@ -1,0 +1,4207 @@
+{
+  "format": 1,
+  "description": "Expert mathematical roadmap; all original Lean blocks are uncompiled pseudocode and are intentionally excluded.",
+  "sources": [
+    {
+      "file": "wz2_theorem_5_2_dependency_atlas.html",
+      "sha256": "e47ba2d63ef072511f5d24b99238e2bf0a6b3288a6c6cce4f9bdcab462c7c64f"
+    },
+    {
+      "file": "wz2_theorem_5_2_dependency_atlas.tex",
+      "sha256": "be2c56c869f125de5a757613c9640c6bd6584c7195779c97c604468331835920"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "W2CWA",
+      "group": "setup",
+      "html_line": 1427,
+      "origin": "WZ2",
+      "paper": "WZ2 Definition 2.5",
+      "title": "Normalized convex-containment count",
+      "source": "WZ2 PDF p. 8",
+      "statement": "A finite multi-family $\\mathcal S$ satisfies the convex Wolff axiom with error $A$ if\n\\[\\#\\{S\\in\\mathcal S:S\\subset W\\}\\le A|W|\\#\\mathcal S\\quad(W\\text{ convex}).\\]\nFor a tube family this implies $\\#\\mathcal T\\gtrsim A^{-1}\\delta^{-2}$ by testing $W=T$.\nNo upper bound $\\#\\mathcal T\\lesssim\\delta^{-2}$ is imposed.",
+      "note": "Interface note. The normalization is by the whole family cardinality. It differs from the traditional cardinality-normalized Wolff axiom. Tube volumes and the bounded ambient chart are kept explicit.",
+      "graph_heading": "WZ2 Def. 2.5",
+      "graph_summary": "Normalized convex-containment count",
+      "tex_line": 1334
+    },
+    {
+      "id": "W2Unit",
+      "group": "setup",
+      "html_line": 1670,
+      "origin": "WZ2",
+      "paper": "WZ2 Definition 2.8 / Sec. 6.1",
+      "title": "Geometric and shaded unit rescaling",
+      "source": "WZ2 PDF pp. 8, 38; WZ1 Definition 3.2",
+      "statement": "For a convex parent $U$, map its circumscribed John ellipsoid to the unit ball by $\\phi_U$.\nFor structural tube arguments use the compatible shaded rescaling from WZ2 Section 6.1: rotate the parent axis to $e_3$, dilate transverse coordinates by $\\rho^{-1}$, and re-cubulate at $\\delta/\\rho$.\nThe two choices differ by bounded normalizations; in dimension three the volume Jacobian is comparable to $\\rho^{-2}$.",
+      "graph_heading": "WZ2 Def. 2.8 / Sec. 6.1",
+      "graph_summary": "Geometric and shaded unit rescaling",
+      "tex_line": 1352
+    },
+    {
+      "id": "W2MW",
+      "group": "setup",
+      "html_line": 2062,
+      "origin": "WZ2",
+      "paper": "WZ2 Definition 2.12",
+      "title": "Convex Wolff axioms at every scale",
+      "source": "WZ2 PDF p. 9",
+      "statement": "The tubes are essentially distinct. For every $\\rho_0\\in[\\delta,1]$, there are $\\rho\\in[\\rho_0,A\\rho_0)$ and $\\rho$-tubes $\\mathcal T_\\rho$ such that:\n(i) $\\mathcal T_\\rho$ is an $A$-uniform partitioning cover of $\\mathcal T$;\n(ii) for each parent, the unit-rescaled child family satisfies the convex Wolff axiom with error $A$.\nThis is the root hypothesis; neither a direction-separated cover nor self-similar child counts is stipulated.",
+      "graph_heading": "WZ2 Def. 2.12",
+      "graph_summary": "Convex Wolff axioms at every scale",
+      "tex_line": 1370
+    },
+    {
+      "id": "W2L2_13",
+      "group": "setup",
+      "html_line": 2445,
+      "origin": "WZ2",
+      "paper": "WZ2 Lemma 2.13",
+      "title": "Coarse and fine multi-scale inheritance",
+      "source": "WZ2 PDF pp. 9-10",
+      "statement": "If $\\mathcal T$ satisfies the multi-scale convex Wolff axiom with error $A$, then for every $\\rho_0\\in[\\delta,1]$ one can choose $\\rho\\in[\\rho_0,A\\rho_0]$ and a $\\rho$-cover whose coarse family and every unit-rescaled child family satisfy the same multi-scale condition with error $O(A)$.\nPartitioning forces the child-incidence clusters at successive scales to form a nested tree.",
+      "graph_heading": "WZ2 Lemma 2.13",
+      "graph_summary": "Coarse and fine multi-scale inheritance",
+      "tex_line": 1390
+    },
+    {
+      "id": "W2Sigma",
+      "group": "setup",
+      "html_line": 2793,
+      "origin": "WZ2",
+      "paper": "WZ2 Section 6.2",
+      "title": "The counterexample deficit sigma_CW",
+      "source": "WZ2 PDF p. 38",
+      "statement": "Let $\\mathsf{Bad}(s)$ mean: for every $\\eta,\\delta_0>0$, some $0<\\delta\\le\\delta_0$ has multi-scale convex Wolff error $\\delta^{-\\eta}$, shading density $\\delta^\\eta$, and $|E_C|\\le\\delta^s$.\nDefine $\\sigma=\\sigma_{\\rm CW}=\\sup(\\{0\\}\\cup\\{s>0:\\mathsf{Bad}(s)\\})$.\nFailure of Theorem 5.2 gives $\\sigma>0$. This is a new deficit for a different admissible class, not WZ1's $\\sigma_3$.",
+      "graph_heading": "WZ2 Section 6.2",
+      "graph_summary": "Deficit sigma_CW",
+      "tex_line": 1406
+    },
+    {
+      "id": "W2D6_1",
+      "group": "setup",
+      "html_line": 3106,
+      "origin": "WZ2",
+      "paper": "WZ2 Definition 6.1",
+      "title": "Definition of epsilon-CW-extremal",
+      "source": "WZ2 PDF p. 39",
+      "statement": "Write $E_C=\\bigcup_TY(T)$ and $\\sigma=\\sigma_{\\rm CW}$. The pair $C=(\\mathcal T,Y)_\\delta$ is \\emph{$\\varepsilon$-CW-extremal} precisely when\n\\[\\begin{aligned}\n&\\mathcal T\\text{ satisfies multi-scale convex Wolff with error }\\delta^{-\\varepsilon},\\\\\n&\\sum_T|Y(T)|\\ge\\delta^\\varepsilon\\sum_T|T|,\\\\\n&|E_C|\\le\\delta^{\\sigma-\\varepsilon}.\n\\end{aligned}\\]\nThis is WZ2 Definition 6.1, where it is called $\\varepsilon$-extremal. The added CW label distinguishes it from WZ1's different extremal class.",
+      "note": "Interface note. All epsilon-CW-extremal labels in this atlas refer to these three conditions. The shading density is an average relative to total tube volume; it is not a requirement on every individual tube.",
+      "graph_heading": "WZ2 Definition 6.1",
+      "graph_summary": "epsilon-CW-extremal",
+      "tex_line": 1424
+    },
+    {
+      "id": "W2Exists",
+      "group": "setup",
+      "html_line": 3459,
+      "origin": "WZ2",
+      "paper": "WZ2 Section 6.2 / WZ1 Lem. 3.1",
+      "title": "Extremizers exist at arbitrarily small scales",
+      "source": "WZ2 paragraph after Definition 6.1, PDF p. 39",
+      "statement": "In the contradiction regime $\\sigma>0$, for every $\\varepsilon,\\delta_0>0$ there is an $\\varepsilon$-extremal pair at some $0<\\delta\\le\\delta_0$.\nChoose a bad exponent greater than $\\sigma-\\varepsilon$ and use the defining arbitrarily-small-scale witness.\nThe scale is existential, not prescribed.",
+      "graph_heading": "WZ2 6.2 / WZ1 3.1",
+      "graph_summary": "Extremizers exist",
+      "tex_line": 1445
+    },
+    {
+      "id": "W2P6_2",
+      "group": "setup",
+      "html_line": 3717,
+      "origin": "WZ2",
+      "paper": "WZ2 Proposition 6.2",
+      "title": "Balanced extremal coarse and fine families",
+      "source": "WZ2 PDF pp. 39-40; replaces WZ1 Proposition 3.2",
+      "statement": "For every $\\varepsilon>0$ choose $\\eta,\\delta_0>0$.\nIf $C$ is $\\eta$-extremal and $\\delta^{1-\\varepsilon}\\le\\rho\\le\\delta^\\varepsilon$, there are a refinement $C'$ and a balanced $\\rho$-cover $D$ such that $D$ and each unit-rescaled child family are $\\varepsilon$-extremal.\nFor every point $p$,\n\\[\\begin{split}\\#\\mathcal T_D(p)&\\le\\rho^{2-\\sigma-\\varepsilon}\\#\\mathcal T_D,\\\\\n\\#\\mathcal T_{C'}[U](p)&\\le(\\delta/\\rho)^{2-\\sigma-\\varepsilon}\\#\\mathcal T_{C'}[U].\\end{split}\\]\nThe fine/coarse product comparison also supplies matching lower multiplicity estimates with a reserved small loss.",
+      "graph_heading": "WZ2 Prop. 6.2",
+      "graph_summary": "Balanced extremal coarse and fine families",
+      "tex_line": 1461
+    },
+    {
+      "id": "L3_3",
+      "group": "setup",
+      "html_line": 4123,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 3.3 / CW",
+      "title": "Local rescaling and multiplicity control",
+      "source": "WZ1 Lemma 3.3, pp. 13-14; normalized CW form in the proof of WZ2 Proposition 6.2",
+      "statement": "For an admissible unit-rescaled child family at mesh $s=\\delta/\\rho$, apply the WZ2 deficit lower-envelope estimate to its constant-multiplicity refinement.\nSince its total shading mass is at most $O(s^2\\#\\mathcal T_{\\rm child})$ and its union has volume at least $s^{\\sigma+\\varepsilon}$, its multiplicity obeys\n\\[\\mu_{\\rm fine}\\lesssim s^{2-\\sigma-\\varepsilon}\\#\\mathcal T_{\\rm child}.\\]\nThe rescaled family must satisfy the multi-scale convex Wolff condition and retain the stipulated density; Lemma 2.13 and cover rebuilding supply these hypotheses.",
+      "note": "Interface note. This is the transferred proof interface, not the literal WZ1 formula (rho/delta)^(sigma_n+epsilon). WZ2 may have many more than delta^(-2) tubes, so the normalized tube count must remain visible.",
+      "graph_heading": "WZ1 Lemma 3.3 / CW",
+      "graph_summary": "Local rescaling and multiplicity control",
+      "tex_line": 1484
+    },
+    {
+      "id": "L3_4",
+      "group": "setup",
+      "html_line": 4602,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 3.4 / CW",
+      "title": "Robust transversality",
+      "source": "WZ1 Lemma 3.4, pp. 17-18; WZ2 Proposition 6.2 supplies its CW input",
+      "statement": "For every small $\\theta>0$, a sufficiently CW-extremal configuration admits a refinement with robust angular transversality.\nIn normalized counting form, at every shaded point $p$ and unit vector $v$,\n\\[\\#\\{T\\in\\mathcal T(p):\\angle(v,\\operatorname{dir}T)<\\delta^\\theta\\}\n\\lesssim\\delta^{2-\\sigma+\\theta\\sigma/2}\\#\\mathcal T.\\]\nUse a partitioning $\\delta^\\theta$-cover and the fine multiplicity bound from Proposition 6.2; the participating tubes occupy $O(1)$ parents.",
+      "note": "Interface note. Constants and the small margin are absorbed by the eta/theta hierarchy. This angular-incidence conclusion does not say that the full tube family has separated directions.",
+      "graph_heading": "WZ1 Lemma 3.4 / CW",
+      "graph_summary": "Robust transversality",
+      "tex_line": 1504
+    },
+    {
+      "id": "L3_5",
+      "group": "setup",
+      "html_line": 5006,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 3.5 / CW",
+      "title": "Mild anisotropic rescaling preserves extremality",
+      "source": "WZ1 Lemma 3.5, p. 18; CW transfer used by WZ2 Sections 6.3-6.4",
+      "statement": "Restrict a CW-extremal configuration to a prism retaining a stipulated small-power fraction of its shading mass.\nTransport by a translation and diagonal dilation with all singular values between $\\delta^\\eta$ and $\\delta^{-\\eta}$.\nAfter re-cubulation, removal of bounded multiplicities and rebuilding the cover witnesses, the transported family is $\\varepsilon$-CW-extremal at a comparable power scale $\\delta\\le s\\le\\delta^{1-O(\\eta)}$.\nThe density and convex-containment errors incur $\\delta^{-O(\\eta)}$ losses.",
+      "note": "Interface note. The old absolute mass threshold and automatic sticky-subfamily observation are replaced by density relative to total tube volume and explicit multi-scale cover reconstruction. This is the transport interface implicit in the author-endorsed WZ2 transfer, not a new independent black-box theorem.",
+      "graph_heading": "WZ1 Lemma 3.5 / CW",
+      "graph_summary": "Mild anisotropic rescaling preserves extremality",
+      "tex_line": 1526
+    },
+    {
+      "id": "W2Zero",
+      "group": "setup",
+      "html_line": 5461,
+      "origin": "WZ2",
+      "paper": "WZ2 Section 6.5: contradiction",
+      "title": "The multi-scale convex Wolff deficit is zero",
+      "source": "WZ2 PDF pp. 43-44",
+      "statement": "If $\\sigma>0$, apply the lower bound with exponent $\\sigma/4$.\nChoose the small-image construction with loss $\\kappa<\\sigma/4$ and $\\kappa$ smaller than the lower-bound admissibility threshold.\nAt arbitrarily small mesh the same pair obeys\n$\\delta^{\\sigma/4}\\le |X_f(C)|\\lesssim\\delta^{\\sigma-\\kappa}$,\nwhich is impossible. Therefore $\\sigma_{\\rm CW}=0$.",
+      "graph_heading": "WZ2 contradiction",
+      "graph_summary": "sigma_CW = 0",
+      "tex_line": 1546
+    },
+    {
+      "id": "W2T5_2",
+      "group": "setup",
+      "html_line": 5773,
+      "origin": "WZ2",
+      "paper": "WZ2 Theorem 5.2",
+      "title": "Discrete union estimate for multi-scale convex Wolff tubes",
+      "source": "WZ2 PDF p. 35; proof in Sections 6-7",
+      "statement": "For every $\\varepsilon>0$ there exist $\\eta,\\delta_0>0$ such that for every $0<\\delta\\le\\delta_0$:\nif $\\mathcal T$ satisfies the convex Wolff axioms at every scale with error $\\delta^{-\\eta}$ and $Y$ is $\\delta^\\eta$-dense, then\n\\[\\left|\\bigcup_{T\\in\\mathcal T}Y(T)\\right|\\ge\\delta^\\varepsilon.\\]\nThis is the sole root theorem. No Hausdorff/Assouad-dimension deduction is part of the graph.",
+      "graph_heading": "WZ2 Theorem 5.2",
+      "graph_summary": "Multi-scale CW union",
+      "tex_line": 1566
+    },
+    {
+      "id": "Dplane",
+      "group": "plane",
+      "html_line": 6089,
+      "origin": "WZ2",
+      "paper": "WZ2 Section 6.1: plane map",
+      "title": "Plane map",
+      "source": "WZ2 Section 6.1, PDF p. 38; WZ1 Definition 4.1",
+      "statement": "A plane map $V:E_C\\to S^2$ satisfies $|\\operatorname{dir}(T)\\cdot V(x)|\\le\\delta$ for every shaded incidence $x\\in Y(T)$.\nThe normal determines the plane $V(x)^\\perp$. For Lipschitz statements, use a consistently oriented normal on the selected chart, or retain a projective-plane metric.",
+      "note": "Interface note. Changing the sign of a normal does not change its plane. An implementation should state explicitly which orientation convention is used when taking |V(p)-V(q)|.",
+      "graph_heading": "WZ2 Section 6.1: plane map",
+      "graph_summary": "Plane map",
+      "tex_line": 1587
+    },
+    {
+      "id": "T4_2",
+      "group": "plane",
+      "html_line": 6369,
+      "origin": "WZ1",
+      "paper": "WZ1 Theorem 4.2",
+      "title": "Endpoint multilinear Kakeya input",
+      "source": "WZ1: (4.2), p. 19; [1], version in [8]",
+      "statement": "For a finite family of $\\delta$-tubes in $\\mathbb R^3$ with unit directions $v_T$,\n\\[\n\\int_{\\mathbb R^3}\\left(\\sum_{T_1,T_2,T_3}\n1_{T_1}1_{T_2}1_{T_3}\\,|\\det(v_{T_1},v_{T_2},v_{T_3})|\\right)^{1/2}\n\\lesssim(\\delta^2\\#\\mathcal T)^{3/2}.\n\\]\nThe implicit constant is absolute in the normalized tube geometry.",
+      "note": "Interface note. This theorem is an imported analytic black box. The determinant is the volume of the parallelepiped, despite the source's descriptive word 'area'.",
+      "graph_heading": "WZ1 Thm. 4.2",
+      "graph_summary": "Endpoint multilinear Kakeya input",
+      "tex_line": 1604
+    },
+    {
+      "id": "L4_3",
+      "group": "plane",
+      "html_line": 6625,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 4.3 / CW",
+      "title": "Weak planiness",
+      "source": "WZ1: (4.3), pp. 19-20; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "There are $\\eta,\\delta_0>0$ such that every $\\eta$-CW-extremal configuration in $\\mathbb R^3$ at $0<\\delta\\le\\delta_0$ has a refinement $C'$ and a unit-normal map $V$ with\n$|V(x)\\cdot\\operatorname{dir}(T)|\\le\\delta^{\\sigma/2}$ for all shaded incidences of $C'$.\nHere $\\sigma=\\sigma_{\\rm CW}$ is the WZ2 deficit.",
+      "note": "Interface note. CW transfer check: retain W=delta^2 #T in the multilinear bound and mu approximately delta^(-sigma) W. The factors W^(3/2) cancel in the broad-set estimate. Robust angular incidence bounds are supplied by the CW version of Lemma 3.4. Shading selection retains a fixed incidence fraction; no absolute upper tube count is used.",
+      "graph_heading": "WZ1 Lemma 4.3 / CW",
+      "graph_summary": "Weak planiness",
+      "tex_line": 1626
+    },
+    {
+      "id": "L4_4",
+      "group": "plane",
+      "html_line": 6886,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 4.4 / CW",
+      "title": "Coarsen weak planiness to a plane map",
+      "source": "WZ1: (4.10), pp. 20-21; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "For each $\\varepsilon>0$, sufficiently extremal $C$ and $\\rho\\in[\\delta^{1-\\varepsilon},\\delta^\\varepsilon]$ with $|V(x)\\cdot\\operatorname{dir}T|\\le\\rho/2$ admit a refinement $C'$ and an $\\varepsilon$-extremal $\\rho$-cover $D$ with plane map $\\widetilde V$.\nThe map $\\widetilde V$ is constant on $\\rho$-cubes and equals some original value $V(p_Q)$ in each occupied cube.",
+      "note": "Interface note. CW transfer check: with child count k and parent count N_rho, #T approximately k N_rho. The associated-parent fraction is bounded below by mu_delta/(mu_fine mu_coarse), a small-power quantity by Proposition 6.2. Pullback uses the parent/cube incidence-mass balance built during its proof. Direction comparison then gives rho/2+rho/2.",
+      "graph_heading": "WZ1 Lemma 4.4 / CW",
+      "graph_summary": "Coarsen weak planiness to a plane map",
+      "tex_line": 1646
+    },
+    {
+      "id": "L4_5",
+      "group": "plane",
+      "html_line": 7170,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 4.5 / CW",
+      "title": "Small oscillation on a fixed cube scale",
+      "source": "WZ1: pp. 21-22; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "For every $\\varepsilon>0$, sufficiently extremal $C$ with plane map $V$ and middle scale $\\rho$ has an $\\varepsilon$-CW-extremal subcollection $C'$ such that\n$|V(p)-V(q)|\\le\\rho$ whenever $p,q\\in E_{C'}$ lie in a common $\\rho$-cube.",
+      "note": "Interface note. CW transfer check: transverse fine pairs number approximately mu_delta^2. Dividing by mu_fine^2 and comparing with mu_coarse^2 leaves (mu_delta/(mu_fine mu_coarse))^2; the tube counts cancel. A fixed transverse parent pair determines a normal up to sign. Cap pigeonholing absorbs the small angular loss while retaining incidence mass.",
+      "graph_heading": "WZ1 Lemma 4.5 / CW",
+      "graph_summary": "Small oscillation on a fixed cube scale",
+      "tex_line": 1665
+    },
+    {
+      "id": "C4_6",
+      "group": "plane",
+      "html_line": 7393,
+      "origin": "WZ1",
+      "paper": "WZ1 Corollary 4.6 / CW",
+      "title": "Small oscillation for nearby points",
+      "source": "WZ1: p. 22; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "Under the same hypotheses, an $\\varepsilon$-CW-extremal subcollection satisfies\n$|p-q|\\le\\rho\\Longrightarrow |V(p)-V(q)|\\le2\\rho$ on its union.\nThe proof discards a constant fraction of coarse cubes to enforce separation.",
+      "note": "Interface note. CW transfer check: colour the coarse cubes and retain the colour carrying the largest incidence mass. This is a fixed-factor shading restriction. Keep the underlying tube family, including tubes with empty shading, so its multi-scale CW property is unchanged.",
+      "graph_heading": "WZ1 Cor. 4.6 / CW",
+      "graph_summary": "Small oscillation for nearby points",
+      "tex_line": 1683
+    },
+    {
+      "id": "L4_7",
+      "group": "plane",
+      "html_line": 7624,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 4.7 / CW",
+      "title": "Iterate to a Lipschitz plane map",
+      "source": "WZ1: pp. 22-23; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "A sufficiently CW-extremal configuration whose plane map $V$ is constant on $\\delta$-cubes has an $\\varepsilon$-CW-extremal subcollection on which $V$ is $\\delta^{-\\varepsilon}$-Lipschitz.\nThis iterates Corollary 4.6 at finitely many power scales.",
+      "note": "Interface note. CW transfer check: only finitely many power scales delta^(j/N) are used. Their mass-retention exponents add; choose their sum below the final density budget. The geometric interpolation gives Lip(V) at most 2 delta^(-1/N). Tube counts do not enter this interpolation.",
+      "graph_heading": "WZ1 Lemma 4.7 / CW",
+      "graph_summary": "Iterate to a Lipschitz plane map",
+      "tex_line": 1702
+    },
+    {
+      "id": "L4_8",
+      "group": "plane",
+      "html_line": 7861,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 4.8 / CW",
+      "title": "Existence of Lipschitz plane data",
+      "source": "WZ1: p. 23; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "For every $\\varepsilon,\\delta_0>0$, some $0<\\delta\\le\\delta_0$ admits an $\\varepsilon$-CW-extremal configuration with a $\\delta^{-\\varepsilon}$-Lipschitz plane map.\nAssemble extremizer existence, weak planiness, coarsening and Lipschitz refinement, using WZ2 Proposition 6.2 throughout.",
+      "note": "Interface note. CW transfer check: use extremizer existence from WZ2 Section 6.2, weak planiness, and Proposition 6.2 at a coarse mesh comparable to delta^(sigma/2). Apply the finite Lipschitz refinement and rename the resulting mesh. Sigma is sigma_CW throughout.",
+      "graph_heading": "WZ1 Lemma 4.8 / CW",
+      "graph_summary": "Existence of Lipschitz plane data",
+      "tex_line": 1720
+    },
+    {
+      "id": "DAD",
+      "group": "grains",
+      "html_line": 8127,
+      "origin": "WZ2",
+      "paper": "WZ2 Section 6.1: ADset",
+      "title": "Upper AD covering condition",
+      "source": "WZ2 Section 6.1, PDF p. 38; WZ1 Definition 4.2",
+      "statement": "For $E\\subset\\mathbb R$, the condition $(\\delta,\\alpha,A)_1$-ADset means\n$\\mathcal E_\\rho(E\\cap I)\\le A(r/\\rho)^\\alpha$ for every $\\rho\\ge\\delta$ and interval $I$ of length $r\\ge\\rho$.\nOnly an upper covering bound is required. It passes to arbitrary subsets.\nThe higher-dimensional ball version from WZ1 is used within its Section 8 projection argument.",
+      "note": "Interface note. This is the convention recalled in WZ2, not two-sided classical AD regularity. Keep it distinct from normalized Frostman sets and absolute Katz-Tao sets.",
+      "graph_heading": "WZ2 Section 6.1: ADset",
+      "graph_summary": "Upper AD covering condition",
+      "tex_line": 1738
+    },
+    {
+      "id": "L4_9",
+      "group": "grains",
+      "html_line": 8449,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 4.9 / CW",
+      "title": "Grain count in tau-cubes",
+      "source": "WZ1: (4.15), pp. 23-25; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "For sufficiently CW-extremal $C$ with a $\\delta^{-\\eta}$-Lipschitz plane map, $\\rho\\in[\\delta^{1-\\varepsilon},\\delta^\\varepsilon]$ and $\\tau\\in[\\rho^{1-\\varepsilon},\\rho^{1/2}]$, an $\\varepsilon$-CW-extremal subcollection $C'$ satisfies\n$\\mathcal E_\\rho(V(Q)\\cdot(E_{C'}\\cap Q))\\le\\rho^{-\\varepsilon}(\\tau/\\rho)^{1-\\sigma}$\nfor every $\\tau$-cube $Q$. Here $V(Q)$ is evaluated at its centre using the chosen extension.",
+      "note": "Interface note. The proof's Córdoba-type L2 estimate is elementary tube-intersection geometry and Cauchy-Schwarz. It is not a separate imported Córdoba theorem. CW transfer check: balanced union volumes give |E_rho intersection Q_tau| approximately tau^3 |E_rho|/|E_tau|, hence at most a small loss times rho^sigma tau^(3-sigma). The elementary Córdoba argument fills each grain to a small-power fraction of rho tau^2. Their quotient is (tau/rho)^(1-sigma). Robust transverse companions replace any direction-separation inference.",
+      "graph_heading": "WZ1 Lemma 4.9 / CW",
+      "graph_summary": "Grain count in tau-cubes",
+      "tex_line": 1758
+    },
+    {
+      "id": "L4_10",
+      "group": "grains",
+      "html_line": 8764,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 4.10 / CW",
+      "title": "Grain count in thin prisms",
+      "source": "WZ1: (4.20), pp. 26-28; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "Under the same scale and plane-map hypotheses, an $\\varepsilon$-CW-extremal subcollection satisfies:\nfor every $\\rho^{1/2}$-cube $Q$, put $F_Q=V(Q)\\cdot(E_{C'}\\cap Q)$.\nFor each interval $J$ of length $\\tau$,\n$\\mathcal E_\\rho(J\\cap F_Q)\\le\\rho^{-\\varepsilon}(\\tau/\\rho)^{1-\\sigma}$.\nThis is a localized interval bound, stronger than only counting the entire projection.",
+      "note": "Interface note. CW transfer check: for R=sqrt(rho), the balanced volume per R-cube is approximately rho^((sigma+3)/2). A grain has volume rho^2. Use the Fubini line bound |L intersection E_Q| at least a constant times |E_Q|/rho, then popular grains hit by L retain a small-power fraction of E_Q. Coarse restrictions pull back through parent/cube incidence-mass balance.",
+      "graph_heading": "WZ1 Lemma 4.10 / CW",
+      "graph_summary": "Grain count in thin prisms",
+      "tex_line": 1779
+    },
+    {
+      "id": "L4_11",
+      "group": "grains",
+      "html_line": 9099,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 4.11 / CW",
+      "title": "Fixed-mesh spacing at one grain scale",
+      "source": "WZ1: pp. 28-29; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "For sufficiently extremal $C$ with a Lipschitz plane map and a middle scale $\\rho$, an $\\varepsilon$-CW-extremal subcollection $C'$ satisfies, for each $\\rho^{1/2}$-cube $Q$ and each interval $J$ with $|J|\\ge\\rho$,\n\\[\\mathcal E_\\rho\\!\\left(J\\cap V(Q)\\cdot(E_{C'}\\cap Q)\\right)\n\\le\\delta^{-\\varepsilon}(|J|/\\rho)^{1-\\sigma}.\\]\nThis is a fixed covering-mesh estimate. Iterate in the covering mesh, as in Lemma 4.12, before asserting the full ADset condition.",
+      "note": "Interface note. Checked interface: iteration in the interval-length parameter gives the displayed fixed-covering-mesh estimate. It alone does not imply an ADset bound at every larger covering mesh. This card is intentionally narrowed to the bound used by Lemma 4.12; that subsequent mesh iteration supplies the full AD conclusion. CW transfer uses shading-mass budgets and Proposition 6.2.",
+      "graph_heading": "WZ1 Lemma 4.11 / CW",
+      "graph_summary": "Fixed-mesh spacing at one grain scale",
+      "tex_line": 1802
+    },
+    {
+      "id": "L4_12",
+      "group": "grains",
+      "html_line": 9489,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 4.12 / CW",
+      "title": "AD spacing at every grain scale",
+      "source": "WZ1: (4.29), pp. 29-30; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "For sufficiently extremal $C$ with a $\\delta^{-\\eta}$-Lipschitz plane map, an $\\varepsilon$-CW-extremal subcollection satisfies:\n$V(p)\\cdot(E_{C'}\\cap B(p,\\rho^{1/2}))$ is a $(\\rho,1-\\sigma,\\delta^{-\\varepsilon})_1$-ADset for all $\\rho\\in[\\delta,1]$ and all centres $p$.\nIterate Lemma 4.11 over $\\rho$, then compare intervening scales. First obtain the fixed-mesh bound for every $r$. For $r\\ge\\rho$, use $B(p,\\sqrt\\rho)\\subset B(p,\\sqrt r)$ to control the $r$-covering number of the smaller projected grain; this supplies all covering meshes in the AD definition.",
+      "note": "Interface note. Plane values outside the union need an explicit extension or a harmless centre-selection convention. The original exposition suppresses this domain bookkeeping. CW transfer check: iterate the fixed-mesh output of Lemma 4.11 in the grain mesh and interpolate intervening power scales. Once the fixed-mesh bound holds at every r, B(p,sqrt(rho)) is contained in B(p,sqrt(r)) for r>=rho, giving the full ADset condition. Extend the plane values or fix centre witnesses explicitly. All selections retain controlled shading mass.",
+      "graph_heading": "WZ1 Lemma 4.12 / CW",
+      "graph_summary": "AD spacing at every grain scale",
+      "tex_line": 1824
+    },
+    {
+      "id": "W2P6_3",
+      "group": "grains",
+      "html_line": 9968,
+      "origin": "WZ2",
+      "paper": "WZ2 Proposition 6.3",
+      "title": "Global and local grains with Lipschitz data",
+      "source": "WZ2 PDF p. 40; transferred WZ1 Proposition 4.1",
+      "statement": "For every $\\varepsilon,\\delta_0>0$, some $\\varepsilon$-extremal pair at $0<\\delta\\le\\delta_0$ has:\n(1) a $1$-Lipschitz $f:[-1,1]\\to\\mathbb R$ with each fixed-$z$ image $\\{x+f(z)y:(x,y,z)\\in E_C\\}$ an $(\\delta,1-\\sigma,\\delta^{-\\varepsilon})_1$-ADset;\n(2) a $1$-Lipschitz plane map $V$ with $V(p)\\cdot(E_C\\cap B(p,\\sqrt\\rho))$ an $(\\rho,1-\\sigma,\\delta^{-\\varepsilon})_1$-ADset for all $p$ and $\\rho\\in[\\delta,1]$.",
+      "note": "Interface note. The entire WZ1 Section 4 proof is expanded in the plane and grain views. Proposition 6.2 replaces Proposition 3.2; numerical multiplicities are normalized by cardinality.",
+      "graph_heading": "WZ2 Prop. 6.3",
+      "graph_summary": "Global and local grains with Lipschitz data",
+      "tex_line": 1845
+    },
+    {
+      "id": "Dtrap",
+      "group": "regularity",
+      "html_line": 10283,
+      "origin": "WZ1",
+      "paper": "WZ1 Definition 5.1",
+      "title": "Vertical trapezoids and parents",
+      "source": "WZ1: p. 40",
+      "statement": "A vertical trapezoid is $R=\\{(z,t):z\\in J,\\ |t-L(z)|\\le s\\}$, with affine centre line $L$.\nIts length is $|J|$, height is $s$, and slope is the slope of $L$.\nAcross scales, a parent relation means geometric containment of the child trapezoid in the unique parent.",
+      "graph_heading": "WZ1 Def. 5.1",
+      "graph_summary": "Vertical trapezoids and parents",
+      "tex_line": 1863
+    },
+    {
+      "id": "Iadgap",
+      "group": "regularity",
+      "html_line": 10566,
+      "origin": "API",
+      "paper": "AD exponent gap",
+      "title": "Why the expansion alternative is impossible",
+      "source": "WZ1: Proof of Lemma 5.3, p. 37; discussion p. 5",
+      "statement": "If $A$ is an $(r_0,1-\\sigma,C)$-ADset, then for $\\rho\\ge r_0$ and $R=|I|/\\rho$,\n$\\mathcal E_\\rho(A\\cap I)\\le C R^{1-\\sigma}$.\nAn expansion lower bound $\\mathcal E_\\rho(A\\cap I)\\ge R^{1-\\varepsilon}$ forces $R^{\\sigma-\\varepsilon}\\le C$.\nChoose $\\varepsilon<\\sigma$ and make the permitted interval-to-scale ratio exceed this threshold.",
+      "note": "Interface note. The direct proof is an exponent comparison. The introduction attributes a related observation to [12, Proposition 6.13]; that citation is not invoked as a separate black box in the written proof of Lemma 5.3.",
+      "graph_heading": "AD exponent gap",
+      "graph_summary": "Why the expansion alternative is impossible",
+      "tex_line": 1885
+    },
+    {
+      "id": "T5_2",
+      "group": "regularity",
+      "html_line": 10831,
+      "origin": "WZ1",
+      "paper": "WZ1 Theorem 5.2",
+      "title": "Dot-product expansion or orthogonal lines",
+      "source": "WZ1: (5.1)-(5.2), p. 32; proof Section 8",
+      "statement": "For every $\\varepsilon>0$, choose $\\eta,\\delta_0>0$.\nFor $(\\delta,1,\\delta^{-\\eta})$-ADsets $F,G\\subset[0,1]^2$, either\n(A) an affine line $\\ell$ and the orthogonal line $\\ell^\\perp$ through the origin have\n$\\mathcal E_\\delta(F\\cap N_\\delta\\ell),\\mathcal E_\\delta(G\\cap N_\\delta\\ell^\\perp)\\ge\\delta^{\\varepsilon-1}$; or\n(B) for every $H\\subset F\\times G\\times G$ with $\\mathcal E_\\delta(H)\\ge\\delta^{\\eta-3}$, some $\\rho\\ge\\delta$ and interval $I$, $|I|\\ge\\delta^{-\\eta}\\rho$, satisfy\n$\\mathcal E_\\rho(I\\cap\\{a\\cdot(b_1-b_2):(a,b_1,b_2)\\in H\\})\\ge(|I|/\\rho)^{1-\\varepsilon}$.",
+      "note": "Interface note. The second alternative is universal in H. It is not the weaker assertion that a specially selected H expands.",
+      "graph_heading": "WZ1 Thm. 5.2",
+      "graph_summary": "Dot-product expansion or orthogonal lines",
+      "tex_line": 1905
+    },
+    {
+      "id": "L5_3",
+      "group": "regularity",
+      "html_line": 11201,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 5.3",
+      "title": "Local linearity from the two grain structures",
+      "source": "WZ1: (5.3)-(5.4), pp. 33-38; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "For suitable $\\eta,\\rho_0$, let $I$ have length $\\rho^{1/2}$, $Z\\subset I$, and let $f:I\\to[0,1]$ and $V:E\\to S^2$ be $1$-Lipschitz.\nAssume $E\\subset[-1,1]^2\\times Z$ is a $\\rho$-cube union lying in a $\\rho^{1/2}$-neighbourhood of a line with direction $(-f(z_*),1,0)$, and $|E|\\ge\\rho^{1+\\sigma/2+\\eta}$.\nAssume $|V\\cdot e_3|\\le1/2$, the global slice images are $(\\rho,1-\\sigma,\\rho^{-\\eta})_1$-ADsets, and\n$|V(p)\\cdot(E\\cap B(p,\\rho^{1/2}))|\\le\\rho^{(1+\\sigma)/2-\\eta}$.\nThen an affine function $L:I\\to[0,1]$ and $Z_{\\rm lin}\\subset Z$ satisfy\n$|Z_{\\rm lin}|\\ge\\rho^{1/2+\\varepsilon}$ and $|f(z)-L(z)|\\le\\rho$ on $Z_{\\rm lin}$.",
+      "note": "Interface note. LocalLinearityHyp is exactly the preceding hypothesis list. The proof encodes closed grain paths as dot products, applies Theorem 5.2, and rules out expansion by the AD exponent gap.",
+      "graph_heading": "WZ1 Lemma 5.3",
+      "graph_summary": "Local linearity from the two grain structures",
+      "tex_line": 1929
+    },
+    {
+      "id": "L5_4",
+      "group": "regularity",
+      "html_line": 11680,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 5.4 / CW",
+      "title": "Piecewise linear approximation at one scale",
+      "source": "WZ1: pp. 38-39; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "For a sufficiently CW-extremal configuration with the two grain properties of Proposition 4.1 and middle scale $\\rho$, there are an $\\varepsilon$-CW-extremal subcollection $C'$ and a $2$-Lipschitz function $L$.\nThe function $L$ is affine on each interval $[k\\rho^{1/2},(k+1)\\rho^{1/2}]$ and satisfies\n$|f(z)-L(z)|\\le\\rho$ for $z\\in\\pi_z(E_{C'})$.",
+      "note": "Interface note. CW transfer check: heavy parent/cube incidences give vertical support of length at least a small-power fraction of rho, so averaging the fine global AD counts transfers them to the coarse shading. Balanced R=sqrt(rho) cubes have volume approximately rho^((sigma+3)/2); a popular fine rectangle meets approximately R^(-1) such cubes, producing the rho^(1+sigma/2) region required by Lemma 5.3. Work on popular heights before converting height retention into shading mass.",
+      "graph_heading": "WZ1 Lemma 5.4 / CW",
+      "graph_summary": "Piecewise linear approximation at one scale",
+      "tex_line": 1953
+    },
+    {
+      "id": "L5_5",
+      "group": "regularity",
+      "html_line": 12023,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 5.5 / CW",
+      "title": "Compatible approximations at many scales",
+      "source": "WZ1: pp. 39-40; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "For $\\varepsilon>0$ and integer $N\\ge1$, let $\\rho_j=\\delta^{j/N}$.\nA sufficiently CW-extremal configuration with Proposition 4.1 data has an $\\varepsilon$-CW-extremal subcollection and functions $L_j$, each $2$-Lipschitz and affine on intervals of length $\\rho_j^{1/2}$, with $|f-L_j|\\le\\rho_j$ on $D=\\pi_z(E_{C'})$.\nThe subsequent refinement on p.~40 also ensures each occupied interval has $|I\\cap D|\\ge4^{-N}\\delta^\\varepsilon |I|$, and occupied intervals are non-adjacent at each scale.",
+      "note": "Interface note. The popularity and separation conclusions are the explicit unnumbered refinement after Lemma 5.5; Corollary 5.6 uses this strengthened version. The approximation is only on D, not on the whole interval. CW transfer check: finite-scale mass losses multiply, so their exponents add. For a discarded vertical set of length beta, the incidence mass is at most a constant times delta^2 #T beta; dividing by M=lambda delta^2 #T cancels #T. Choose beta below the current density. At the finest mesh use the identity cover; do not invoke a middle-scale statement at its excluded endpoint. Approximation remains only on the retained set D.",
+      "graph_heading": "WZ1 Lemma 5.5 / CW",
+      "graph_summary": "Compatible approximations at many scales",
+      "tex_line": 1974
+    },
+    {
+      "id": "C5_6",
+      "group": "regularity",
+      "html_line": 12459,
+      "origin": "WZ1",
+      "paper": "WZ1 Corollary 5.6 / CW",
+      "title": "A nested trapezoid tree for the slope graph",
+      "source": "WZ1: pp. 40-41; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "With the hypotheses of Lemma 5.5, a suitable $\\varepsilon$-CW-extremal subcollection has trapezoid families $\\mathcal R_j$ with $\\rho_j=\\delta^{j/N}$:\nslopes lie in $[-2,2]$; height is $\\rho_j$; lengths lie in $[\\rho_j^{1/2+\\varepsilon},\\rho_j^{1/2}]$; horizontal projections are $\\rho_j^{1/2}$-separated; every child has a unique containing parent; and $\\operatorname{graph}(f|_D)\\subset\\bigcup_{R\\in\\mathcal R_N}R$.",
+      "note": "Interface note. CW transfer check: affine interpolation extends |L_j-L_(j-1)|<=rho_j+rho_(j-1) from D to the relevant convex hull. Choose the popularity exponent much smaller than epsilon/N to obtain the claimed trapezoid length. Fixed height margins give nesting. The construction depends on the retained function graph and mass budget, not an absolute tube normalization.",
+      "graph_heading": "WZ1 Cor. 5.6 / CW",
+      "graph_summary": "A nested trapezoid tree for the slope graph",
+      "tex_line": 1994
+    },
+    {
+      "id": "L5_8",
+      "group": "regularity",
+      "html_line": 12806,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 5.8",
+      "title": "Smooth extension of an affine segment",
+      "source": "WZ1: pp. 41-42; CW configuration transfer: WZ2 Sections 6.2-6.3",
+      "statement": "For $x_1<x_2$, $a>0$ and the segment from $(x_1,y_1)$ to $(x_2,y_2)$, there is a $C^2$ function $G:\\mathbb R\\to\\mathbb R$ whose graph contains that segment and which vanishes outside $[x_1-a,x_2+a]$.\nWith $h=|y_1|+|y_2|$ and $s=(y_2-y_1)/(x_2-x_1)$,\n$|G'|\\lesssim h/a+|s|$ and $|G''|\\lesssim h/a^2+|s|/a$.",
+      "graph_heading": "WZ1 Lemma 5.8",
+      "graph_summary": "Smooth extension of an affine segment",
+      "tex_line": 2013
+    },
+    {
+      "id": "P5_7",
+      "group": "regularity",
+      "html_line": 13090,
+      "origin": "WZ1",
+      "paper": "WZ1 Proposition 5.7",
+      "title": "A trapezoid tree produces a C2 approximation",
+      "source": "WZ1: pp. 41-43",
+      "statement": "Let $N\\ge2$ and $\\eta>0$. Suppose the trapezoid families satisfy the same bounds and nesting as Corollary 5.6, with $\\eta$ in place of $\\varepsilon$, and $\\operatorname{graph}(f|_D)$ lies in the last-level union.\nThen some $C^2$ function $g$ satisfies $|f-g|\\le\\delta$ on $D$,\n$|g''|\\lesssim\\delta^{-1/N-2\\eta}$, and for $x\\in\\pi_z(R)$ with $R\\in\\mathcal R_j$,\n$|g'(x)-\\operatorname{slope}(R)|\\lesssim\\rho_j/\\rho_{j+1}^{1/2+\\eta}$.",
+      "note": "Interface note. The source labels the proof 'Proof of Lemma 5.7', but the numbered statement is Proposition 5.7. The derivative comparison uses j<N; at the last level the tail of the patch sum is zero. The sketch preserves the printed [0,1] domain of the displayed second-derivative bound.",
+      "graph_heading": "WZ1 Prop. 5.7",
+      "graph_summary": "A trapezoid tree produces a C2 approximation",
+      "tex_line": 2033
+    },
+    {
+      "id": "W2P6_4",
+      "group": "regularity",
+      "html_line": 13440,
+      "origin": "WZ2",
+      "paper": "WZ2 Proposition 6.4",
+      "title": "Global grains with a C2 slope",
+      "source": "WZ2 PDF p. 40; transferred WZ1 Proposition 5.1",
+      "statement": "For every $\\varepsilon,\\delta_0>0$, an $\\varepsilon$-extremal pair at some $0<\\delta\\le\\delta_0$ has global grains with $\\|f\\|_{C^2([-1,1])}\\le1$ and retains the same local grains with a $1$-Lipschitz plane map.\nThe WZ1 Section 5 construction uses its Section 8 dot-product projection theorem; that entire internal branch remains in this atlas.",
+      "graph_heading": "WZ2 Prop. 6.4",
+      "graph_summary": "Global grains with a C2 slope",
+      "tex_line": 2055
+    },
+    {
+      "id": "L6_2",
+      "group": "slope",
+      "html_line": 13765,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 6.2",
+      "title": "A thin projection forces near orthogonality",
+      "source": "WZ1: (6.1)-(6.4), p. 44",
+      "statement": "Let $0\\le\\alpha<1$, $\\delta\\le\\rho\\le1$, and let $U$ be a length-$\\rho^{1/2}$ segment of a $\\delta$-tube $T$.\nIf $F\\subset U$, $|F|\\ge\\delta^\\varepsilon|U|$, and $v\\cdot F$ is a $(\\rho,\\alpha,\\delta^{-\\varepsilon})_1$-ADset for a unit $v$, then\n$|v\\cdot\\operatorname{dir}T|\\lesssim\\delta^{-2\\varepsilon/(1-\\alpha)}\\rho^{1/2}$.",
+      "graph_heading": "WZ1 Lemma 6.2",
+      "graph_summary": "A thin projection forces near orthogonality",
+      "tex_line": 2072
+    },
+    {
+      "id": "W1SlabPrep",
+      "group": "slope",
+      "html_line": 13982,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 6.3: Steps 1-3",
+      "title": "Popular grains in a thin horizontal slab",
+      "source": "WZ1 pp. 44-46; summarized by WZ2 PDF pp. 41-42",
+      "statement": "Assume $|J|=\\sqrt\\rho$ and that $f'$ is small at a point of the popular slab.\nAfter normalizing $f(0)=0$, bounded $f''$ gives $|f|\\lesssim\\rho$ on $J$.\nRefine to a set $F_2$ with dense global grains, select a popular $y$-slice, and cover its $(x,z)$-projection by $\\lesssim\\delta^{-O(\\eta)}\\rho^{-1/2+\\sigma/2}$ squares $S$ of side $\\sqrt\\rho$.\nFor $P_S=S\\times\\mathbb R_y$ the projection $(F_2\\cap P_S)\\cdot\\widetilde V(p_S)$ is a $(\\rho,1-\\sigma,\\delta^{-O(\\eta)})_1$-ADset, where $\\widetilde V=(V_x,0,V_z)$ has norm bounded below.",
+      "note": "Interface note. A grouped unnumbered construction inside the old lemma, not a second invocation of its direction-separated conclusion. The local and global grain hypotheses are outputs from WZ2 Proposition 6.4.",
+      "graph_heading": "WZ1 6.3: Steps 1-3",
+      "graph_summary": "Popular parallel slabs",
+      "tex_line": 2092
+    },
+    {
+      "id": "W2SlabCount",
+      "group": "slope",
+      "html_line": 14405,
+      "origin": "WZ2",
+      "paper": "WZ2 Lemma 6.6: new Step 4",
+      "title": "Convex Wolff contradicts a popular thin slab",
+      "source": "WZ2 equations (6.8)-(6.10), PDF pp. 42-43",
+      "statement": "The popular-square argument gives a family $\\mathcal T_S$ with\n$\\#\\mathcal T_S\\gtrsim\\delta^{O(\\eta)}\\rho^{(1-\\sigma)/2}\\#\\mathcal T$.\nWZ1 Lemma 6.2 makes its directions nearly orthogonal to $\\widetilde V(p_S)$; since all tubes meet $P_S$, their full tubes lie in one slab $\\Sigma_S$ of thickness $\\delta^{-O(\\eta)}\\sqrt\\rho$.\nConvex Wolff gives $\\#\\mathcal T_S\\lesssim\\delta^{-O(\\eta)}\\sqrt\\rho\\#\\mathcal T$.\nThus $\\rho^{-\\sigma/2}\\lesssim\\delta^{-O(\\eta)}$, impossible when $\\sqrt\\rho=|J|\\le\\delta^\\varepsilon$ and $\\eta\\ll\\varepsilon\\sigma$.",
+      "note": "Interface note. This replaces the parallel-direction pigeonhole contradiction in WZ1. It uses a normalized convex slab count, so the common factor #T cancels; no separated directions or upper tube cardinality is used.",
+      "graph_heading": "WZ2 6.6: Step 4",
+      "graph_summary": "Convex slab count",
+      "tex_line": 2109
+    },
+    {
+      "id": "W2L6_6",
+      "group": "slope",
+      "html_line": 14775,
+      "origin": "WZ2",
+      "paper": "WZ2 Lemma 6.6",
+      "title": "The slope cannot be flat on a popular slab",
+      "source": "WZ2 PDF pp. 41-43; replaces WZ1 Lemma 6.3",
+      "statement": "Let $C,f,V$ satisfy Proposition 6.4 with loss $\\eta$. Let $\\delta^{1/2}\\le|J|\\le\\delta^\\varepsilon$.\nAssume $\\sum_T|Y(T)\\cap(\\mathbb R^2\\times J)|\\ge\\delta^\\eta|J|$ and that the shaded union in this slab is covered by at most $\\delta^{-\\eta}|J|^{-2+\\sigma}$ cubes of side $|J|$.\nFor sufficiently small $\\eta,\\delta_0$ one has $|f'(z)|\\ge|J|$ for every $z\\in J$.",
+      "graph_heading": "WZ2 Lemma 6.6",
+      "graph_summary": "The slope cannot be flat on a popular slab",
+      "tex_line": 2129
+    },
+    {
+      "id": "L6_4",
+      "group": "slope",
+      "html_line": 15069,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 6.4 / CW",
+      "title": "A thick slab with comparable nonzero derivative",
+      "source": "WZ1 Lemma 6.4, pp. 47-48; WZ2 proof of Proposition 6.5 uses Lemma 6.6 instead of WZ1 Lemma 6.3",
+      "statement": "For every $\\varepsilon,\\delta_0>0$, some $0<\\delta\\le\\delta_0$ admits a configuration satisfying Proposition 5.1 and with all shadings in $[-1,1]^2\\times[0,\\delta^\\varepsilon]$.\nThere is $m\\ge\\delta^\\varepsilon$ such that $m\\le|f'(z)|\\le2m$ on $[0,\\delta^\\varepsilon]$.",
+      "note": "Interface note. Remove the initial direction-separated subcollection selection in the WZ1 proof. The popular slab is selected using the normalized coarse counts from WZ2 Proposition 6.2, and nonflatness is supplied by WZ2 Lemma 6.6. No direction selection node survives.",
+      "graph_heading": "WZ1 Lemma 6.4 / CW",
+      "graph_summary": "A thick slab with comparable nonzero",
+      "tex_line": 2147
+    },
+    {
+      "id": "W2P6_5",
+      "group": "slope",
+      "html_line": 15296,
+      "origin": "WZ2",
+      "paper": "WZ2 Proposition 6.5, part 1 double-prime",
+      "title": "Nonsingular C2 global grains",
+      "source": "WZ2 PDF pp. 41, 43; assembly from WZ1 Proposition 6.1",
+      "statement": "For every $\\varepsilon,\\delta_0>0$, an $\\varepsilon$-extremal pair at some $0<\\delta\\le\\delta_0$ has global grains for a $C^2$ slope satisfying\n\\[1\\le|f'(z)|\\le2,\\qquad |f''(z)|\\le1/100\\quad(-1\\le z\\le1).\\]\nThe local grains and $1$-Lipschitz plane map are retained.\nUse the transferred comparable-slope slab lemma, WZ2 Lemma 6.6 and mild anisotropic normalization.",
+      "graph_heading": "WZ2 Prop. 6.5 (1'')",
+      "graph_summary": "Nonsingular C2 slope",
+      "tex_line": 2166
+    },
+    {
+      "id": "W2L6_7",
+      "group": "slope",
+      "html_line": 15635,
+      "origin": "WZ2",
+      "paper": "WZ2 Lemma 6.7: small-image interface",
+      "title": "Extremality produces a small twisted image",
+      "source": "WZ2 PDF p. 43, equation (6.11); WZ1 Corollary 6.5 ancestry",
+      "statement": "For every small loss $\\varepsilon>0$ and cutoff $\\delta_0>0$, obtain a convex-Wolff family with error $\\delta^{-\\varepsilon}$, shading density $\\delta^\\varepsilon$, and a nonsingular slope such that\n\\[|X_f(C)|\\lesssim\\delta^{\\sigma-\\varepsilon},\\qquad\nX_f(C)=\\bigcup_T\\pi_f(Y(T)).\\]\nIndeed, the global AD slice bound gives $\\mathcal E_\\delta(X_f(C)\\cap\\{z=t\\})\\le\\delta^{-\\varepsilon}\\delta^{-(1-\\sigma)}$; multiply by $O(\\delta)$ and integrate in $t$.",
+      "note": "Interface note. Equation (6.11) in the supplied WZ2 PDF prints sigma+epsilon. The direct consequence of the displayed AD bound is sigma-epsilon (with harmless constant losses). This weaker, explicitly derived statement is sufficient for the contradiction and is the one used in all three roadmap formats.",
+      "graph_heading": "WZ2 Lemma 6.7",
+      "graph_summary": "Small twisted image",
+      "tex_line": 2188
+    },
+    {
+      "id": "Dtwist",
+      "group": "slope",
+      "html_line": 15971,
+      "origin": "WZ1",
+      "paper": "WZ1 Def. 6.1 / WZ2 Sec. 6.5",
+      "title": "Twisted projection",
+      "source": "WZ1 p. 48; WZ2 PDF p. 43",
+      "statement": "For a slope function $f$, set $\\pi_f(x,y,z)=(x+yf(z),z)$.\nFor a line $(a,b,0)+t(c,d,1)$, its image has graph\n$t\\mapsto a+ct+(b+dt)f(t)$.\nGlobal AD slice bounds and Fubini give $|\\pi_f(E_C)|\\lesssim\\delta^{\\sigma-\\varepsilon}$ for the configuration from Proposition 6.1, after the usual exponent allowance.",
+      "note": "Interface note. The coordinate literal is schematic for EuclideanSpace; a real implementation wraps the vector literal in the appropriate WithLp constructor.",
+      "graph_heading": "WZ1 Def. 6.1 / WZ2 Sec. 6.5",
+      "graph_summary": "Twisted projection",
+      "tex_line": 2208
+    },
+    {
+      "id": "W2TW",
+      "group": "cinematic",
+      "html_line": 16285,
+      "origin": "WZ2",
+      "paper": "WZ2 Section 7: Tube Wolff",
+      "title": "The weaker radius-squared tube count",
+      "source": "WZ2 PDF p. 44",
+      "statement": "The Tube Wolff axiom with error $A$ requires\n$\\#\\mathcal T[U_r]\\le Ar^2\\#\\mathcal T$ for every $r$-tube $U_r$, $\\delta\\le r\\le1$.\nConvex Wolff implies this condition by testing a convex tube of volume $O(r^2)$.\nSection 7 needs only this weaker condition; it does not assume multi-scale convex Wolff.",
+      "graph_heading": "WZ2 Section 7: Tube Wolff",
+      "graph_summary": "The weaker radius-squared tube count",
+      "tex_line": 2231
+    },
+    {
+      "id": "W2DKT",
+      "group": "cinematic",
+      "html_line": 16573,
+      "origin": "WZ2",
+      "paper": "WZ2 Definition 7.2",
+      "title": "Absolute Katz-Tao entropy bound",
+      "source": "WZ2 PDF p. 44",
+      "statement": "A bounded nonempty set is $(\\delta,s,C)$-Katz-Tao if\n\\[\\mathcal E_\\delta(A\\cap B(x,r))\\le C(r/\\delta)^s,\\qquad\\delta\\le r\\le1.\\]\nThis is an absolute count, not a normalized fraction of $\\mathcal E_\\delta(A)$.\nFor $s\\le1$ it implies the one-dimensional absolute ball condition required by the cinematic maximal theorem, after parameter/jet metric comparison.",
+      "note": "Interface note. The supplied PDF displays (delta/r)^s in Definition 7.2. The counting arguments, Lemma 7.11 and the standard Katz-Tao convention require (r/delta)^s. The atlas displays that corrected ratio and records the source discrepancy here.",
+      "graph_heading": "WZ2 Def. 7.2",
+      "graph_summary": "Absolute Katz-Tao entropy bound",
+      "tex_line": 2250
+    },
+    {
+      "id": "W2DFrost",
+      "group": "cinematic",
+      "html_line": 16895,
+      "origin": "WZ2",
+      "paper": "WZ2 Definition 7.3",
+      "title": "Normalized Frostman entropy",
+      "source": "WZ2 PDF p. 44",
+      "statement": "A bounded nonempty $A\\subset\\mathbb R^n$ is $(\\delta,s,C)$-Frostman if\n\\[\\mathcal E_\\delta(A\\cap B(x,r))\\le Cr^s\\mathcal E_\\delta(A),\\qquad\\delta\\le r\\le1.\\]\nIn a bounded line chart, Tube Wolff makes the parameter set\n$\\mathcal A=\\{(a,b,c,d):\\ell(t)=(a+ct,b+dt,t)\\}$ a normalized $(\\delta,2,O(C))$-Frostman set in $\\mathbb R^4$.",
+      "graph_heading": "WZ2 Def. 7.3",
+      "graph_summary": "Normalized Frostman entropy",
+      "tex_line": 2268
+    },
+    {
+      "id": "W2DUnif",
+      "group": "cinematic",
+      "html_line": 17175,
+      "origin": "WZ2",
+      "paper": "WZ2 Definition 7.8",
+      "title": "Uniform occupied-cell counts",
+      "source": "WZ2 PDF p. 45",
+      "statement": "At the prescribed sparse dyadic scales $r=2^{-j/\\eta}$ between $\\delta$ and $1$, the counts $\\mathcal E_\\delta(A\\cap Q)$ in occupied $r$-cells are comparable within the fixed factor $100$.\nUse a consistent grid convention (or bounded-overlap ball version).\nThis uniformity concerns a set's nested occupied cells, not the hypergraph uniform density used in WZ1 Section 8.",
+      "graph_heading": "WZ2 Def. 7.8",
+      "graph_summary": "Uniform occupied-cell counts",
+      "tex_line": 2286
+    },
+    {
+      "id": "Dcinematic",
+      "group": "cinematic",
+      "html_line": 17532,
+      "origin": "WZ1",
+      "paper": "WZ1 Definition 7.1",
+      "title": "Cinematic families of C2 functions",
+      "source": "WZ1: (7.2), p. 49; [36, Definition 1.6]",
+      "statement": "A family $\\mathcal F\\subset C^2(I)$ is cinematic with constants $K,D$ if its diameter in the $C^2$ norm is at most $K$, it is a doubling metric space with constant $D$, and for every $g,h\\in\\mathcal F$,\n$\\inf_{t\\in I}(|g-h|+|g'-h'|+|g''-h''|)(t)\\ge K^{-1}\\|g-h\\|_{C^2(I)}$.",
+      "note": "Interface note. C2Function, the jet metric, and DoublingBound are proposed project definitions. The inequality may be expressed pointwise instead of using an infimum.",
+      "graph_heading": "WZ1 Def. 7.1",
+      "graph_summary": "Cinematic families of C2 functions",
+      "tex_line": 2302
+    },
+    {
+      "id": "T7_2",
+      "group": "cinematic",
+      "html_line": 17796,
+      "origin": "WZ1/WZ2",
+      "paper": "WZ1 Thm. 7.2 = WZ2 Thm. 7.13",
+      "title": "Cinematic maximal estimate",
+      "source": "WZ1 p. 49; WZ2 PDF pp. 47-48; PYZ Theorem 1.7",
+      "statement": "For a cinematic family on a compact interval and every $\\varepsilon>0$, sufficiently small $\\delta$ has the following property.\nA $\\delta$-separated finite subfamily $F$ satisfying\n$\\#(F\\cap B)\\le\\delta^{-\\varepsilon}(r/\\delta)$ for every $C^2$-ball of diameter $r$\nobeys\n$\\|\\sum_{g\\in F}1_{N_\\delta(\\operatorname{graph}g)}\\|_{L^{3/2}}\\le\\delta^{-\\varepsilon}$.\nThe small-scale threshold depends on the cinematic and doubling constants. The ball condition here is absolute one-dimensional Katz-Tao control. Relative Frostman control would instead contain $r\\#G$ on the right.",
+      "note": "Interface note. An imported cinematic maximal theorem. This interface is used only after extracting an absolute one-dimensional nonconcentration bound in C2 space; a two-dimensional normalized Frostman bound on R4 parameters is not a substitute.",
+      "graph_heading": "WZ1 7.2 / WZ2 7.13",
+      "graph_summary": "Cinematic maximal",
+      "tex_line": 2321
+    },
+    {
+      "id": "L7_3",
+      "group": "cinematic",
+      "html_line": 18285,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 7.3",
+      "title": "The twisted-line family is cinematic",
+      "source": "WZ1 Lemma 7.3, pp. 49-50; invoked in WZ2 proof of Lemma 7.12, PDF p. 49",
+      "statement": "If $f(0)=0$, $1\\le|f'|\\le2$ and $|f''|\\le1/100$ on $[0,1]$, then\n$M_f=\\{g_{a,b,d}:g_{a,b,d}(t)=a+bf(t)+dtf(t),\\ a,b,d\\in[-1,1]\\}$\nis cinematic with absolute constants.\nThe proof compares the $C^2$ distance to the distance between parameter triples and bounds the size of the 2-jet from below at every point.",
+      "note": "Interface note. Normalize the bounded t-interval and subtract f(0) if needed. A fixed c contributes the common target shear (u,t) -> (u-ct,t), or equivalently the common summand ct in every curve. Area and all pairwise jet distances are preserved.",
+      "graph_heading": "WZ1 Lemma 7.3",
+      "graph_summary": "The twisted-line family is cinematic",
+      "tex_line": 2344
+    },
+    {
+      "id": "W2L7_6",
+      "group": "cinematic",
+      "html_line": 18620,
+      "origin": "WZ2",
+      "paper": "WZ2 Lemma 7.6",
+      "title": "Frostman sets contain large Katz-Tao subsets",
+      "source": "WZ2 PDF pp. 44-45",
+      "statement": "A $(\\delta,s,C)$-Frostman set has a $(\\delta,s,100)$-Katz-Tao subset $A'$ with\n$\\mathcal E_\\delta(A')\\gtrsim_{n,s}\\delta^{-s}|\\log\\delta|^{-1}C^{-1}$.\nApply the Hausdorff-content discretization after thickening to the mesh and, if necessary, pull the selected net back to $A$ with bounded losses.",
+      "note": "Interface note. For a finite parameter net use delta-content, or thicken by delta before applying the ordinary content lemma. A finite set has zero ordinary positive-dimensional Hausdorff content; do not apply that continuous hypothesis directly to a finite net.",
+      "graph_heading": "WZ2 Lemma 7.6",
+      "graph_summary": "Frostman sets contain large Katz-Tao subsets",
+      "tex_line": 2365
+    },
+    {
+      "id": "W2L7_9",
+      "group": "cinematic",
+      "html_line": 18899,
+      "origin": "WZ2",
+      "paper": "WZ2 Lemma 7.9",
+      "title": "Sparse-scale uniform refinement",
+      "source": "WZ2 PDF p. 46; WZ2 [11, Lemma 2.15]",
+      "statement": "If $\\delta=2^{-T/\\eta}$ and $A\\subset[0,1]^n$, there is an $\\eta$-uniform subset $A'$ with\n$\\mathcal E_\\delta(A')\\ge(2T)^{-1/\\eta}\\mathcal E_\\delta(A)$.\nFor fixed $\\eta$ this polylogarithmic loss is smaller than any reserved $\\delta$-power when $\\delta$ is sufficiently small.",
+      "graph_heading": "WZ2 Lemma 7.9",
+      "graph_summary": "Sparse-scale uniform refinement",
+      "tex_line": 2382
+    },
+    {
+      "id": "W2L7_10",
+      "group": "cinematic",
+      "html_line": 19137,
+      "origin": "WZ2",
+      "paper": "WZ2 Lemma 7.10",
+      "title": "Zoom to Frostman fibres of a uniform set",
+      "source": "WZ2 PDF pp. 46-47",
+      "statement": "For every $\\varepsilon>0$ choose $\\eta>0$.\nIf $A\\subset[0,1]^n$ is $\\eta$-uniform and $\\mathcal E_\\delta(A)\\ge\\delta^{-s}$, there is $q\\in(\\delta^{1-\\varepsilon},1]$ such that every occupied $q$-cube $Q$ has\n$S_Q(A\\cap Q)$ a $(\\delta/q,s,(\\delta/q)^{-4n\\varepsilon})$-Frostman set.\nThe proof merges the scale profile until its exponents increase, then selects the first interval at or above $s-\\varepsilon$ and absorbs that small exponent deficit into the error.",
+      "note": "Interface note. Ambient dimension n replaces the inconsistent d/n notation in the source. The statements quoted from Shmerkin-Wang retain their complete quantitative contracts; only the local proof assembly is expanded.",
+      "graph_heading": "WZ2 Lemma 7.10",
+      "graph_summary": "Zoom to Frostman fibres of a uniform set",
+      "tex_line": 2399
+    },
+    {
+      "id": "W2L7_11",
+      "group": "cinematic",
+      "html_line": 19509,
+      "origin": "WZ2",
+      "paper": "WZ2 Lemma 7.11",
+      "title": "Replicate a local Katz-Tao cluster",
+      "source": "WZ2 PDF p. 47; density-budget version of the same proof",
+      "statement": "Let $A_0$ lie in a $q$-cube and satisfy a $(\\delta,s,C)$-Katz-Tao bound.\nPlace $\\asymp q^{-s}$ translated copies on a grid of spacing $\\asymp q^{s/n}$.\nThe union $A^*$ is $(\\delta,s,O(C))$-Katz-Tao and\n$\\mathcal E_\\delta(A^*)\\asymp q^{-s}\\mathcal E_\\delta(A_0)$.\nIf $\\mathcal E_\\delta(A_0)\\ge\\kappa(q/\\delta)^s$, then $\\mathcal E_\\delta(A^*)\\gtrsim\\kappa\\delta^{-s}$.\nThe printed lemma is the saturated case $\\kappa\\asymp1$.",
+      "note": "Interface note. The extraction in Lemma 7.12 is only nearly saturated. Keeping kappa visible avoids using the saturated statement without its hypothesis. The upper count proof is unchanged: use one cluster below the grid spacing and the grid count above it.",
+      "graph_heading": "WZ2 Lemma 7.11",
+      "graph_summary": "Replicate a local Katz-Tao cluster",
+      "tex_line": 2419
+    },
+    {
+      "id": "W2ImageUniform",
+      "group": "cinematic",
+      "html_line": 19814,
+      "origin": "WZ2",
+      "paper": "WZ2 Lemma 7.12: preparation",
+      "title": "Uniformize the projected incidence set",
+      "source": "WZ2 proof of Lemma 7.12, PDF p. 48",
+      "statement": "Pigeonhole the fibre incidence multiplicity of $\\pi_f$ to a dyadic level $X_\\lambda$.\nApply uniform refinement to obtain an $\\eta$-uniform target set $X\\subset X_\\lambda$ and pull it back to a sub-shading $Y'$.\nThe constant fibre-incidence level makes projected-area retention comparable to retained shading mass; after selecting popular tubes the shading loss is a controlled small power.",
+      "graph_heading": "WZ2 7.12: preparation",
+      "graph_summary": "Balance target cells",
+      "tex_line": 2440
+    },
+    {
+      "id": "W2Slice",
+      "group": "cinematic",
+      "html_line": 20176,
+      "origin": "WZ2",
+      "paper": "WZ2 Lemma 7.12: parameter slicing",
+      "title": "A rich fixed-c slice of R4 parameters",
+      "source": "WZ2 Remark 7.4 and proof of Lemma 7.12, PDF pp. 44, 48",
+      "statement": "Tube Wolff gives a normalized two-dimensional Frostman bound for $\\mathcal A\\subset\\mathbb R^4$ and hence $\\mathcal E_\\delta(\\mathcal A)\\gtrsim\\delta^{-2+O(\\eta)}$.\nAfter the density and fibre refinements, some $\\delta$-slab of the $c$-coordinate contains a uniformly shaded triple set $A_c\\subset\\mathbb R^3_{a,b,d}$ with\n$\\mathcal E_\\delta(A_c)\\gtrsim\\delta^{-1+O(\\eta)}$.\nFreeze $c$ with an $O(\\delta)$ target error and then apply a sparse-scale uniform refinement to this slice.",
+      "note": "Interface note. This is a finite delta-slab pigeonhole, not an exact continuum fibre theorem. Exact c-fibres can be empty for a finite net. Shade transport and target thickening absorb the O(delta) freezing error.",
+      "graph_heading": "WZ2 7.12: slice",
+      "graph_summary": "Keep fixed-c triples",
+      "tex_line": 2457
+    },
+    {
+      "id": "W2JetCount",
+      "group": "cinematic",
+      "html_line": 20552,
+      "origin": "WZ2",
+      "paper": "WZ2 Lemma 7.12: cinematic assembly",
+      "title": "Convert Katz-Tao triples to separated curves",
+      "source": "WZ2 PDF pp. 48-49; WZ1 Lemma 7.3",
+      "statement": "Zoom the uniform triple set to a $q$-cube, extract Katz-Tao triples at $h=\\delta/q$, and replicate them back at mesh $\\delta$.\nFor fixed $c$ the functions $g(t)=a+bf(t)+dtf(t)+ct$ are cinematic; their parameter metric and $C^2$ metric are comparable.\nA $(\\delta,1-\\tau,O(1))$-Katz-Tao parameter set therefore gives a $\\delta$-separated curve family obeying\n$\\#(G\\cap B_r)\\lesssim(r/\\delta)$.\nAll cardinality and shading deficits from extraction remain explicit small powers of $h$.",
+      "graph_heading": "WZ2 7.12: assembly",
+      "graph_summary": "KT-to-cinematic",
+      "tex_line": 2476
+    },
+    {
+      "id": "W2AreaCompare",
+      "group": "cinematic",
+      "html_line": 21006,
+      "origin": "WZ2",
+      "paper": "WZ2 Lemma 7.12: Holder and translations",
+      "title": "From cinematic norm to a local area ratio",
+      "source": "WZ2 equations (7.4)-(7.6), PDF pp. 49-50",
+      "statement": "For $H=\\sum_{g\\in G}1_{N_{O(\\delta)}(\\operatorname{graph}g)}$ and the replicated shaded image $Z$, Holder gives\n$M_{\\rm proj}\\le |Z|^{1/3}\\|H\\|_{3/2}$.\nHere $M_{\\rm proj}=\\sum_T|\\pi_f(Y'(T))|$ is projected area mass; a uniformly dense tube contributes $\\gtrsim\\lambda\\delta$.\nTranslated parameter clusters have identical slice-image area: at time $t$ their displacement is $a_0+b_0f(t)+d_0tf(t)$.\nDivide by the number of replicas to obtain an area lower bound for one cluster, relative to its $O(q)$-neighbourhood.",
+      "note": "Interface note. Use a separately chosen cinematic exponent: h=delta/q lies between delta and delta^tau, so delta^(-tau^2) is at most h^(-tau). The fixed maximal-theorem constants are absorbed by another reserved margin. This prevents a delta-loss from being confused with an h-loss.",
+      "graph_heading": "WZ2 7.12: Hölder",
+      "graph_summary": "Local area ratio",
+      "tex_line": 2496
+    },
+    {
+      "id": "W2L7_12",
+      "group": "cinematic",
+      "html_line": 21477,
+      "origin": "WZ2",
+      "paper": "WZ2 Lemma 7.12",
+      "title": "One-step fine-to-coarse projected-area comparison",
+      "source": "WZ2 PDF pp. 47-50, equation (7.2)",
+      "statement": "For every $\\varepsilon>0$ choose $\\eta,\\delta_0>0$.\nFor a Tube-Wolff family with error $\\delta^{-\\eta}$, $\\delta^\\eta$-dense shading and nonsingular slope, there are $r\\in(\\delta^{1-\\varepsilon^2},1)$ and a sub-shading $Y'$ that is $\\delta^{4\\eta}$-dense such that\n\\[\\left|\\bigcup_T\\pi_f(Y'(T))\\right|\\ge(\\delta/r)^\\varepsilon\n\\left|N_r\\!\\left(\\bigcup_T\\pi_f(Y'(T))\\right)\\right|.\\]\nThe exact mesh can be rounded to the sparse scale set with bounded losses.",
+      "note": "Interface note. The source states this quantitative lemma and proves it by the sliced/replicated cinematic construction. The cards separate the overloaded source scales, keep the near-saturation deficit and reserve independent small-loss budgets.",
+      "graph_heading": "WZ2 Lemma 7.12",
+      "graph_summary": "One-step fine-to-coarse projected-area comparison",
+      "tex_line": 2516
+    },
+    {
+      "id": "IcoarseTW",
+      "group": "cinematic",
+      "html_line": 21842,
+      "origin": "WZ2",
+      "paper": "WZ2 proof operation",
+      "title": "Uniform Tube-Wolff coarsening",
+      "source": "WZ2 proof of Proposition 7.1, PDF pp. 50-51",
+      "statement": "For a uniform parameter family, choose occupied $r$-cells as parent tubes and comparable numbers of children per cell.\nThe normalized radius-squared Tube-Wolff count passes to this coarse family with controlled losses.\nDefine the coarse shading by $Y_r(U)=N_r(\\bigcup_{T\\in\\mathcal T[U]}Y'(T))$ and retain its density and compatible target-neighbourhood bounds.\nThis is the coarsening operation used at every step of the projection iteration.",
+      "note": "Interface note. Uniformity is applied in line-parameter space. It is required to convert normalized fine counts into normalized coarse counts; thickening without controlling child counts is insufficient.",
+      "graph_heading": "WZ2 proof operation",
+      "graph_summary": "Uniform Tube-Wolff coarsening",
+      "tex_line": 2538
+    },
+    {
+      "id": "W2Iterate",
+      "group": "cinematic",
+      "html_line": 22284,
+      "origin": "WZ2",
+      "paper": "WZ2 Proposition 7.1: iteration",
+      "title": "Telescope the ratios up to a coarse scale",
+      "source": "WZ2 PDF pp. 50-51",
+      "statement": "Let $r_0=\\delta$ and apply the one-step comparison successively to uniform coarse families.\nTake $r_{j+1}>r_j^{1-\\theta}$ with $\\theta>0$ fixed by the final error, until $r_N\\ge\\delta^\\theta$.\nOne may use\n$N\\le 1+\\lceil\\log\\theta/\\log(1-\\theta)\\rceil$, a constant depending only on $\\theta$.\nThe ratios telescope to $(\\delta/r_N)^\\varepsilon$; the terminal nonempty coarse curve neighbourhood has area $\\gtrsim r_N$.\nChoose the initial density/error budget for these finitely many calls, and rename the final exponent.",
+      "note": "Interface note. The source writes N <= epsilon^(-2) and uses rho_2 in its last telescoping line. The atlas uses a valid finite iteration bound and r_N as the terminal scale; neither literal numerical slip is needed for the theorem.",
+      "graph_heading": "WZ2 7.1: iteration",
+      "graph_summary": "Telescope area ratios",
+      "tex_line": 2558
+    },
+    {
+      "id": "W2P7_1",
+      "group": "cinematic",
+      "html_line": 22722,
+      "origin": "WZ2",
+      "paper": "WZ2 Proposition 7.1",
+      "title": "Twisted-image lower bound under Tube Wolff",
+      "source": "WZ2 PDF pp. 44, 50-51",
+      "statement": "For every $\\varepsilon>0$ choose $\\eta,\\delta_0>0$.\nFor $0<\\delta\\le\\delta_0$, Tube-Wolff error $\\delta^{-\\eta}$, $\\delta^\\eta$-dense shading and a nonsingular slope imply\n$|\\bigcup_T\\pi_f(Y(T))|\\ge\\delta^\\varepsilon$.\nThis is the stronger Section 7 statement that proves Proposition 6.8.",
+      "graph_heading": "WZ2 Prop. 7.1",
+      "graph_summary": "Twisted-image lower bound under Tube Wolff",
+      "tex_line": 2578
+    },
+    {
+      "id": "W2P6_8",
+      "group": "cinematic",
+      "html_line": 22974,
+      "origin": "WZ2",
+      "paper": "WZ2 Proposition 6.8",
+      "title": "Twisted-image lower bound under convex Wolff",
+      "source": "WZ2 PDF pp. 43-44; proved by Proposition 7.1",
+      "statement": "For every $\\varepsilon>0$, convex-Wolff error $\\delta^{-\\eta}$ and $\\delta^\\eta$-dense shading imply\n$|\\bigcup_T\\pi_f(Y(T))|\\ge\\delta^\\varepsilon$ for any nonsingular $C^2$ slope and all sufficiently small $\\delta$.\nThe required $\\eta,\\delta_0$ depend on $\\varepsilon$.\nUse convex Wolff $\\Rightarrow$ Tube Wolff, then Proposition 7.1.",
+      "graph_heading": "WZ2 Prop. 6.8",
+      "graph_summary": "Twisted-image lower bound under convex Wolff",
+      "tex_line": 2597
+    },
+    {
+      "id": "DFrost",
+      "group": "radial",
+      "html_line": 23246,
+      "origin": "WZ1",
+      "paper": "WZ1 Definition 8.1",
+      "title": "Normalized discretized Frostman sets",
+      "source": "WZ1: (8.1), p. 51",
+      "statement": "A $(\\delta,\\alpha,C)_n$-Frostman set is a union of $\\delta$-cubes with\n$|E\\cap B(x,r)|\\le Cr^\\alpha |E|$ for every $r\\ge\\delta$.\nThe analogue on $S^1$ uses unions of $\\delta$-arcs. Unlike Definition 4.2, this condition is normalized by $|E|$, controls balls at one discretization scale, and need not pass to subsets with the same constant.\nAn ADset of volume at least $c\\delta^{n-\\alpha}$ is Frostman with constant $C/c$.",
+      "note": "Interface note. Whenever probability measures are normalized by |E|, add 0<|E| and finite measurability hypotheses. Empty sets cause vacuous alternatives rather than legitimate normalized measures. Relative Frostman convention: for equal-size occupied mesh cubes the normalized volume formulation is equivalent, up to fixed constants, to the entropy formulation in WZ2 Definition 7.3. It is not the absolute Katz-Tao condition.",
+      "graph_heading": "WZ1 Def. 8.1",
+      "graph_summary": "Normalized discretized Frostman sets",
+      "tex_line": 2617
+    },
+    {
+      "id": "Dhyp",
+      "group": "radial",
+      "html_line": 23628,
+      "origin": "WZ1",
+      "paper": "WZ1 Definitions 8.2-8.4",
+      "title": "Hypergraph fibres and uniform density",
+      "source": "WZ1: pp. 52-53; (8.4)",
+      "statement": "For $H\\subset A_1\\times\\cdots\\times A_k$, a coordinate subset $I$ and an edge $h$,\n$n_H[h_I]=\\{e\\in H:e_i=h_i\\ {\\rm for}\\ i\\in I\\}$.\nThe hypergraph is uniformly $c$-dense when\n$\\#n_H[h_I]\\ge c\\prod_{i\\notin I}\\#A_i$\nfor every $h\\in H$ and every $I\\subset[k]$.\nFor Section 8, vertices are occupied $\\delta$-cells, as specified in Section 8.0.1.",
+      "note": "Interface note. The product is over the unfixed coordinates i not in I. Surjective projection onto a chosen vertex class is needed for the induced-subgraph density observation in Remark 8.2.",
+      "graph_heading": "WZ1 Def.s 8.2-8.4",
+      "graph_summary": "Hypergraph fibres and uniform density",
+      "tex_line": 2639
+    },
+    {
+      "id": "Dthin",
+      "group": "radial",
+      "html_line": 23939,
+      "origin": "WZ1",
+      "paper": "WZ1 Definition 8.5",
+      "title": "Thin tubes for probability measures",
+      "source": "WZ1: (8.6), p. 55",
+      "statement": "Probability measures $(\\nu_1,\\nu_2)$ have $(\\beta,K,1-c)$-thin tubes when some Borel\n$E\\subset\\operatorname{supp}\\nu_1\\times\\operatorname{supp}\\nu_2$ has $(\\nu_1\\times\\nu_2)(E)\\ge1-c$ and\n$\\nu_2(\\{b_2\\in N_r(\\ell):(b_1,b_2)\\in E\\})\\le Kr^\\beta$\nfor all $b_1\\in\\operatorname{supp}\\nu_1$, all lines $\\ell$ through $b_1$, and all $r>0$.\nThe condition is directional: interchanging the measures is a separate hypothesis.",
+      "graph_heading": "WZ1 Def. 8.5",
+      "graph_summary": "Thin tubes for probability measures",
+      "tex_line": 2662
+    },
+    {
+      "id": "DthinD",
+      "group": "radial",
+      "html_line": 24277,
+      "origin": "WZ1",
+      "paper": "WZ1 Definition 8.5'",
+      "title": "Discretized thin tubes",
+      "source": "WZ1: (8.7), p. 55",
+      "statement": "For unions $G_1,G_2$ of $\\delta$-squares, require a product-grid set $E\\subset G_1\\times G_2$ with $|E|\\ge(1-c)|G_1||G_2|$ and\n$|\\{b_2\\in G_2\\cap N_r(\\ell):(b_1,b_2)\\in E\\}|\\le Kr^\\beta|G_2|$\nfor every $b_1\\in G_1$, every line through $b_1$, and every $r\\ge\\delta$.\nWe write this as $\\operatorname{Thin}_\\delta(\\beta,K,c;G_1,G_2)$, where the final argument c denotes discarded mass.",
+      "graph_heading": "WZ1 Def. 8.5'",
+      "graph_summary": "Discretized thin tubes",
+      "tex_line": 2685
+    },
+    {
+      "id": "Dsep",
+      "group": "radial",
+      "html_line": 24602,
+      "origin": "WZ1",
+      "paper": "WZ1 Definition 8.6",
+      "title": "Standard separation",
+      "source": "WZ1: (8.11), p. 56",
+      "statement": "For $F,G_1,G_2\\subset[0,1]^2$, standard separation means\n$\\operatorname{diam}F,\\operatorname{diam}G_1,\\operatorname{diam}G_2\\le1/10$,\n$\\operatorname{dist}(G_1,G_2)\\ge1/2$, and $\\operatorname{dist}(F,0)\\ge1/2$.\nThe final reduction removes these restrictions by localization, common translation of $G_1,G_2$, and controlled dilations.",
+      "graph_heading": "WZ1 Def. 8.6",
+      "graph_summary": "Standard separation",
+      "tex_line": 2705
+    },
+    {
+      "id": "L8_1",
+      "group": "radial",
+      "html_line": 24875,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 8.1",
+      "title": "Hypergraph refinement",
+      "source": "WZ1: p. 53",
+      "statement": "For a finite $k$-partite hypergraph $H$ of density $d=\\#H/\\prod_i\\#A_i$ and $0<\\varepsilon<1$, there is $H'\\subset H$ with\n$\\#H'\\ge(1-\\varepsilon)\\#H$ that is uniformly $(2^{-k}\\varepsilon d)$-dense.\nThe source proves the general statement by pruning all under-popular coordinate fibres.",
+      "note": "Interface note. The k=2, epsilon=1/2 antecedent is attributed to [14]. The general lemma is proved inside this paper and is not an external axiom.",
+      "graph_heading": "WZ1 Lemma 8.1",
+      "graph_summary": "Hypergraph refinement",
+      "tex_line": 2723
+    },
+    {
+      "id": "T8_2",
+      "group": "radial",
+      "html_line": 25141,
+      "origin": "WZ1",
+      "paper": "WZ1 Theorem 8.2",
+      "title": "A discretized Kaufman estimate with dense fibres",
+      "source": "WZ1: p. 54",
+      "statement": "For $0<\\alpha\\le\\beta\\le1$ and $\\varepsilon>0$, let $F\\subset\\mathbb R^2$ and $\\Lambda\\subset S^1$ be $(\\delta,\\alpha,C)$- and $(\\delta,\\beta,C)$-Frostman sets.\nIf $H\\subset\\Lambda\\times F$ has density $d=|H|/(|\\Lambda||F|)$, there is $\\Lambda'\\subset\\Lambda$ with $|\\Lambda'|\\gtrsim d|\\Lambda|$ and, for every $\\theta\\in\\Lambda'$,\n$|\\theta\\cdot F_\\theta|\\gtrsim C^{-2}d^3\\delta^{1-\\alpha+\\varepsilon}$, where $F_\\theta=\\{x:(\\theta,x)\\in H\\}$.",
+      "note": "Interface note. This version is re-proved on pp. 54-55 using energy estimates and Lemma 8.1. [24] records historical provenance rather than an unproved input to this proof.",
+      "graph_heading": "WZ1 Thm. 8.2",
+      "graph_summary": "A discretized Kaufman estimate with dense fibres",
+      "tex_line": 2741
+    },
+    {
+      "id": "L8_3",
+      "group": "radial",
+      "html_line": 25421,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 8.3",
+      "title": "Pass from measure thin tubes to grid thin tubes",
+      "source": "WZ1: pp. 55-56",
+      "statement": "Let $\\nu_i$ be normalized Lebesgue measures on the positive-volume grid sets $G_i$.\nIf $(\\nu_1,\\nu_2)$ has $(\\beta,K,1-c)$-thin tubes, the paper states that $(G_1,G_2)$ has $\\delta$-discretized $(\\beta,K',1-c)$-thin tubes, with $K'=4^\\beta K/c$.\nThis quantitative statement is recorded as printed; its use requires $c>0$.",
+      "note": "Interface note. This atlas is a statement blueprint, not a verification of the measure-to-grid proof. Any quantitative implementation must check the bad-mass bookkeeping in that proof before adopting the printed constants.",
+      "graph_heading": "WZ1 Lemma 8.3",
+      "graph_summary": "Pass from measure thin tubes to grid thin tubes",
+      "tex_line": 2764
+    },
+    {
+      "id": "L8_4",
+      "group": "radial",
+      "html_line": 25735,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 8.4",
+      "title": "Thin tubes force a large dot-product image",
+      "source": "WZ1: (8.12), pp. 56-57",
+      "statement": "For $\\varepsilon>0$, sufficiently small $\\delta$, and $K\\ge1$, let $F,G_1,G_2$ be $(\\delta,1,K)$-Frostman sets with standard separation.\nIf $(G_1,G_2)$ has discretized $(1,K,1-c)$-thin tubes and $H\\subset F\\times G_1\\times G_2$ is uniformly $2c$-dense, then\n$\\mathcal E_\\delta(\\{a\\cdot(b_1-b_2):(a,b_1,b_2)\\in H\\})\\gtrsim c^5K^{-2}\\delta^{\\varepsilon-1}$.",
+      "note": "Interface note. Uniform 2c-density is stronger than the discarded-mass c and makes intersection with the good thin-tube pairs possible.",
+      "graph_heading": "WZ1 Lemma 8.4",
+      "graph_summary": "Thin tubes force a large dot-product image",
+      "tex_line": 2782
+    },
+    {
+      "id": "P8_6",
+      "group": "radial",
+      "html_line": 26028,
+      "origin": "WZ1",
+      "paper": "WZ1 Proposition 8.6",
+      "title": "Radial bootstrap for measures",
+      "source": "WZ1: pp. 57-58; [35, Lemma 2.9]",
+      "statement": "Given $\\beta,\\varepsilon>0$, there are $\\tau=\\tau(\\beta,\\varepsilon)>0$ and $M=M(\\beta,\\varepsilon)\\ge1$.\nLet $\\beta\\le s\\le1-\\varepsilon$, $0<c<1/10$, $K,C\\ge1$, and let separated probability measures satisfy $\\nu_i(B(x,r))\\le Cr$.\nIf both ordered pairs have $(s,K,1-c)$-thin tubes, both have $(s+\\tau,K',1-3c)$-thin tubes, where\n$K'=\\max\\{K,C^2M/c\\}^{M}$.",
+      "note": "Interface note. s denotes the thin-tube exponent here, avoiding confusion with sigma_3. The paper explains its compact-range uniformity and the freedom in beta in Remark 8.4; it ultimately fixes beta=1/4.",
+      "graph_heading": "WZ1 Prop. 8.6",
+      "graph_summary": "Radial bootstrap for measures",
+      "tex_line": 2801
+    },
+    {
+      "id": "P8_6p",
+      "group": "radial",
+      "html_line": 26340,
+      "origin": "WZ1",
+      "paper": "WZ1 Proposition 8.6'",
+      "title": "Radial bootstrap for grid sets",
+      "source": "WZ1: p. 58",
+      "statement": "Fix $\\beta=1/4$. The same conclusion holds for separated $(\\delta,1,C)$-Frostman grid sets and both ordered discretized thin-tube pairs with exponent $s\\in[1/4,1-\\varepsilon]$.\nThe resulting exponent is $s+\\tau$, discarded mass is $3c$, and\n$K'=\\max\\{4K/(3c),\\,4C^2M/(3c^2)\\}^{M}$.",
+      "graph_heading": "WZ1 Prop. 8.6'",
+      "graph_summary": "Radial bootstrap for grid sets",
+      "tex_line": 2821
+    },
+    {
+      "id": "C8_7",
+      "group": "radial",
+      "html_line": 26630,
+      "origin": "WZ1",
+      "paper": "WZ1 Corollary 8.7",
+      "title": "Iterate the bootstrap up to exponent 1",
+      "source": "WZ1: p. 58",
+      "statement": "For every $\\varepsilon>0$ there is $N=N(\\varepsilon)\\ge1$.\nIf both ordered pairs of separated $(\\delta,1,C)$-Frostman sets have discretized $(1/4,K,1-c)$-thin tubes, both have exponent $1-\\varepsilon$, constant\n$K'=\\max\\{4K/(3c),4C^2N/(3c^2)\\}^{N}$, and discarded mass $3^Nc$.\nAt scales $r\\ge\\delta$, these are also exponent-1 thin tubes with constant $\\delta^{-\\varepsilon}K'$.",
+      "note": "Interface note. The term 3^N c is a power, not 3Nc. If it reaches 1, the probability-mass conclusion must be treated as vacuous or the initial c must be chosen smaller; the application does choose c sufficiently small.",
+      "graph_heading": "WZ1 Cor. 8.7",
+      "graph_summary": "Iterate the bootstrap up to exponent 1",
+      "tex_line": 2840
+    },
+    {
+      "id": "L8_8",
+      "group": "radial",
+      "html_line": 26971,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 8.8",
+      "title": "Obtain a fixed 1/4-thin-tube seed",
+      "source": "WZ1: (8.16), pp. 59-60",
+      "statement": "For $\\lambda,\\zeta,\\alpha>0$ and sufficiently small $\\delta$, let separated $G_1,G_2$ be $(\\delta,1,\\delta^{-\\lambda})$-Frostman sets.\nIf $|G_2\\cap N_r(\\ell)|\\le(\\delta^{-\\lambda}r)^\\zeta |G_2|$ for all lines and $r\\ge\\delta$, then\n$(G_1,G_2)$ has discretized $(1/4,\\delta^{-3\\alpha/\\zeta-\\lambda},1-\\delta^\\alpha)$-thin tubes.\nSwapping the roles gives the reverse ordered pair when both sets satisfy the strip bound.",
+      "note": "Interface note. The fixed seed exponent is important: starting the iteration directly at zeta would make lambda depend on zeta, contrary to the quantifier contract of Proposition 8.5 (Remark 8.5).",
+      "graph_heading": "WZ1 Lemma 8.8",
+      "graph_summary": "Obtain a fixed 1/4-thin-tube seed",
+      "tex_line": 2861
+    },
+    {
+      "id": "P8_5",
+      "group": "radial",
+      "html_line": 27310,
+      "origin": "WZ1",
+      "paper": "WZ1 Proposition 8.5",
+      "title": "Strip nonconcentration forces expansion",
+      "source": "WZ1: (8.14)-(8.15), p. 57; proof p. 61",
+      "statement": "For $0<\\varepsilon,\\zeta<1$, choose $\\lambda=\\lambda(\\varepsilon)>0$, $\\alpha=\\alpha(\\varepsilon,\\zeta)>0$ and $\\delta_0$.\nLet $F,G_1,G_2$ be $(\\delta,1,\\delta^{-\\lambda})$-Frostman sets with standard separation. Require\n$|G_i\\cap N_r(\\ell)|\\le(\\delta^{-\\lambda}r)^\\zeta|G_i|$ for all lines and $r\\ge\\delta$.\nFor uniformly $\\delta^\\alpha$-dense $H$,\n$\\mathcal E_\\delta(\\{a\\cdot(b_1-b_2):(a,b_1,b_2)\\in H\\})\\ge\\delta^{\\varepsilon-1}$.",
+      "note": "Interface note. Lambda is chosen before zeta. This dependency matters in the anisotropic reduction and must not be weakened in a Lean interface.",
+      "graph_heading": "WZ1 Prop. 8.5",
+      "graph_summary": "Strip nonconcentration forces expansion",
+      "tex_line": 2882
+    },
+    {
+      "id": "L8_10",
+      "group": "radial",
+      "html_line": 27616,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 8.10",
+      "title": "Two-ends localization to a strip",
+      "source": "WZ1: (8.22), p. 62",
+      "statement": "For a $\\delta$-square union $E\\subset[0,1]^2$ and $0<\\zeta\\le1/4$, some width $w>0$ and line $\\ell$ give $E'=E\\cap N_w(\\ell)$ with\n$|E'|\\ge\\tfrac12w^\\zeta |E|$ and\n$|E'\\cap N_r(\\ell')|\\le(r/w)^\\zeta|E'|$\nfor every line $\\ell'$ and every $0<r\\le1$.",
+      "note": "Interface note. The paper calls this standard and omits the proof. It still needs an implementation; it is not an external citation.",
+      "graph_heading": "WZ1 Lemma 8.10",
+      "graph_summary": "Two-ends localization to a strip",
+      "tex_line": 2903
+    },
+    {
+      "id": "L8_11",
+      "group": "radial",
+      "html_line": 27845,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 8.11",
+      "title": "Restore Frostman after anisotropic rescaling",
+      "source": "WZ1: (8.23), p. 62",
+      "statement": "For $\\varepsilon>0$, sufficiently small $\\delta$, $w\\in[\\delta^{1-\\varepsilon},1]$, a $1\\times w$ rectangle $R$, a $(\\delta,1,C)$-Frostman set $E\\subset R$, and the affine map $\\phi:R\\to[0,1]^2$:\nsome $E'\\subset E$ has $|E'|\\ge(\\delta/w)^\\varepsilon|E|$ such that the union of $\\delta/w$-squares meeting $\\phi(E')$ is $(\\delta/w,1,(w/\\delta)^\\varepsilon C)$-Frostman.\nEach occupied output square has comparable intersection volume with $\\phi(E')$.",
+      "note": "Interface note. Normalized Frostman constants are not inherited unchanged by arbitrary refinement. The occupancy condition is precisely what makes this transport estimate work.",
+      "graph_heading": "WZ1 Lemma 8.11",
+      "graph_summary": "Restore Frostman after anisotropic rescaling",
+      "tex_line": 2924
+    },
+    {
+      "id": "L8_12",
+      "group": "radial",
+      "html_line": 28194,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 8.12",
+      "title": "Frostman coarsening after pigeonholing",
+      "source": "WZ1: pp. 62-63",
+      "statement": "For $0<\\delta\\le\\rho\\le1$ and a $(\\delta,\\alpha,C)$-Frostman set $E\\subset\\mathbb R^2$, there is $E'\\subset E$ with $|E'|\\ge|\\log\\delta|^{-1}|E|$ such that the union of $\\rho$-squares meeting $E'$ is $(\\rho,\\alpha,C')$-Frostman, with $C'\\asymp|\\log\\delta|C$.",
+      "note": "Interface note. The printed formula is meaningful only below scale 1. In applications delta is sufficiently small and all logarithmic factors are absorbed into power allowances.",
+      "graph_heading": "WZ1 Lemma 8.12",
+      "graph_summary": "Frostman coarsening after pigeonholing",
+      "tex_line": 2945
+    },
+    {
+      "id": "L8_13",
+      "group": "radial",
+      "html_line": 28407,
+      "origin": "WZ1",
+      "paper": "WZ1 Lemma 8.13",
+      "title": "Comparable orthogonal strips or expansion",
+      "source": "WZ1: (8.3), pp. 63-65",
+      "statement": "For sufficiently small $\\delta$ and separated $(\\delta,1,\\delta^{-\\eta})$-Frostman $F,G_1,G_2$, let $H$ be uniformly $\\delta^\\eta$-dense and suppose $G_1\\subset N_w(\\ell)$.\nEither\n$\\pi_{G_2}H\\subset N_{\\delta^{-\\varepsilon}w}(\\ell)$ and\n$\\pi_FH\\subset N_{\\delta^{-\\varepsilon}w}(\\ell^\\perp)$,\nwhere $\\ell^\\perp$ passes through the origin; or the expansion conclusion (8.3) holds at some $\\rho\\ge\\delta$.",
+      "graph_heading": "WZ1 Lemma 8.13",
+      "graph_summary": "Comparable orthogonal strips or expansion",
+      "tex_line": 2963
+    },
+    {
+      "id": "P8_9",
+      "group": "radial",
+      "html_line": 28714,
+      "origin": "WZ1",
+      "paper": "WZ1 Proposition 8.9",
+      "title": "Separated, uniform version of the dichotomy",
+      "source": "WZ1: p. 61; proof pp. 66-67",
+      "statement": "For each $\\varepsilon>0$, choose $\\eta,\\delta_0>0$.\nIf $F,G_1,G_2$ are $(\\delta,1,\\delta^{-\\eta})$-Frostman sets with standard separation and $H\\subset F\\times G_1\\times G_2$ is uniformly $\\delta^\\eta$-dense, either the three orthogonal-line concentration bounds (8.2) hold, or the expansion conclusion (8.3) holds for this $H$.",
+      "note": "Interface note. The proof localizes to strips, compares widths, uses dual affine changes for F and the G sets, restores Frostman constants, and applies Proposition 8.5.",
+      "graph_heading": "WZ1 Prop. 8.9",
+      "graph_summary": "Separated, uniform version of the dichotomy",
+      "tex_line": 2986
+    },
+    {
+      "id": "T5_2p",
+      "group": "radial",
+      "html_line": 29007,
+      "origin": "WZ1",
+      "paper": "WZ1 Theorem 5.2'",
+      "title": "Frostman form, without separation or uniformity",
+      "source": "WZ1: pp. 51-52; proof pp. 68-69",
+      "statement": "For every $\\varepsilon>0$, choose $\\eta,\\delta_0>0$.\nFor $(\\delta,1,\\delta^{-\\eta})$-Frostman $F,G_1,G_2\\subset[0,1]^2$, either an affine line $\\ell$ and its origin-based perpendicular satisfy\n$\\mathcal E_\\delta(F\\cap N_\\delta\\ell),\\mathcal E_\\delta(G_i\\cap N_\\delta\\ell^\\perp)\\ge\\delta^{\\varepsilon-1}$ for $i=1,2$; or\nevery $H\\subset F\\times G_1\\times G_2$ with $\\mathcal E_\\delta(H)\\ge\\delta^{\\eta-3}$ satisfies the multiscale expansion conclusion (8.3).",
+      "note": "Interface note. The edge to Theorem 5.2 includes the small-set/vacuous-expansion case on p. 52. AD-to-Frostman conversion alone is insufficient without a lower size bound.",
+      "graph_heading": "WZ1 Thm. 5.2'",
+      "graph_summary": "Frostman form, without separation or uniformity",
+      "tex_line": 3004
+    },
+    {
+      "id": "XBCT",
+      "group": "external",
+      "html_line": 29339,
+      "origin": "External",
+      "paper": "External [1] / [8]",
+      "title": "Endpoint multilinear Kakeya",
+      "source": "WZ1: Direct use: Theorem 4.2, p. 19; bibliography pp. 69-70",
+      "statement": "Imported interface: the determinant-weighted trilinear tube integral is bounded by $(\\delta^2\\#\\mathcal T)^{3/2}$, as recorded in Theorem 4.2.\nThe paper credits Bennett--Carbery--Tao [1], and points to the endpoint version of Carbery--Valdimarsson [8].",
+      "note": "Interface note. Black-box import. No claim is made about its current formalization status.",
+      "graph_heading": "External: BCT",
+      "graph_summary": "Endpoint multilinear Kakeya",
+      "tex_line": 3027
+    },
+    {
+      "id": "XExt",
+      "group": "external",
+      "html_line": 29611,
+      "origin": "External",
+      "paper": "External [29] / Mathlib",
+      "title": "Scalar Lipschitz extension",
+      "source": "WZ1: Direct use: proof of Proposition 4.1, p. 31",
+      "statement": "A real-valued $K$-Lipschitz function defined on a subset of a metric space extends to a $K$-Lipschitz function on the whole space.\nOnly the scalar extension of the slope $f$ is needed at this citation site. The paper cites Kirszbraun [29]; the scalar interface is already provided by Mathlib.",
+      "note": "Interface note. This is a support-library fact, not an additional analytic axiom. For a Euclidean-valued extension with the Euclidean norm, use the actual Hilbert-space extension theorem rather than a sup-norm product extension.",
+      "graph_heading": "External: Ext",
+      "graph_summary": "Scalar Lipschitz extension",
+      "tex_line": 3044
+    },
+    {
+      "id": "XOSW",
+      "group": "external",
+      "html_line": 29915,
+      "origin": "External",
+      "paper": "External [35, Lemma 2.9]",
+      "title": "Radial thin-tube bootstrap",
+      "source": "WZ1: Direct use: Proposition 8.6, pp. 57-58; bibliography p. 71",
+      "statement": "Imported interface: improve the thin-tube exponent by a fixed positive amount on a compact subrange below 1, for separated 1-Frostman probability measures, with quantitative loss in the thin-tube constant and good-pair mass.\nThe exact specialized statement is Proposition 8.6. Source: Orponen--Shmerkin--Wang [35, Lemma 2.9].",
+      "note": "Interface note. The paper's Remark 8.4 discusses how its stated interface differs from the cited lemma. That explanation is part of the import boundary.",
+      "graph_heading": "External: OSW",
+      "graph_summary": "Radial bootstrap",
+      "tex_line": 3061
+    },
+    {
+      "id": "XPYZ",
+      "group": "external",
+      "html_line": 30272,
+      "origin": "External",
+      "paper": "External: Pramanik-Yang-Zahl",
+      "title": "Cinematic maximal: absolute Katz-Tao input",
+      "source": "WZ1 [36, Theorem 1.7] = WZ2 [13, Theorem 1.7]; cinematic definition [36, Definition 1.6]",
+      "statement": "The imported cinematic maximal interface uses a $\\delta$-separated subfamily $G$ of a uniformly cinematic, doubling $C^2$ family, with the absolute one-dimensional Katz-Tao count\n\\[\\#(G\\cap B_r)\\le A(r/\\delta).\\]\nIt yields the $L^{3/2}$ curve-neighbourhood estimate on the Theorem 7.2 card (WZ2: Theorem 7.13). The admissible absolute constant and small-scale threshold follow that imported contract.",
+      "note": "Interface note. Terminology: the source calls this a Frostman non-concentration condition, but its displayed count is absolute. Under the conventions of this atlas it is Katz-Tao, consistent with WZ2 Definition 7.2. A relative Frostman bound C*r*#G alone does not provide this interface unless an upper cardinality bound is supplied. The cited paper remains an external black box.",
+      "graph_heading": "External: PYZ",
+      "graph_summary": "Cinematic maximal",
+      "tex_line": 3079
+    },
+    {
+      "id": "XFO",
+      "group": "external",
+      "html_line": 30675,
+      "origin": "External",
+      "paper": "External: Fässler-Orponen Lem. 3.13",
+      "title": "Content-to-Katz-Tao extraction",
+      "source": "WZ2 Lemma 7.7, PDF p. 45; WZ2 [3, Lemma 3.13]",
+      "statement": "If the $s$-dimensional Hausdorff content of a bounded set is $\\kappa>0$, then at mesh $\\delta$ it contains a $(\\delta,s,O(1))$-Katz-Tao set with covering number $\\gtrsim\\kappa\\delta^{-s}$.\nThe fixed constant may be taken as $100$ in the WZ2 normalization.",
+      "graph_heading": "External: Fässler-Orponen",
+      "graph_summary": "Content extraction",
+      "tex_line": 3097
+    },
+    {
+      "id": "XOSuniform",
+      "group": "external",
+      "html_line": 30919,
+      "origin": "External",
+      "paper": "External: Orponen-Shmerkin Lem. 2.15",
+      "title": "Uniform refinement black box",
+      "source": "WZ2 [11, Lemma 2.15], cited as WZ2 Lemma 7.9",
+      "statement": "A set at a prescribed sparse dyadic mesh admits a uniform occupied-cell refinement with the polylogarithmic loss stated in WZ2 Lemma 7.9.\nNo further proof from the cited paper is opened here.",
+      "graph_heading": "External: Orponen-Shmerkin",
+      "graph_summary": "Uniform refinement",
+      "tex_line": 3112
+    },
+    {
+      "id": "XSWdecomp",
+      "group": "external",
+      "html_line": 31131,
+      "origin": "External",
+      "paper": "External: Shmerkin-Wang Lem. 5.21",
+      "title": "Decompose the scale-entropy profile",
+      "source": "WZ2 [14, Lemma 5.21]; WZ2 proof of Lemma 7.10, PDF p. 46",
+      "statement": "For a uniform set, decompose the scale range into finitely many intervals $[a_j,a_{j+1}]$ of a fixed minimum length, with per-interval Frostman exponents $t_j$ and weighted entropy\n$\\sum_jt_j(a_{j+1}-a_j)\\ge s-o(1)$.\nThe quoted quantitative decomposition is used as a black box.",
+      "graph_heading": "External: Shmerkin-Wang",
+      "graph_summary": "Scale decomposition",
+      "tex_line": 3126
+    },
+    {
+      "id": "XSWmerge",
+      "group": "external",
+      "html_line": 31418,
+      "origin": "External",
+      "paper": "External: Shmerkin-Wang Lem. 5.20",
+      "title": "Merge adjacent entropy intervals",
+      "source": "WZ2 [14, Lemma 5.20]; WZ2 proof of Lemma 7.10, PDF p. 46",
+      "statement": "Adjacent intervals with $t_j\\ge t_{j+1}$ can be merged; their new exponent is the length-weighted average and their Frostman loss remains controlled.\nThe weighted entropy and the total scale length are preserved.",
+      "graph_heading": "External: Shmerkin-Wang",
+      "graph_summary": "Merge entropy intervals",
+      "tex_line": 3141
+    },
+    {
+      "id": "Igeom",
+      "group": "api",
+      "html_line": 31646,
+      "origin": "WZ2",
+      "paper": "Geometry API",
+      "title": "Lines, tubes, cubes, shadings",
+      "source": "WZ2 Section 6.1, PDF pp. 37-38; WZ1 Section 2.1",
+      "statement": "Work in a bounded affine-line chart in $\\mathbb R^3$. Throughout the structural proof, a tube is\n$T_\\delta(\\ell)=N_{6\\delta}(\\ell)\\cap[-1,1]^3$ and $Y(T)\\subset T$ is a union of axis-aligned $\\delta$-cubes.\nPut $E_C=\\bigcup_TY(T)$ and $\\mathcal T_C(p)=\\{T:p\\in Y(T)\\}$.\nThe original unit-segment tubes and measurable shadings are converted by the bounded-loss cubulation in WZ2 Section 6.1.",
+      "note": "Interface note. WZ2 Section 6.1 expressly adopts the WZ1 tube and cube conventions. A finite chart split and bounded dilations are infrastructure, not a direction-separation assumption. The threshold condition for cubulation is interpreted as a cell-density condition; harmless constants are absorbed before the final scale choice.",
+      "graph_heading": "Geometry API",
+      "graph_summary": "Lines, tubes, cubes, shadings",
+      "tex_line": 3156
+    },
+    {
+      "id": "Ientropy",
+      "group": "api",
+      "html_line": 32015,
+      "origin": "API",
+      "paper": "Entropy API",
+      "title": "Finite covering numbers",
+      "source": "WZ2 Section 6.1 and Definitions 7.2-7.3; WZ1 Section 8",
+      "statement": "$\\mathcal E_r(S)$ denotes the covering number of $S$ at radius/mesh $r$.\nFor bounded grid sets, covering numbers, separated-point counts and occupied-cube counts agree up to dimensional constants. Fix one convention and prove comparison lemmas. Neighbourhoods are $N_r(S)=\\{x:\\operatorname{dist}(x,S)<r\\}$.",
+      "note": "Interface note. CoverNum is a proposed project definition, not an assertion about an existing Mathlib declaration. Use Nat counts with explicit real coercions in inequalities.",
+      "graph_heading": "Entropy API",
+      "graph_summary": "Finite covering numbers",
+      "tex_line": 3180
+    },
+    {
+      "id": "Imass",
+      "group": "api",
+      "html_line": 32320,
+      "origin": "WZ2",
+      "paper": "Refinement API",
+      "title": "Mass and constant multiplicity",
+      "source": "WZ2 Definition 2.1 and Section 6.1, PDF pp. 6, 37-38",
+      "statement": "Write $m(C)=\\sum_T|Y(T)|$ and $v(C)=\\sum_T|T|\\asymp\\delta^2\\#\\mathcal T$.\nA $\\lambda$-dense shading means $m(C)\\ge\\lambda v(C)$; uniformly dense means $|Y(T)|\\ge\\lambda|T|$ for every tube.\nA refinement retains $m(C')\\gtrsim |\\log\\delta|^{-A}m(C)$. Constant-multiplicity pigeonholing gives $\\sum_T1_{Y'(T)}=\\mu 1_{E_{C'}}$.\nPower-loss selections are separately recorded as subcollections with explicit mass retention.",
+      "note": "Interface note. Average density is the hypothesis of Theorem 5.2. Uniform density is obtained by selecting popular tubes and then rebuilding the required covers; it is not silently assumed at the root.",
+      "graph_heading": "Refinement API",
+      "graph_summary": "Mass and constant multiplicity",
+      "tex_line": 3198
+    },
+    {
+      "id": "Icover",
+      "group": "api",
+      "html_line": 32701,
+      "origin": "WZ2",
+      "paper": "Cover API",
+      "title": "Balanced coarse/fine configurations",
+      "source": "WZ2 Definitions 2.10-2.12 and Section 6.1, PDF pp. 8-9, 37-38",
+      "statement": "For geometric covers, $\\mathcal B[A]=\\{B\\in\\mathcal B:B\\subset A\\}$.\nA $K$-uniform cover has child counts comparable within $K$. A partitioning cover has disjoint families $\\mathcal B[2A]$ for distinct parents.\nFor the shaded structural argument, use the compatible line-metric cover and require child shadings to lie in the parent shading.\nA balanced cover has $|E_C\\cap Q|$ independent of the occupied coarse cube $Q$; constant-multiplicity data transfers mass through such a cover. The balanced union-volume identity is $|E_{\\rm fine}\\cap Q|=\\rho^3|E_{\\rm fine}|/|E_{\\rm coarse}|$. To pull back a coarse incidence selection, also pigeonhole the weights $w(U,Q)=\\sum_{T\\in\\mathcal T[U]}|Y(T)\\cap Q|$ to comparable values; volume balance alone does not supply that mass-transfer identity.",
+      "note": "Interface note. Geometric partitioning, uniform child counts and balanced shaded volumes are three different requirements. WZ2 Section 6.1 reconciles the stronger WZ1 line-metric cover with geometric containment; do not identify them by definition.",
+      "graph_heading": "Cover API",
+      "graph_summary": "Balanced coarse/fine configurations",
+      "tex_line": 3220
+    },
+    {
+      "id": "Iaffine",
+      "group": "api",
+      "html_line": 33402,
+      "origin": "API",
+      "paper": "Affine transport API",
+      "title": "Jacobian, direction and grid transport",
+      "source": "WZ2 Section 6.1 and the transferred WZ1 Lemma 3.5; WZ1 pp. 12-14, 18",
+      "statement": "For an invertible affine map $\\phi(x)=Ax+b$, volume transforms by $|\\phi(S)|=|\\det A|\\,|S|$.\nLines and their directions are transported by $\\phi$ and $v\\mapsto Av/|Av|$. Projection normals are transported using the inverse transpose.\nAfter transport, re-cubulate at the chosen scale; prove bounded overlap and containment before replacing geometric sets by grid unions.",
+      "note": "Interface note. Convex-containment counts transport by the determinant and parent-volume normalization. Re-cubulation and balancing still require witnesses; no arbitrary-subcollection preservation of the multi-scale axiom is asserted.",
+      "graph_heading": "Affine transport API",
+      "graph_summary": "Jacobian, direction and grid transport",
+      "tex_line": 3242
+    },
+    {
+      "id": "Icalc",
+      "group": "api",
+      "html_line": 33774,
+      "origin": "API",
+      "paper": "Calculus API",
+      "title": "C2 bounds and compactly supported patches",
+      "source": "WZ1: Sections 5.2 and 7, pp. 41-50",
+      "statement": "Represent a function on a compact interval by an ambient function with a $C^2$ extension to a neighbourhood. Use the jet norm $\\|f\\|_{C^2(I)}=\\max_{0\\le j\\le2}\\sup_{t\\in I}|f^{(j)}(t)|$.\nFinite sums of patches with disjoint support at each scale preserve derivative bounds. Endpoint conventions must be fixed for derivatives and gluing.",
+      "note": "Interface note. A custom normed C2 function space or a jet-based metric is needed for Definition 7.1. The signatures below use this proposed API.",
+      "graph_heading": "Calculus API",
+      "graph_summary": "C2 bounds and compactly supported patches",
+      "tex_line": 3262
+    },
+    {
+      "id": "Iparams",
+      "group": "api",
+      "html_line": 34111,
+      "origin": "API",
+      "paper": "Quantifier API",
+      "title": "Small-parameter and finite-iteration contracts",
+      "source": "WZ2 Proposition 6.2, Lemma 7.12 and proof of Proposition 7.1; transferred WZ1 iterations",
+      "statement": "Choose $\\varepsilon$ first, then all auxiliary loss exponents, and finally $\\delta_0$.\nAt a middle scale $s$ with $\\delta^a\\le s\\le\\delta^b$, convert an error $\\delta^{-\\eta}$ to an $s$-error using the appropriate endpoint exponent.\nFor a fixed finite iteration, reserve enough loss at every call, including density, cover rebuilding and logarithmic refinements.\nIn Section 7, write $q$ for the parameter cube size, $h=\\delta/q$ for its rescaled mesh, and $r=q$ for the final coarse spatial scale.",
+      "note": "Interface note. The source repeatedly reuses rho for a cube size and a rescaled mesh. This atlas keeps them separate and uses independent cinematic and geometric loss exponents.",
+      "graph_heading": "Quantifier API",
+      "graph_summary": "Small-parameter and finite-iteration contracts",
+      "tex_line": 3279
+    },
+    {
+      "id": "Iwolffbalance",
+      "group": "api",
+      "html_line": 34548,
+      "origin": "WZ2",
+      "paper": "WZ2 proof operation",
+      "title": "Restriction and rebuilding of cover witnesses",
+      "source": "WZ2 proof of Proposition 6.2, PDF pp. 39-40",
+      "statement": "A $q$-fraction subfamily inherits a single-scale convex count with error at most $A/q$.\nFor the multi-scale condition, separately rebalance the partitioning tree and each surviving child fibre.\nRecord uniform parent counts, surviving child counts and the new errors as witnesses.\nThis proof operation is used for the specific refinements constructed in the argument; it is not an arbitrary-subfamily inheritance theorem.",
+      "note": "Interface note. This card makes the inheritance obligation visible. The WZ2 sketch describes repeated pigeonholing to restore the axiom; a full formalization must implement that construction, not assume closure under all refinements.",
+      "graph_heading": "Cover-rebuilding API",
+      "graph_summary": "Refinement witnesses",
+      "tex_line": 3300
+    },
+    {
+      "id": "Ienvelope",
+      "group": "api",
+      "html_line": 34970,
+      "origin": "WZ2",
+      "paper": "WZ2 Section 6.2: consequence",
+      "title": "Uniform lower envelope for admissible unions",
+      "source": "WZ2 deficit definition and proof of Proposition 6.2",
+      "statement": "For every $\\gamma>0$ there are $\\eta,\\delta_0>0$ such that every admissible pair at $0<\\delta\\le\\delta_0$ satisfies $|E_C|\\ge\\delta^{\\sigma+\\gamma}$.\nOtherwise $\\sigma+\\gamma$ would be a bad exponent, contradicting the supremum.\nAt constant multiplicity this gives $\\mu\\lesssim\\delta^{2-\\sigma-\\gamma}\\#\\mathcal T$.\nThis normalized estimate replaces the old absolute multiplicity bounds.",
+      "graph_heading": "WZ2 Section 6.2:",
+      "graph_summary": "consequence Uniform lower envelope for admissible unions",
+      "tex_line": 3320
+    }
+  ],
+  "edges": [
+    {
+      "from": "Igeom",
+      "to": "Ientropy",
+      "kind": "api",
+      "note": "Igeom → Ientropy: WZ1: Bounded Euclidean grid sets."
+    },
+    {
+      "from": "Igeom",
+      "to": "Imass",
+      "kind": "api",
+      "note": "Igeom → Imass: WZ1: Section 2.1, pp. 7-8."
+    },
+    {
+      "from": "Igeom",
+      "to": "Icover",
+      "kind": "api",
+      "note": "Igeom → Icover: WZ1: Section 2.1, p. 8."
+    },
+    {
+      "from": "Igeom",
+      "to": "Iaffine",
+      "kind": "api",
+      "note": "Igeom → Iaffine: WZ1: (3.3)-(3.4), pp. 13-14."
+    },
+    {
+      "from": "Imass",
+      "to": "Icover",
+      "kind": "api",
+      "note": "Imass → Icover: WZ1: Balanced mass pullback needs multiplicity control."
+    },
+    {
+      "from": "Ientropy",
+      "to": "W2Sigma",
+      "kind": "api",
+      "note": "Ientropy → W2Sigma: WZ1: Finite discretization and multiscale cover. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "Imass",
+      "to": "W2Sigma",
+      "kind": "api",
+      "note": "Imass → W2Sigma: WZ1: Definition 2.1(c), p. 8. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "Icover",
+      "to": "W2Sigma",
+      "kind": "api",
+      "note": "Icover → W2Sigma: WZ1: Definition 2.1(b), p. 8. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "W2Sigma",
+      "to": "W2D6_1",
+      "kind": "api",
+      "note": "W2Sigma → W2D6_1: WZ1: Definition 3.1, p. 11. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "Iaffine",
+      "to": "W2Unit",
+      "kind": "api",
+      "note": "Iaffine → W2Unit: WZ1: Definition 3.2 and (3.3)-(3.4). CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "Icover",
+      "to": "W2Unit",
+      "kind": "api",
+      "note": "Icover → W2Unit: WZ1: Children must be covered by the chosen parent. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "Igeom",
+      "to": "Dplane",
+      "kind": "api",
+      "note": "Igeom → Dplane: WZ1: Definition 4.1, p. 18."
+    },
+    {
+      "from": "Ientropy",
+      "to": "DAD",
+      "kind": "api",
+      "note": "Ientropy → DAD: WZ1: Definition 4.2, p. 18."
+    },
+    {
+      "from": "Igeom",
+      "to": "DFrost",
+      "kind": "api",
+      "note": "Igeom → DFrost: WZ1: Definition 8.1, p. 51."
+    },
+    {
+      "from": "Imass",
+      "to": "Dhyp",
+      "kind": "api",
+      "note": "Imass → Dhyp: WZ1: Section 8.0.1 identifies points with occupied cells."
+    },
+    {
+      "from": "Icalc",
+      "to": "Dcinematic",
+      "kind": "api",
+      "note": "Icalc → Dcinematic: WZ1: Definition 7.1, p. 49."
+    },
+    {
+      "from": "Igeom",
+      "to": "Dtwist",
+      "kind": "api",
+      "note": "Igeom → Dtwist: WZ1: Definition 6.1, p. 48."
+    },
+    {
+      "from": "Icalc",
+      "to": "Dtwist",
+      "kind": "api",
+      "note": "Icalc → Dtwist: WZ1: Twisted lines are C2 curves."
+    },
+    {
+      "from": "Ientropy",
+      "to": "Dtrap",
+      "kind": "api",
+      "note": "Ientropy → Dtrap: WZ1: Trapezoid lengths, heights and separation."
+    },
+    {
+      "from": "Igeom",
+      "to": "Dthin",
+      "kind": "api",
+      "note": "Igeom → Dthin: WZ1: Definition 8.5, p. 55."
+    },
+    {
+      "from": "Dthin",
+      "to": "DthinD",
+      "kind": "api",
+      "note": "Dthin → DthinD: WZ1: Definition 8.5' is the grid counterpart."
+    },
+    {
+      "from": "Igeom",
+      "to": "Dsep",
+      "kind": "api",
+      "note": "Igeom → Dsep: WZ1: Definition 8.6, p. 56."
+    },
+    {
+      "from": "DAD",
+      "to": "Iadgap",
+      "kind": "api",
+      "note": "DAD → Iadgap: WZ1: Direct use of the AD upper covering inequality."
+    },
+    {
+      "from": "W2Sigma",
+      "to": "W2Exists",
+      "kind": "core",
+      "note": "W2Sigma → W2Exists: Near-supremal bad exponent yields existential scales."
+    },
+    {
+      "from": "W2D6_1",
+      "to": "W2Exists",
+      "kind": "core",
+      "note": "W2D6_1 → W2Exists: Target extremality contract."
+    },
+    {
+      "from": "W2Sigma",
+      "to": "L3_3",
+      "kind": "core",
+      "note": "W2Sigma → L3_3: WZ1: (3.6)-(3.8), pp. 13-14. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "W2Unit",
+      "to": "L3_3",
+      "kind": "core",
+      "note": "W2Unit → L3_3: WZ1: Unit-rescaling geometry and admissibility, pp. 13-14. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "L3_3",
+      "to": "W2P6_2",
+      "kind": "core",
+      "note": "L3_3 → W2P6_2: WZ1: Step 2 invokes Lemma 3.3, p. 15. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "W2Sigma",
+      "to": "W2P6_2",
+      "kind": "core",
+      "note": "W2Sigma → W2P6_2: WZ2 Section 6.2: normalized near-extremal union comparison."
+    },
+    {
+      "from": "W2D6_1",
+      "to": "W2P6_2",
+      "kind": "core",
+      "note": "W2D6_1 → W2P6_2: WZ1: Extremality premise and targets, pp. 12-17. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "W2P6_2",
+      "to": "L3_4",
+      "kind": "core",
+      "note": "W2P6_2 → L3_4: WZ1: Proof on p. 18, rho=delta^epsilon. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "W2D6_1",
+      "to": "L3_5",
+      "kind": "core",
+      "note": "W2D6_1 → L3_5: WZ1: Extremality under restriction and transport, p. 18. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "T4_2",
+      "to": "L4_3",
+      "kind": "core",
+      "note": "T4_2 → L4_3: WZ1: Multilinear bound (4.5), p. 19."
+    },
+    {
+      "from": "L3_4",
+      "to": "L4_3",
+      "kind": "core",
+      "note": "L3_4 → L4_3: WZ1: Initial robust-transversality refinement, p. 19."
+    },
+    {
+      "from": "W2P6_2",
+      "to": "L4_4",
+      "kind": "core",
+      "note": "W2P6_2 → L4_4: WZ1: Applied to obtain coarse/fine multiplicity, pp. 20-21. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "L3_4",
+      "to": "L4_5",
+      "kind": "core",
+      "note": "L3_4 → L4_5: WZ1: Applied at the start of the proof, p. 21."
+    },
+    {
+      "from": "W2P6_2",
+      "to": "L4_5",
+      "kind": "core",
+      "note": "W2P6_2 → L4_5: WZ1: Balanced cover and multiplicity bounds, pp. 21-22. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "L4_5",
+      "to": "C4_6",
+      "kind": "core",
+      "note": "L4_5 → C4_6: WZ1: Cube separation after Lemma 4.5, p. 22."
+    },
+    {
+      "from": "C4_6",
+      "to": "L4_7",
+      "kind": "core",
+      "note": "C4_6 → L4_7: WZ1: Iterated over rho_j=delta^(j/N), p. 23."
+    },
+    {
+      "from": "W2Exists",
+      "to": "L4_8",
+      "kind": "core",
+      "note": "W2Exists → L4_8: WZ1: Existence assembly explicitly cited, p. 23. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "L4_3",
+      "to": "L4_8",
+      "kind": "core",
+      "note": "L4_3 → L4_8: WZ1: Sections 4.1-4.2 combined, p. 23."
+    },
+    {
+      "from": "L4_4",
+      "to": "L4_8",
+      "kind": "core",
+      "note": "L4_4 → L4_8: WZ1: Coarsening weak planiness in that assembly."
+    },
+    {
+      "from": "L4_7",
+      "to": "L4_8",
+      "kind": "core",
+      "note": "L4_7 → L4_8: WZ1: Lipschitz refinement in that assembly."
+    },
+    {
+      "from": "W2P6_2",
+      "to": "L4_9",
+      "kind": "core",
+      "note": "W2P6_2 → L4_9: WZ1: Two cover scales and multiplicities, p. 24. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "L3_4",
+      "to": "L4_9",
+      "kind": "core",
+      "note": "L3_4 → L4_9: WZ1: Robust transversality at coarse scale, p. 24."
+    },
+    {
+      "from": "DAD",
+      "to": "L4_9",
+      "kind": "core",
+      "note": "DAD → L4_9: WZ1: Target grain entropy bound (4.15)."
+    },
+    {
+      "from": "L4_9",
+      "to": "L4_10",
+      "kind": "core",
+      "note": "L4_9 → L4_10: WZ1: Applied twice, p. 26."
+    },
+    {
+      "from": "W2P6_2",
+      "to": "L4_10",
+      "kind": "core",
+      "note": "W2P6_2 → L4_10: WZ1: Balanced cover and additional coarsening, pp. 26-27. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "L4_10",
+      "to": "L4_11",
+      "kind": "core",
+      "note": "L4_10 → L4_11: WZ1: Finite iteration in tau, pp. 28-29."
+    },
+    {
+      "from": "L4_11",
+      "to": "L4_12",
+      "kind": "core",
+      "note": "L4_11 → L4_12: WZ1: Finite iteration in rho, pp. 29-30."
+    },
+    {
+      "from": "L4_8",
+      "to": "W2P6_3",
+      "kind": "core",
+      "note": "L4_8 → W2P6_3: WZ1: Step 1, p. 30. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "L4_12",
+      "to": "W2P6_3",
+      "kind": "core",
+      "note": "L4_12 → W2P6_3: WZ1: Used in Step 1 and at completion, pp. 30,32. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "W2P6_2",
+      "to": "W2P6_3",
+      "kind": "core",
+      "note": "W2P6_2 → W2P6_3: WZ1: Coarse cover and extremal parent rescaling, p. 30. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "W2Unit",
+      "to": "W2P6_3",
+      "kind": "core",
+      "note": "W2Unit → W2P6_3: WZ1: Pass from local to global grains, pp. 30-31. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "L4_3",
+      "to": "W2P6_3",
+      "kind": "core",
+      "note": "L4_3 → W2P6_3: WZ1: Rebuild a weak local plane map, p. 31. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "L4_4",
+      "to": "W2P6_3",
+      "kind": "core",
+      "note": "L4_4 → W2P6_3: WZ1: Convert it to a coarse plane map, p. 31. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "L3_5",
+      "to": "W2P6_3",
+      "kind": "core",
+      "note": "L3_5 → W2P6_3: WZ1: Final normalization of Lipschitz constants, p. 32. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "XExt",
+      "to": "W2P6_3",
+      "kind": "core",
+      "note": "XExt → W2P6_3: WZ1: Scalar slope extension, p. 31. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "T5_2",
+      "to": "L5_3",
+      "kind": "core",
+      "note": "T5_2 → L5_3: WZ1: Apply the dot-product dichotomy, p. 37."
+    },
+    {
+      "from": "L5_3",
+      "to": "L5_4",
+      "kind": "core",
+      "note": "L5_3 → L5_4: WZ1: Apply locally in each popular slab, p. 39."
+    },
+    {
+      "from": "W2P6_2",
+      "to": "L5_4",
+      "kind": "core",
+      "note": "W2P6_2 → L5_4: WZ1: Balanced covers at rho and sqrt(rho), p. 38. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "L5_4",
+      "to": "L5_5",
+      "kind": "core",
+      "note": "L5_4 → L5_5: WZ1: Iterate over j=1,...,N, pp. 39-40."
+    },
+    {
+      "from": "L5_5",
+      "to": "C5_6",
+      "kind": "core",
+      "note": "L5_5 → C5_6: WZ1: Restate the refined conclusion via trapezoids, pp. 40-41."
+    },
+    {
+      "from": "Dtrap",
+      "to": "C5_6",
+      "kind": "core",
+      "note": "Dtrap → C5_6: WZ1: Trapezoid representation, p. 40."
+    },
+    {
+      "from": "L5_8",
+      "to": "P5_7",
+      "kind": "core",
+      "note": "L5_8 → P5_7: WZ1: Patch construction and finite sum, pp. 42-43."
+    },
+    {
+      "from": "Dtrap",
+      "to": "P5_7",
+      "kind": "core",
+      "note": "Dtrap → P5_7: WZ1: Nested input trapezoids, p. 41."
+    },
+    {
+      "from": "W2P6_3",
+      "to": "W2P6_4",
+      "kind": "core",
+      "note": "W2P6_3 → W2P6_4: WZ1: Start with Proposition 4.1 data, p. 43. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "C5_6",
+      "to": "W2P6_4",
+      "kind": "core",
+      "note": "C5_6 → W2P6_4: WZ1: Apply the trapezoid-tree corollary, p. 43. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "P5_7",
+      "to": "W2P6_4",
+      "kind": "core",
+      "note": "P5_7 → W2P6_4: WZ1: C2 approximant, p. 43. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "L3_5",
+      "to": "W2P6_4",
+      "kind": "core",
+      "note": "L3_5 → W2P6_4: WZ1: Normalize the C2 bound by vertical rescaling, p. 43. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "DAD",
+      "to": "L6_2",
+      "kind": "core",
+      "note": "DAD → L6_2: WZ1: Compare projection count with the AD upper bound, p. 44."
+    },
+    {
+      "from": "L6_2",
+      "to": "W2L6_6",
+      "kind": "core",
+      "note": "L6_2 → W2L6_6: WZ1: Final direction-counting contradiction, p. 47. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "W2P6_4",
+      "to": "L6_4",
+      "kind": "core",
+      "note": "W2P6_4 → L6_4: WZ1: Initial C2 grain example, p. 47. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "W2P6_2",
+      "to": "L6_4",
+      "kind": "core",
+      "note": "W2P6_2 → L6_4: WZ1: Cover at scale delta^epsilon_2, p. 47. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "W2L6_6",
+      "to": "L6_4",
+      "kind": "core",
+      "note": "W2L6_6 → L6_4: Replace WZ1 Lemma 6.3 and omit the direction-selection step."
+    },
+    {
+      "from": "L6_4",
+      "to": "W2P6_5",
+      "kind": "core",
+      "note": "L6_4 → W2P6_5: WZ2 proof of Proposition 6.5: inherited comparable-slope slab normalization."
+    },
+    {
+      "from": "L3_5",
+      "to": "W2P6_5",
+      "kind": "core",
+      "note": "L3_5 → W2P6_5: WZ1: Preserve extremality after anisotropic change, p. 48. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "W2P6_5",
+      "to": "W2L6_7",
+      "kind": "core",
+      "note": "W2P6_5 → W2L6_7: WZ1: Small projected union plus Holder, pp. 48-49. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "Dtwist",
+      "to": "W2L6_7",
+      "kind": "core",
+      "note": "Dtwist → W2L6_7: WZ1: Projection definition and projected shading mass. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "Dcinematic",
+      "to": "T7_2",
+      "kind": "core",
+      "note": "Dcinematic → T7_2: WZ1: Hypotheses of the imported theorem, p. 49."
+    },
+    {
+      "from": "XPYZ",
+      "to": "T7_2",
+      "kind": "core",
+      "note": "XPYZ → T7_2: WZ1: Special case of [36, Theorem 1.7], p. 49."
+    },
+    {
+      "from": "Dcinematic",
+      "to": "L7_3",
+      "kind": "core",
+      "note": "Dcinematic → L7_3: WZ1: Check the cinematic-family definition, pp. 49-50."
+    },
+    {
+      "from": "W2L6_7",
+      "to": "W2Zero",
+      "kind": "core",
+      "note": "W2L6_7 → W2Zero: WZ2 Section 6.5: small projected union, in the audited loss-budget form."
+    },
+    {
+      "from": "Dhyp",
+      "to": "L8_1",
+      "kind": "core",
+      "note": "Dhyp → L8_1: WZ1: Prune all coordinate fibres, p. 53."
+    },
+    {
+      "from": "L8_1",
+      "to": "T8_2",
+      "kind": "core",
+      "note": "L8_1 → T8_2: WZ1: Uniform dense refinement at start of proof, p. 54."
+    },
+    {
+      "from": "DFrost",
+      "to": "T8_2",
+      "kind": "core",
+      "note": "DFrost → T8_2: WZ1: Energy estimates for normalized measures, pp. 54-55."
+    },
+    {
+      "from": "Dthin",
+      "to": "L8_3",
+      "kind": "core",
+      "note": "Dthin → L8_3: WZ1: Measure good-pair set, p. 55."
+    },
+    {
+      "from": "DthinD",
+      "to": "L8_3",
+      "kind": "core",
+      "note": "DthinD → L8_3: WZ1: Target grid good-pair set, pp. 55-56."
+    },
+    {
+      "from": "T8_2",
+      "to": "L8_4",
+      "kind": "core",
+      "note": "T8_2 → L8_4: WZ1: Kaufman projection estimate applied, p. 57."
+    },
+    {
+      "from": "DthinD",
+      "to": "L8_4",
+      "kind": "core",
+      "note": "DthinD → L8_4: WZ1: Construct many radial directions, p. 56."
+    },
+    {
+      "from": "Dhyp",
+      "to": "L8_4",
+      "kind": "core",
+      "note": "Dhyp → L8_4: WZ1: 2c-uniform density of sections, pp. 56-57."
+    },
+    {
+      "from": "DFrost",
+      "to": "L8_4",
+      "kind": "core",
+      "note": "DFrost → L8_4: WZ1: Normalized nonconcentration premise, p. 56."
+    },
+    {
+      "from": "Dsep",
+      "to": "L8_4",
+      "kind": "core",
+      "note": "Dsep → L8_4: WZ1: Standard separation gives |b1-b2|>=1/2."
+    },
+    {
+      "from": "XOSW",
+      "to": "P8_6",
+      "kind": "core",
+      "note": "XOSW → P8_6: WZ1: Imported specialized bootstrap, pp. 57-58."
+    },
+    {
+      "from": "Dthin",
+      "to": "P8_6",
+      "kind": "core",
+      "note": "Dthin → P8_6: WZ1: Both ordered measure pairs must be thin."
+    },
+    {
+      "from": "P8_6",
+      "to": "P8_6p",
+      "kind": "core",
+      "note": "P8_6 → P8_6p: WZ1: Normalize grid volumes to probability measures, p. 58."
+    },
+    {
+      "from": "L8_3",
+      "to": "P8_6p",
+      "kind": "core",
+      "note": "L8_3 → P8_6p: WZ1: Re-discretize after the measure bootstrap, p. 58."
+    },
+    {
+      "from": "P8_6p",
+      "to": "C8_7",
+      "kind": "core",
+      "note": "P8_6p → C8_7: WZ1: Repeated finite bootstrap, p. 58."
+    },
+    {
+      "from": "DFrost",
+      "to": "L8_8",
+      "kind": "core",
+      "note": "DFrost → L8_8: WZ1: Initial 1/4-thin-tube seed proof, pp. 59-60."
+    },
+    {
+      "from": "L8_8",
+      "to": "P8_5",
+      "kind": "core",
+      "note": "L8_8 → P8_5: WZ1: Produce the fixed-exponent seeds, p. 61."
+    },
+    {
+      "from": "C8_7",
+      "to": "P8_5",
+      "kind": "core",
+      "note": "C8_7 → P8_5: WZ1: Improve them to exponent 1, p. 61."
+    },
+    {
+      "from": "L8_4",
+      "to": "P8_5",
+      "kind": "core",
+      "note": "L8_4 → P8_5: WZ1: Conclude large dot-product image, p. 61."
+    },
+    {
+      "from": "DFrost",
+      "to": "L8_11",
+      "kind": "core",
+      "note": "DFrost → L8_11: WZ1: Input normalized ball bound, p. 62."
+    },
+    {
+      "from": "DFrost",
+      "to": "L8_12",
+      "kind": "core",
+      "note": "DFrost → L8_12: WZ1: Input normalized ball bound, pp. 62-63."
+    },
+    {
+      "from": "L8_1",
+      "to": "L8_13",
+      "kind": "core",
+      "note": "L8_1 → L8_13: WZ1: Refine the bipartite graph X, p. 65."
+    },
+    {
+      "from": "L8_11",
+      "to": "L8_13",
+      "kind": "core",
+      "note": "L8_11 → L8_13: WZ1: Restore rescaled F, p. 65."
+    },
+    {
+      "from": "L8_12",
+      "to": "L8_13",
+      "kind": "core",
+      "note": "L8_12 → L8_13: WZ1: Coarsen the rescaled F, p. 65."
+    },
+    {
+      "from": "T8_2",
+      "to": "L8_13",
+      "kind": "core",
+      "note": "T8_2 → L8_13: WZ1: Apply Kaufman to F and radial directions, p. 65."
+    },
+    {
+      "from": "Dsep",
+      "to": "L8_13",
+      "kind": "core",
+      "note": "Dsep → L8_13: WZ1: Separated uniform setup, p. 63."
+    },
+    {
+      "from": "L8_10",
+      "to": "P8_9",
+      "kind": "core",
+      "note": "L8_10 → P8_9: WZ1: Two-ends localization for each G set, p. 66."
+    },
+    {
+      "from": "L8_13",
+      "to": "P8_9",
+      "kind": "core",
+      "note": "L8_13 → P8_9: WZ1: Compare widths or obtain expansion, p. 66."
+    },
+    {
+      "from": "L8_11",
+      "to": "P8_9",
+      "kind": "core",
+      "note": "L8_11 → P8_9: WZ1: Restore all three rescaled Frostman sets, p. 67."
+    },
+    {
+      "from": "L8_1",
+      "to": "P8_9",
+      "kind": "core",
+      "note": "L8_1 → P8_9: WZ1: Repeatedly restore uniform hypergraph density, pp. 66-67."
+    },
+    {
+      "from": "P8_5",
+      "to": "P8_9",
+      "kind": "core",
+      "note": "P8_5 → P8_9: WZ1: Expand after the strip reduction, p. 67."
+    },
+    {
+      "from": "P8_9",
+      "to": "T5_2p",
+      "kind": "core",
+      "note": "P8_9 → T5_2p: WZ1: Separated version after localization, pp. 68-69."
+    },
+    {
+      "from": "L8_1",
+      "to": "T5_2p",
+      "kind": "core",
+      "note": "L8_1 → T5_2p: WZ1: Uniformize the localized H, p. 69."
+    },
+    {
+      "from": "T5_2p",
+      "to": "T5_2",
+      "kind": "core",
+      "note": "T5_2p → T5_2: WZ1: Frostman generalization implies the AD version, p. 52."
+    },
+    {
+      "from": "DFrost",
+      "to": "T5_2",
+      "kind": "core",
+      "note": "DFrost → T5_2: WZ1: AD-to-Frostman conversion, with the size dichotomy, p. 52."
+    },
+    {
+      "from": "DAD",
+      "to": "T5_2",
+      "kind": "core",
+      "note": "DAD → T5_2: WZ1: AD hypotheses and upper counts in the size dichotomy."
+    },
+    {
+      "from": "XBCT",
+      "to": "T4_2",
+      "kind": "core",
+      "note": "XBCT → T4_2: WZ1: The external version identified on p. 19."
+    },
+    {
+      "from": "Imass",
+      "to": "L3_3",
+      "kind": "api",
+      "note": "Imass → L3_3: WZ1: Constant multiplicity, p. 13."
+    },
+    {
+      "from": "Icover",
+      "to": "W2P6_2",
+      "kind": "api",
+      "note": "Icover → W2P6_2: WZ1: Balanced covers and fine/coarse pullback, pp. 15-17. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "Imass",
+      "to": "W2P6_2",
+      "kind": "api",
+      "note": "Imass → W2P6_2: WZ1: Pigeonholing, fine/coarse mass and multiplicity. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "Iaffine",
+      "to": "L3_5",
+      "kind": "api",
+      "note": "Iaffine → L3_5: WZ1: Explicit transport obligations for the omitted proof."
+    },
+    {
+      "from": "Imass",
+      "to": "L4_3",
+      "kind": "api",
+      "note": "Imass → L4_3: WZ1: Constant multiplicity refinement, p. 19."
+    },
+    {
+      "from": "Dplane",
+      "to": "L4_4",
+      "kind": "api",
+      "note": "Dplane → L4_4: WZ1: Exact plane-map conclusion."
+    },
+    {
+      "from": "Dplane",
+      "to": "L4_5",
+      "kind": "api",
+      "note": "Dplane → L4_5: WZ1: Plane-map premise."
+    },
+    {
+      "from": "Iparams",
+      "to": "L4_7",
+      "kind": "api",
+      "note": "Iparams → L4_7: WZ1: Finite scale iteration, p. 23."
+    },
+    {
+      "from": "Imass",
+      "to": "L4_9",
+      "kind": "api",
+      "note": "Imass → L4_9: WZ1: Multiplicity and popular grain refinements, p. 24."
+    },
+    {
+      "from": "Iparams",
+      "to": "L4_11",
+      "kind": "api",
+      "note": "Iparams → L4_11: WZ1: Finite hierarchy in tau, pp. 28-29."
+    },
+    {
+      "from": "Iparams",
+      "to": "L4_12",
+      "kind": "api",
+      "note": "Iparams → L4_12: WZ1: Finite hierarchy in rho, pp. 29-30."
+    },
+    {
+      "from": "Iadgap",
+      "to": "L5_3",
+      "kind": "api",
+      "note": "Iadgap → L5_3: WZ1: Expansion contradicts sub-one-dimensional AD spacing, p. 37."
+    },
+    {
+      "from": "Icover",
+      "to": "L5_4",
+      "kind": "api",
+      "note": "Icover → L5_4: WZ1: Balanced pullback from coarse selected slabs, pp. 38-39."
+    },
+    {
+      "from": "Imass",
+      "to": "L5_5",
+      "kind": "api",
+      "note": "Imass → L5_5: WZ1: Popularity and separation refinement, p. 40."
+    },
+    {
+      "from": "Iparams",
+      "to": "L5_5",
+      "kind": "api",
+      "note": "Iparams → L5_5: WZ1: Finite iteration with changing exponent budget."
+    },
+    {
+      "from": "Icalc",
+      "to": "L5_8",
+      "kind": "api",
+      "note": "Icalc → L5_8: WZ1: Controlled smooth cutoff and C2 gluing, pp. 41-42."
+    },
+    {
+      "from": "Icalc",
+      "to": "P5_7",
+      "kind": "api",
+      "note": "Icalc → P5_7: WZ1: Finite patch sum with scale-wise disjoint supports."
+    },
+    {
+      "from": "Icalc",
+      "to": "W2L6_6",
+      "kind": "api",
+      "note": "Icalc → W2L6_6: WZ1: C2 control spreads a small derivative over the slab. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "Iaffine",
+      "to": "W2P6_5",
+      "kind": "api",
+      "note": "Iaffine → W2P6_5: WZ1: Rescale both slope and geometry, p. 48. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "Icalc",
+      "to": "L7_3",
+      "kind": "api",
+      "note": "Icalc → L7_3: WZ1: Jet estimates for a+b f+d t f."
+    },
+    {
+      "from": "W2Sigma",
+      "to": "W2Zero",
+      "kind": "api",
+      "note": "W2Sigma → W2Zero: WZ1: Nonnegativity and meaning of sigma_3. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "Iparams",
+      "to": "C8_7",
+      "kind": "api",
+      "note": "Iparams → C8_7: WZ1: Finite iteration; control 3^N c and K'."
+    },
+    {
+      "from": "Iparams",
+      "to": "P8_5",
+      "kind": "api",
+      "note": "Iparams → P8_5: WZ1: Lambda(epsilon) independent of zeta, p. 61."
+    },
+    {
+      "from": "Ientropy",
+      "to": "L8_10",
+      "kind": "api",
+      "note": "Ientropy → L8_10: WZ1: Strip covering and scale-localized pruning."
+    },
+    {
+      "from": "Iaffine",
+      "to": "L8_11",
+      "kind": "api",
+      "note": "Iaffine → L8_11: WZ1: Invert affine maps and re-cubulate, p. 62."
+    },
+    {
+      "from": "Imass",
+      "to": "L8_11",
+      "kind": "api",
+      "note": "Imass → L8_11: WZ1: Comparable rectangle occupancy by dyadic pigeonholing."
+    },
+    {
+      "from": "Imass",
+      "to": "L8_12",
+      "kind": "api",
+      "note": "Imass → L8_12: WZ1: Comparable coarse-cell occupancy."
+    },
+    {
+      "from": "Iaffine",
+      "to": "L8_13",
+      "kind": "api",
+      "note": "Iaffine → L8_13: WZ1: Dual affine transport preserving dot products, p. 65."
+    },
+    {
+      "from": "Iaffine",
+      "to": "P8_9",
+      "kind": "api",
+      "note": "Iaffine → P8_9: WZ1: Anisotropic changes and entropy scales, pp. 66-67."
+    },
+    {
+      "from": "Iaffine",
+      "to": "T5_2p",
+      "kind": "api",
+      "note": "Iaffine → T5_2p: WZ1: Common translation and separate scalar dilations, pp. 68-69."
+    },
+    {
+      "from": "L4_3",
+      "to": "L4_4",
+      "kind": "assembly",
+      "note": "L4_3 → L4_4: WZ1: Weak planiness supplies the hypothesis in the existence assembly."
+    },
+    {
+      "from": "L4_4",
+      "to": "L4_7",
+      "kind": "assembly",
+      "note": "L4_4 → L4_7: WZ1: The coarsened plane map is cube-constant."
+    },
+    {
+      "from": "L4_8",
+      "to": "L4_9",
+      "kind": "assembly",
+      "note": "L4_8 → L4_9: WZ1: Existence node supplies the generic grain lemma's input."
+    },
+    {
+      "from": "L4_7",
+      "to": "W2P6_3",
+      "kind": "assembly",
+      "note": "L4_7 → W2P6_3: WZ1: Implementation must explicitly supply a Lipschitz W before reapplying Lemma 4.12 in Step 2, pp. 31-32. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "W2P6_3",
+      "to": "L5_3",
+      "kind": "assembly",
+      "note": "W2P6_3 → L5_3: WZ1: Grain hypotheses are instantiated after localization. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "W2P6_4",
+      "to": "W2L6_6",
+      "kind": "assembly",
+      "note": "W2P6_4 → W2L6_6: WZ1: The generic slab lemma consumes the C2 and two-grain conclusions. CW interface transferred through WZ2 Sections 6.2-6.5."
+    },
+    {
+      "from": "Igeom",
+      "to": "W2CWA",
+      "kind": "api",
+      "note": "Igeom → W2CWA: Geometry and finite tube/multiset containment."
+    },
+    {
+      "from": "Igeom",
+      "to": "W2MW",
+      "kind": "api",
+      "note": "Igeom → W2MW: Essential distinction, coarse tube scales and line charts."
+    },
+    {
+      "from": "Icover",
+      "to": "W2MW",
+      "kind": "core",
+      "note": "Icover → W2MW: WZ2 Definition 2.12: uniform partitioning covers."
+    },
+    {
+      "from": "W2Unit",
+      "to": "W2MW",
+      "kind": "core",
+      "note": "W2Unit → W2MW: WZ2 Definition 2.12(ii): rescaled children."
+    },
+    {
+      "from": "W2CWA",
+      "to": "W2MW",
+      "kind": "core",
+      "note": "W2CWA → W2MW: WZ2 Definition 2.12(ii): single-scale convex count."
+    },
+    {
+      "from": "W2MW",
+      "to": "W2L2_13",
+      "kind": "core",
+      "note": "W2MW → W2L2_13: WZ2 Lemma 2.13: nested partitioning tree."
+    },
+    {
+      "from": "Icover",
+      "to": "W2L2_13",
+      "kind": "api",
+      "note": "Icover → W2L2_13: Partitioning forces compatible cluster nesting."
+    },
+    {
+      "from": "W2MW",
+      "to": "W2Sigma",
+      "kind": "core",
+      "note": "W2MW → W2Sigma: WZ2 Section 6.2 admissible class."
+    },
+    {
+      "from": "Imass",
+      "to": "W2Sigma",
+      "kind": "core",
+      "note": "Imass → W2Sigma: Average shading density, not absolute total mass."
+    },
+    {
+      "from": "W2Sigma",
+      "to": "Ienvelope",
+      "kind": "core",
+      "note": "W2Sigma → Ienvelope: A stronger counterexample exponent contradicts the supremum."
+    },
+    {
+      "from": "W2MW",
+      "to": "W2D6_1",
+      "kind": "core",
+      "note": "W2MW → W2D6_1: WZ2 Definition 6.1(1)."
+    },
+    {
+      "from": "Imass",
+      "to": "W2D6_1",
+      "kind": "core",
+      "note": "Imass → W2D6_1: WZ2 Definition 6.1(2)."
+    },
+    {
+      "from": "W2Sigma",
+      "to": "W2D6_1",
+      "kind": "core",
+      "note": "W2Sigma → W2D6_1: WZ2 Definition 6.1(3)."
+    },
+    {
+      "from": "W2L2_13",
+      "to": "W2P6_2",
+      "kind": "core",
+      "note": "W2L2_13 → W2P6_2: WZ2 proof p. 39: coarse/fine MW witnesses."
+    },
+    {
+      "from": "Ienvelope",
+      "to": "L3_3",
+      "kind": "core",
+      "note": "Ienvelope → L3_3: Normalized child multiplicity from the admissible union lower envelope."
+    },
+    {
+      "from": "Ienvelope",
+      "to": "W2P6_2",
+      "kind": "core",
+      "note": "Ienvelope → W2P6_2: Lower union bound bounds fine and coarse multiplicities."
+    },
+    {
+      "from": "Iwolffbalance",
+      "to": "W2P6_2",
+      "kind": "api",
+      "note": "Iwolffbalance → W2P6_2: Density selection and cover rebuilding in the WZ2 sketch."
+    },
+    {
+      "from": "W2L2_13",
+      "to": "Iwolffbalance",
+      "kind": "api",
+      "note": "W2L2_13 → Iwolffbalance: Tree representation of the retained cluster hierarchy."
+    },
+    {
+      "from": "W2CWA",
+      "to": "Iwolffbalance",
+      "kind": "api",
+      "note": "W2CWA → Iwolffbalance: Single-scale restriction has an explicit relative-cardinality loss."
+    },
+    {
+      "from": "Iwolffbalance",
+      "to": "L3_5",
+      "kind": "api",
+      "note": "Iwolffbalance → L3_5: Transported cover and fibre witnesses require rebuilding."
+    },
+    {
+      "from": "Ienvelope",
+      "to": "L4_3",
+      "kind": "core",
+      "note": "Ienvelope → L4_3: Near-extremal lower multiplicity in normalized count form."
+    },
+    {
+      "from": "W2P6_4",
+      "to": "W1SlabPrep",
+      "kind": "assembly",
+      "note": "W2P6_4 → W1SlabPrep: Input global/local grains to WZ1 Lemma 6.3 Steps 1-3."
+    },
+    {
+      "from": "DAD",
+      "to": "W1SlabPrep",
+      "kind": "core",
+      "note": "DAD → W1SlabPrep: Global/local upper AD bounds."
+    },
+    {
+      "from": "Imass",
+      "to": "W1SlabPrep",
+      "kind": "api",
+      "note": "Imass → W1SlabPrep: Popular fibres, tubes and grains are selected with a loss budget."
+    },
+    {
+      "from": "W1SlabPrep",
+      "to": "W2SlabCount",
+      "kind": "core",
+      "note": "W1SlabPrep → W2SlabCount: The popular-square count and nondegenerate projected normal."
+    },
+    {
+      "from": "L6_2",
+      "to": "W2SlabCount",
+      "kind": "core",
+      "note": "L6_2 → W2SlabCount: WZ2 equation (6.10): shaded segments force near orthogonality."
+    },
+    {
+      "from": "W2CWA",
+      "to": "W2SlabCount",
+      "kind": "core",
+      "note": "W2CWA → W2SlabCount: Count full tubes inside the thin convex slab."
+    },
+    {
+      "from": "W2SlabCount",
+      "to": "W2L6_6",
+      "kind": "core",
+      "note": "W2SlabCount → W2L6_6: Contradiction when the slope is flat at one point."
+    },
+    {
+      "from": "W1SlabPrep",
+      "to": "W2L6_6",
+      "kind": "core",
+      "note": "W1SlabPrep → W2L6_6: Steps 1-3 of the inherited proof."
+    },
+    {
+      "from": "W2P6_4",
+      "to": "W2P6_5",
+      "kind": "assembly",
+      "note": "W2P6_4 → W2P6_5: C2/global/local input retained by the normalized slope construction."
+    },
+    {
+      "from": "W2CWA",
+      "to": "W2L6_7",
+      "kind": "api",
+      "note": "W2CWA → W2L6_7: Single-scale axiom inherited from the multi-scale configuration."
+    },
+    {
+      "from": "W2MW",
+      "to": "W2L6_7",
+      "kind": "api",
+      "note": "W2MW → W2L6_7: A top-scale cover and its normalized child convex counts give the needed global single-scale axiom; constants absorbed."
+    },
+    {
+      "from": "DAD",
+      "to": "W2L6_7",
+      "kind": "core",
+      "note": "DAD → W2L6_7: One-dimensional AD slices bound projected length before Fubini."
+    },
+    {
+      "from": "W2CWA",
+      "to": "W2TW",
+      "kind": "core",
+      "note": "W2CWA → W2TW: A radius-r convex tube has volume O(r^2)."
+    },
+    {
+      "from": "Ientropy",
+      "to": "W2DFrost",
+      "kind": "api",
+      "note": "Ientropy → W2DFrost: Normalized mesh covering count."
+    },
+    {
+      "from": "Ientropy",
+      "to": "W2DKT",
+      "kind": "api",
+      "note": "Ientropy → W2DKT: Absolute mesh covering count."
+    },
+    {
+      "from": "Ientropy",
+      "to": "W2DUnif",
+      "kind": "api",
+      "note": "Ientropy → W2DUnif: Occupied cells in a sparse dyadic hierarchy."
+    },
+    {
+      "from": "W2TW",
+      "to": "W2DFrost",
+      "kind": "core",
+      "note": "W2TW → W2DFrost: WZ2 Remark 7.4: R4 line-parameter Frostman bound."
+    },
+    {
+      "from": "W2DFrost",
+      "to": "W2L7_6",
+      "kind": "core",
+      "note": "W2DFrost → W2L7_6: WZ2 Lemma 7.6 hypothesis."
+    },
+    {
+      "from": "W2DKT",
+      "to": "W2L7_6",
+      "kind": "api",
+      "note": "W2DKT → W2L7_6: Katz-Tao output contract."
+    },
+    {
+      "from": "XFO",
+      "to": "W2L7_6",
+      "kind": "core",
+      "note": "XFO → W2L7_6: WZ2 Lemma 7.7: content-to-net black box."
+    },
+    {
+      "from": "W2DUnif",
+      "to": "W2L7_9",
+      "kind": "api",
+      "note": "W2DUnif → W2L7_9: Uniform output convention."
+    },
+    {
+      "from": "XOSuniform",
+      "to": "W2L7_9",
+      "kind": "core",
+      "note": "XOSuniform → W2L7_9: WZ2 [11, Lemma 2.15]."
+    },
+    {
+      "from": "W2DUnif",
+      "to": "W2L7_10",
+      "kind": "core",
+      "note": "W2DUnif → W2L7_10: WZ2 Lemma 7.10 requires a uniform set."
+    },
+    {
+      "from": "XSWdecomp",
+      "to": "W2L7_10",
+      "kind": "core",
+      "note": "XSWdecomp → W2L7_10: Quoted scale-entropy decomposition."
+    },
+    {
+      "from": "XSWmerge",
+      "to": "W2L7_10",
+      "kind": "core",
+      "note": "XSWmerge → W2L7_10: Merge inversions before selecting the final Frostman scale."
+    },
+    {
+      "from": "W2DFrost",
+      "to": "W2L7_10",
+      "kind": "api",
+      "note": "W2DFrost → W2L7_10: Normalized Frostman conclusion at mesh delta/q."
+    },
+    {
+      "from": "W2DKT",
+      "to": "W2L7_11",
+      "kind": "core",
+      "note": "W2DKT → W2L7_11: The absolute local ball count survives separated replication."
+    },
+    {
+      "from": "W2L7_9",
+      "to": "W2ImageUniform",
+      "kind": "core",
+      "note": "W2L7_9 → W2ImageUniform: Uniformize the target set after incidence-level pigeonholing."
+    },
+    {
+      "from": "Dtwist",
+      "to": "W2ImageUniform",
+      "kind": "api",
+      "note": "Dtwist → W2ImageUniform: Fibre-incidence map and target inverse images."
+    },
+    {
+      "from": "Imass",
+      "to": "W2ImageUniform",
+      "kind": "api",
+      "note": "Imass → W2ImageUniform: Mass and target area match on a selected incidence level."
+    },
+    {
+      "from": "W2DFrost",
+      "to": "W2Slice",
+      "kind": "core",
+      "note": "W2DFrost → W2Slice: At least delta^(-2+loss) line-parameter cells."
+    },
+    {
+      "from": "W2L7_9",
+      "to": "W2Slice",
+      "kind": "core",
+      "note": "W2L7_9 → W2Slice: Uniform refinement of the selected three-parameter slice."
+    },
+    {
+      "from": "W2ImageUniform",
+      "to": "W2Slice",
+      "kind": "assembly",
+      "note": "W2ImageUniform → W2Slice: Selected projected-incidence shadings are the slice input."
+    },
+    {
+      "from": "W2Slice",
+      "to": "W2JetCount",
+      "kind": "assembly",
+      "note": "W2Slice → W2JetCount: Uniform rich triple set supplied to the zoom/extraction construction."
+    },
+    {
+      "from": "W2L7_10",
+      "to": "W2JetCount",
+      "kind": "core",
+      "note": "W2L7_10 → W2JetCount: A parameter cube with Frostman rescaling."
+    },
+    {
+      "from": "W2L7_6",
+      "to": "W2JetCount",
+      "kind": "core",
+      "note": "W2L7_6 → W2JetCount: Extract near-saturated Katz-Tao triples."
+    },
+    {
+      "from": "W2L7_11",
+      "to": "W2JetCount",
+      "kind": "core",
+      "note": "W2L7_11 → W2JetCount: Replicate while retaining the saturation deficit."
+    },
+    {
+      "from": "L7_3",
+      "to": "W2JetCount",
+      "kind": "core",
+      "note": "L7_3 → W2JetCount: Parameter/jet bi-Lipschitz comparison and cinematic geometry."
+    },
+    {
+      "from": "W2DKT",
+      "to": "W2JetCount",
+      "kind": "api",
+      "note": "W2DKT → W2JetCount: Absolute one-dimensional ball count for C2 curves."
+    },
+    {
+      "from": "W2JetCount",
+      "to": "W2AreaCompare",
+      "kind": "assembly",
+      "note": "W2JetCount → W2AreaCompare: The separated cinematic set and retained projected mass."
+    },
+    {
+      "from": "T7_2",
+      "to": "W2AreaCompare",
+      "kind": "core",
+      "note": "T7_2 → W2AreaCompare: Cinematic L3/2 maximal estimate with a separately reserved exponent."
+    },
+    {
+      "from": "Imass",
+      "to": "W2AreaCompare",
+      "kind": "api",
+      "note": "Imass → W2AreaCompare: Uniformly dense tubes give projected area mass."
+    },
+    {
+      "from": "Iparams",
+      "to": "W2AreaCompare",
+      "kind": "api",
+      "note": "Iparams → W2AreaCompare: Convert the delta-loss to a mesh-ratio loss."
+    },
+    {
+      "from": "W2AreaCompare",
+      "to": "W2L7_12",
+      "kind": "core",
+      "note": "W2AreaCompare → W2L7_12: Local area ratio plus uniform target-cell comparison."
+    },
+    {
+      "from": "W2ImageUniform",
+      "to": "W2L7_12",
+      "kind": "core",
+      "note": "W2ImageUniform → W2L7_12: Transfer the local comparison through the uniform projected set."
+    },
+    {
+      "from": "W2TW",
+      "to": "W2L7_12",
+      "kind": "api",
+      "note": "W2TW → W2L7_12: Tube-Wolff hypothesis of the one-step lemma."
+    },
+    {
+      "from": "W2L7_9",
+      "to": "IcoarseTW",
+      "kind": "core",
+      "note": "W2L7_9 → IcoarseTW: Uniformity in line-parameter space makes coarse child counts comparable."
+    },
+    {
+      "from": "W2TW",
+      "to": "IcoarseTW",
+      "kind": "core",
+      "note": "W2TW → IcoarseTW: Transfer the normalized radius-squared count to uniform coarse parents."
+    },
+    {
+      "from": "Imass",
+      "to": "IcoarseTW",
+      "kind": "api",
+      "note": "Imass → IcoarseTW: Coarse shading density and neighbourhood transport."
+    },
+    {
+      "from": "W2L7_12",
+      "to": "W2Iterate",
+      "kind": "core",
+      "note": "W2L7_12 → W2Iterate: One-step area ratios telescope."
+    },
+    {
+      "from": "IcoarseTW",
+      "to": "W2Iterate",
+      "kind": "core",
+      "note": "IcoarseTW → W2Iterate: Admissible coarse family and target-neighbourhood compatibility at every step."
+    },
+    {
+      "from": "Iparams",
+      "to": "W2Iterate",
+      "kind": "api",
+      "note": "Iparams → W2Iterate: Finite iteration loss hierarchy and terminal-scale choice."
+    },
+    {
+      "from": "W2Iterate",
+      "to": "W2P7_1",
+      "kind": "core",
+      "note": "W2Iterate → W2P7_1: The terminal coarse curve has positive neighbourhood area."
+    },
+    {
+      "from": "W2P7_1",
+      "to": "W2P6_8",
+      "kind": "core",
+      "note": "W2P7_1 → W2P6_8: The Tube-Wolff statement is stronger than the required convex-Wolff statement."
+    },
+    {
+      "from": "W2TW",
+      "to": "W2P6_8",
+      "kind": "core",
+      "note": "W2TW → W2P6_8: Convert convex Wolff to the weaker Tube-Wolff input."
+    },
+    {
+      "from": "W2P6_8",
+      "to": "W2Zero",
+      "kind": "core",
+      "note": "W2P6_8 → W2Zero: Projected-area lower bound at exponent sigma/4."
+    },
+    {
+      "from": "Iparams",
+      "to": "W2Zero",
+      "kind": "api",
+      "note": "Iparams → W2Zero: Match density, convex errors and scale thresholds before comparison."
+    },
+    {
+      "from": "W2Zero",
+      "to": "W2T5_2",
+      "kind": "core",
+      "note": "W2Zero → W2T5_2: A failed root estimate would produce a positive bad exponent."
+    },
+    {
+      "from": "W2Sigma",
+      "to": "W2T5_2",
+      "kind": "core",
+      "note": "W2Sigma → W2T5_2: Counterexample supremum connects deficit zero to the requested estimate."
+    },
+    {
+      "from": "Igeom",
+      "to": "W2T5_2",
+      "kind": "api",
+      "note": "Ienvelope | WZ2 Section 6.2: consequence | Uniform lower envelope for admissible unions"
+    }
+  ],
+  "views": [
+    {
+      "id": "overview",
+      "nodes": [
+        "W2MW",
+        "W2L2_13",
+        "W2Sigma",
+        "W2D6_1",
+        "W2P6_2",
+        "W2P6_3",
+        "W2P6_4",
+        "T5_2",
+        "W2L6_6",
+        "W2P6_5",
+        "W2L6_7",
+        "W2Zero",
+        "W2JetCount",
+        "W2L7_12",
+        "T7_2",
+        "W2P7_1",
+        "W2P6_8",
+        "W2T5_2"
+      ],
+      "edges": [
+        {
+          "from": "W2MW",
+          "to": "W2L2_13",
+          "kind": "core",
+          "note": "W2MW → W2L2_13: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2Sigma",
+          "to": "W2D6_1",
+          "kind": "core",
+          "note": "W2Sigma → W2D6_1: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2L2_13",
+          "to": "W2P6_2",
+          "kind": "core",
+          "note": "W2L2_13 → W2P6_2: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2D6_1",
+          "to": "W2P6_2",
+          "kind": "core",
+          "note": "W2D6_1 → W2P6_2: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2P6_2",
+          "to": "W2P6_3",
+          "kind": "core",
+          "note": "W2P6_2 → W2P6_3: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2P6_3",
+          "to": "W2P6_4",
+          "kind": "core",
+          "note": "W2P6_3 → W2P6_4: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "T5_2",
+          "to": "W2P6_4",
+          "kind": "compressed",
+          "note": "T5_2 → W2P6_4: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2P6_4",
+          "to": "W2L6_6",
+          "kind": "compressed",
+          "note": "W2P6_4 → W2L6_6: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2L6_6",
+          "to": "W2P6_5",
+          "kind": "compressed",
+          "note": "W2L6_6 → W2P6_5: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2P6_5",
+          "to": "W2L6_7",
+          "kind": "core",
+          "note": "W2P6_5 → W2L6_7: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2L6_7",
+          "to": "W2Zero",
+          "kind": "core",
+          "note": "W2L6_7 → W2Zero: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2JetCount",
+          "to": "W2L7_12",
+          "kind": "compressed",
+          "note": "W2JetCount → W2L7_12: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "T7_2",
+          "to": "W2L7_12",
+          "kind": "compressed",
+          "note": "T7_2 → W2L7_12: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2L7_12",
+          "to": "W2P7_1",
+          "kind": "compressed",
+          "note": "W2L7_12 → W2P7_1: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2P7_1",
+          "to": "W2P6_8",
+          "kind": "core",
+          "note": "W2P7_1 → W2P6_8: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2P6_8",
+          "to": "W2Zero",
+          "kind": "core",
+          "note": "W2P6_8 → W2Zero: Core proof path; full prerequisites are on the node cards and detailed diagrams."
+        },
+        {
+          "from": "W2Zero",
+          "to": "W2T5_2",
+          "kind": "core",
+          "note": "W2T5_2 | WZ2 Theorem 5.2 | Discrete union estimate for multi-scale convex Wolff tubes"
+        }
+      ],
+      "title": "Core proof DAG",
+      "description": "Core proof paths. Full definition/API dependencies are expanded in the section views and unified graph."
+    },
+    {
+      "id": "scales",
+      "nodes": [
+        "W2P6_2",
+        "L3_3",
+        "L3_4",
+        "L3_5",
+        "W2Exists",
+        "W2L2_13",
+        "Ienvelope",
+        "W2D6_1",
+        "W2Sigma",
+        "W2MW",
+        "W2CWA",
+        "W2Unit",
+        "Icover",
+        "Imass",
+        "Iparams",
+        "Iaffine",
+        "Iwolffbalance"
+      ],
+      "edges": [
+        {
+          "from": "Imass",
+          "to": "Icover",
+          "kind": "api",
+          "note": "Imass → Icover: WZ1: Balanced mass pullback needs multiplicity control."
+        },
+        {
+          "from": "Iaffine",
+          "to": "W2Unit",
+          "kind": "api",
+          "note": "Iaffine → W2Unit: WZ1: Definition 3.2 and (3.3)-(3.4). CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "Icover",
+          "to": "W2Unit",
+          "kind": "api",
+          "note": "Icover → W2Unit: WZ1: Children must be covered by the chosen parent. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "W2D6_1",
+          "to": "W2Exists",
+          "kind": "core",
+          "note": "W2D6_1 → W2Exists: Target extremality contract."
+        },
+        {
+          "from": "L3_3",
+          "to": "W2P6_2",
+          "kind": "core",
+          "note": "L3_3 → W2P6_2: WZ1: Step 2 invokes Lemma 3.3, p. 15. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "W2D6_1",
+          "to": "W2P6_2",
+          "kind": "core",
+          "note": "W2D6_1 → W2P6_2: WZ1: Extremality premise and targets, pp. 12-17. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "W2P6_2",
+          "to": "L3_4",
+          "kind": "core",
+          "note": "W2P6_2 → L3_4: WZ1: Proof on p. 18, rho=delta^epsilon. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "W2D6_1",
+          "to": "L3_5",
+          "kind": "core",
+          "note": "W2D6_1 → L3_5: WZ1: Extremality under restriction and transport, p. 18. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "W2Unit",
+          "to": "W2MW",
+          "kind": "core",
+          "note": "W2Unit → W2MW: WZ2 Definition 2.12(ii): rescaled children."
+        },
+        {
+          "from": "W2CWA",
+          "to": "W2MW",
+          "kind": "core",
+          "note": "W2CWA → W2MW: WZ2 Definition 2.12(ii): single-scale convex count."
+        },
+        {
+          "from": "W2MW",
+          "to": "W2L2_13",
+          "kind": "core",
+          "note": "W2MW → W2L2_13: WZ2 Lemma 2.13: nested partitioning tree."
+        },
+        {
+          "from": "W2MW",
+          "to": "W2Sigma",
+          "kind": "core",
+          "note": "W2MW → W2Sigma: WZ2 Section 6.2 admissible class."
+        },
+        {
+          "from": "W2Sigma",
+          "to": "Ienvelope",
+          "kind": "core",
+          "note": "W2Sigma → Ienvelope: A stronger counterexample exponent contradicts the supremum."
+        },
+        {
+          "from": "Ienvelope",
+          "to": "L3_3",
+          "kind": "core",
+          "note": "Ienvelope → L3_3: Normalized child multiplicity from the admissible union lower envelope."
+        },
+        {
+          "from": "Iwolffbalance",
+          "to": "W2P6_2",
+          "kind": "api",
+          "note": "Iwolffbalance → W2P6_2: Density selection and cover rebuilding in the WZ2 sketch."
+        },
+        {
+          "from": "W2L2_13",
+          "to": "Iwolffbalance",
+          "kind": "api",
+          "note": "W2L2_13 → Iwolffbalance: Tree representation of the retained cluster hierarchy."
+        },
+        {
+          "from": "Iwolffbalance",
+          "to": "L3_5",
+          "kind": "api",
+          "note": "Iwolffbalance | WZ2 proof operation | Restriction and rebuilding of cover witnesses"
+        }
+      ],
+      "title": "Wolff infrastructure and self-similarity",
+      "description": "WZ2 definitions replace sticky admissibility; multiplicities keep the total cardinality visible."
+    },
+    {
+      "id": "plane",
+      "nodes": [
+        "L4_8",
+        "W2Exists",
+        "L4_4",
+        "L4_7",
+        "L4_5",
+        "C4_6",
+        "L4_3",
+        "W2P6_2",
+        "L3_4",
+        "T4_2",
+        "W2D6_1",
+        "Dplane",
+        "XBCT",
+        "Imass",
+        "Ienvelope"
+      ],
+      "edges": [
+        {
+          "from": "W2D6_1",
+          "to": "W2Exists",
+          "kind": "core",
+          "note": "W2D6_1 → W2Exists: Target extremality contract."
+        },
+        {
+          "from": "W2D6_1",
+          "to": "W2P6_2",
+          "kind": "core",
+          "note": "W2D6_1 → W2P6_2: WZ1: Extremality premise and targets, pp. 12-17. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "W2P6_2",
+          "to": "L3_4",
+          "kind": "core",
+          "note": "W2P6_2 → L3_4: WZ1: Proof on p. 18, rho=delta^epsilon. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "T4_2",
+          "to": "L4_3",
+          "kind": "core",
+          "note": "T4_2 → L4_3: WZ1: Multilinear bound (4.5), p. 19."
+        },
+        {
+          "from": "L3_4",
+          "to": "L4_3",
+          "kind": "core",
+          "note": "L3_4 → L4_3: WZ1: Initial robust-transversality refinement, p. 19."
+        },
+        {
+          "from": "L3_4",
+          "to": "L4_5",
+          "kind": "core",
+          "note": "L3_4 → L4_5: WZ1: Applied at the start of the proof, p. 21."
+        },
+        {
+          "from": "L4_5",
+          "to": "C4_6",
+          "kind": "core",
+          "note": "L4_5 → C4_6: WZ1: Cube separation after Lemma 4.5, p. 22."
+        },
+        {
+          "from": "C4_6",
+          "to": "L4_7",
+          "kind": "core",
+          "note": "C4_6 → L4_7: WZ1: Iterated over rho_j=delta^(j/N), p. 23."
+        },
+        {
+          "from": "W2Exists",
+          "to": "L4_8",
+          "kind": "core",
+          "note": "W2Exists → L4_8: WZ1: Existence assembly explicitly cited, p. 23. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "L4_7",
+          "to": "L4_8",
+          "kind": "core",
+          "note": "L4_7 → L4_8: WZ1: Lipschitz refinement in that assembly."
+        },
+        {
+          "from": "XBCT",
+          "to": "T4_2",
+          "kind": "core",
+          "note": "XBCT → T4_2: WZ1: The external version identified on p. 19."
+        },
+        {
+          "from": "Dplane",
+          "to": "L4_4",
+          "kind": "api",
+          "note": "Dplane → L4_4: WZ1: Exact plane-map conclusion."
+        },
+        {
+          "from": "Dplane",
+          "to": "L4_5",
+          "kind": "api",
+          "note": "Dplane → L4_5: WZ1: Plane-map premise."
+        },
+        {
+          "from": "L4_3",
+          "to": "L4_4",
+          "kind": "assembly",
+          "note": "L4_3 → L4_4: WZ1: Weak planiness supplies the hypothesis in the existence assembly."
+        },
+        {
+          "from": "L4_4",
+          "to": "L4_7",
+          "kind": "assembly",
+          "note": "L4_4 → L4_7: WZ1: The coarsened plane map is cube-constant."
+        },
+        {
+          "from": "Imass",
+          "to": "W2D6_1",
+          "kind": "core",
+          "note": "Imass → W2D6_1: WZ2 Definition 6.1(2)."
+        },
+        {
+          "from": "Ienvelope",
+          "to": "W2P6_2",
+          "kind": "core",
+          "note": "Ienvelope | WZ2 Section 6.2: consequence | Uniform lower envelope for admissible unions"
+        }
+      ],
+      "title": "Plane map and Lipschitz refinement",
+      "description": "The WZ1 Section 4.1 proof is expanded with the new coarse/fine interface."
+    },
+    {
+      "id": "grains",
+      "nodes": [
+        "W2P6_3",
+        "L3_5",
+        "L4_11",
+        "L4_12",
+        "L4_8",
+        "L4_9",
+        "L4_10",
+        "L4_3",
+        "L4_4",
+        "L4_7",
+        "W2P6_2",
+        "L3_4",
+        "W2Unit",
+        "DAD",
+        "XExt",
+        "Dplane",
+        "Icover",
+        "Iparams"
+      ],
+      "edges": [
+        {
+          "from": "Icover",
+          "to": "W2Unit",
+          "kind": "api",
+          "note": "Icover → W2Unit: WZ1: Children must be covered by the chosen parent. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "W2P6_2",
+          "to": "L3_4",
+          "kind": "core",
+          "note": "W2P6_2 → L3_4: WZ1: Proof on p. 18, rho=delta^epsilon. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "L3_4",
+          "to": "L4_3",
+          "kind": "core",
+          "note": "L3_4 → L4_3: WZ1: Initial robust-transversality refinement, p. 19."
+        },
+        {
+          "from": "L4_7",
+          "to": "L4_8",
+          "kind": "core",
+          "note": "L4_7 → L4_8: WZ1: Lipschitz refinement in that assembly."
+        },
+        {
+          "from": "DAD",
+          "to": "L4_9",
+          "kind": "core",
+          "note": "DAD → L4_9: WZ1: Target grain entropy bound (4.15)."
+        },
+        {
+          "from": "L4_9",
+          "to": "L4_10",
+          "kind": "core",
+          "note": "L4_9 → L4_10: WZ1: Applied twice, p. 26."
+        },
+        {
+          "from": "L4_10",
+          "to": "L4_11",
+          "kind": "core",
+          "note": "L4_10 → L4_11: WZ1: Finite iteration in tau, pp. 28-29."
+        },
+        {
+          "from": "L4_11",
+          "to": "L4_12",
+          "kind": "core",
+          "note": "L4_11 → L4_12: WZ1: Finite iteration in rho, pp. 29-30."
+        },
+        {
+          "from": "L4_12",
+          "to": "W2P6_3",
+          "kind": "core",
+          "note": "L4_12 → W2P6_3: WZ1: Used in Step 1 and at completion, pp. 30,32. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "W2Unit",
+          "to": "W2P6_3",
+          "kind": "core",
+          "note": "W2Unit → W2P6_3: WZ1: Pass from local to global grains, pp. 30-31. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "L3_5",
+          "to": "W2P6_3",
+          "kind": "core",
+          "note": "L3_5 → W2P6_3: WZ1: Final normalization of Lipschitz constants, p. 32. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "XExt",
+          "to": "W2P6_3",
+          "kind": "core",
+          "note": "XExt → W2P6_3: WZ1: Scalar slope extension, p. 31. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "Icover",
+          "to": "W2P6_2",
+          "kind": "api",
+          "note": "Icover → W2P6_2: WZ1: Balanced covers and fine/coarse pullback, pp. 15-17. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "Dplane",
+          "to": "L4_4",
+          "kind": "api",
+          "note": "Dplane → L4_4: WZ1: Exact plane-map conclusion."
+        },
+        {
+          "from": "Iparams",
+          "to": "L4_7",
+          "kind": "api",
+          "note": "Iparams → L4_7: WZ1: Finite scale iteration, p. 23."
+        },
+        {
+          "from": "L4_3",
+          "to": "L4_4",
+          "kind": "assembly",
+          "note": "L4_3 → L4_4: WZ1: Weak planiness supplies the hypothesis in the existence assembly."
+        },
+        {
+          "from": "L4_4",
+          "to": "L4_7",
+          "kind": "assembly",
+          "note": "L4_4 → L4_7: WZ1: The coarsened plane map is cube-constant."
+        },
+        {
+          "from": "L4_8",
+          "to": "L4_9",
+          "kind": "assembly",
+          "note": "Iparams | Quantifier API | Small-parameter and finite-iteration contracts"
+        }
+      ],
+      "title": "Local and global grains",
+      "description": "The upper AD covering structure from WZ1 Section 4.2 supplies WZ2 Proposition 6.3."
+    },
+    {
+      "id": "regularity",
+      "nodes": [
+        "W2P6_4",
+        "L5_8",
+        "P5_7",
+        "C5_6",
+        "L5_3",
+        "L5_5",
+        "L5_4",
+        "T5_2",
+        "W2P6_2",
+        "W2P6_3",
+        "L3_5",
+        "Icalc",
+        "Iadgap",
+        "Dtrap",
+        "Imass",
+        "Icover"
+      ],
+      "edges": [
+        {
+          "from": "Imass",
+          "to": "Icover",
+          "kind": "api",
+          "note": "Imass → Icover: WZ1: Balanced mass pullback needs multiplicity control."
+        },
+        {
+          "from": "W2P6_2",
+          "to": "W2P6_3",
+          "kind": "core",
+          "note": "W2P6_2 → W2P6_3: WZ1: Coarse cover and extremal parent rescaling, p. 30. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "L3_5",
+          "to": "W2P6_3",
+          "kind": "core",
+          "note": "L3_5 → W2P6_3: WZ1: Final normalization of Lipschitz constants, p. 32. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "T5_2",
+          "to": "L5_3",
+          "kind": "core",
+          "note": "T5_2 → L5_3: WZ1: Apply the dot-product dichotomy, p. 37."
+        },
+        {
+          "from": "L5_3",
+          "to": "L5_4",
+          "kind": "core",
+          "note": "L5_3 → L5_4: WZ1: Apply locally in each popular slab, p. 39."
+        },
+        {
+          "from": "L5_4",
+          "to": "L5_5",
+          "kind": "core",
+          "note": "L5_4 → L5_5: WZ1: Iterate over j=1,...,N, pp. 39-40."
+        },
+        {
+          "from": "L5_5",
+          "to": "C5_6",
+          "kind": "core",
+          "note": "L5_5 → C5_6: WZ1: Restate the refined conclusion via trapezoids, pp. 40-41."
+        },
+        {
+          "from": "Dtrap",
+          "to": "C5_6",
+          "kind": "core",
+          "note": "Dtrap → C5_6: WZ1: Trapezoid representation, p. 40."
+        },
+        {
+          "from": "L5_8",
+          "to": "P5_7",
+          "kind": "core",
+          "note": "L5_8 → P5_7: WZ1: Patch construction and finite sum, pp. 42-43."
+        },
+        {
+          "from": "Dtrap",
+          "to": "P5_7",
+          "kind": "core",
+          "note": "Dtrap → P5_7: WZ1: Nested input trapezoids, p. 41."
+        },
+        {
+          "from": "C5_6",
+          "to": "W2P6_4",
+          "kind": "core",
+          "note": "C5_6 → W2P6_4: WZ1: Apply the trapezoid-tree corollary, p. 43. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "P5_7",
+          "to": "W2P6_4",
+          "kind": "core",
+          "note": "P5_7 → W2P6_4: WZ1: C2 approximant, p. 43. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "Icover",
+          "to": "W2P6_2",
+          "kind": "api",
+          "note": "Icover → W2P6_2: WZ1: Balanced covers and fine/coarse pullback, pp. 15-17. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "Iadgap",
+          "to": "L5_3",
+          "kind": "api",
+          "note": "Iadgap → L5_3: WZ1: Expansion contradicts sub-one-dimensional AD spacing, p. 37."
+        },
+        {
+          "from": "Icalc",
+          "to": "L5_8",
+          "kind": "api",
+          "note": "Icalc → L5_8: WZ1: Controlled smooth cutoff and C2 gluing, pp. 41-42."
+        },
+        {
+          "from": "W2P6_3",
+          "to": "L5_3",
+          "kind": "assembly",
+          "note": "Icover | Cover API | Balanced coarse/fine configurations"
+        }
+      ],
+      "title": "C2 regularity of the global slope",
+      "description": "Retain WZ1 Sections 5 and 8: dot-product expansion yields a compatible trapezoid tree."
+    },
+    {
+      "id": "slope",
+      "nodes": [
+        "W2L6_7",
+        "W2P6_5",
+        "L6_4",
+        "W2L6_6",
+        "W2SlabCount",
+        "W1SlabPrep",
+        "L6_2",
+        "W2P6_4",
+        "W2P6_2",
+        "L3_5",
+        "W2CWA",
+        "W2D6_1",
+        "Dtwist",
+        "Icalc",
+        "DAD"
+      ],
+      "edges": [
+        {
+          "from": "Icalc",
+          "to": "Dtwist",
+          "kind": "api",
+          "note": "Icalc → Dtwist: WZ1: Twisted lines are C2 curves."
+        },
+        {
+          "from": "W2D6_1",
+          "to": "W2P6_2",
+          "kind": "core",
+          "note": "W2D6_1 → W2P6_2: WZ1: Extremality premise and targets, pp. 12-17. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "W2D6_1",
+          "to": "L3_5",
+          "kind": "core",
+          "note": "W2D6_1 → L3_5: WZ1: Extremality under restriction and transport, p. 18. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "L3_5",
+          "to": "W2P6_4",
+          "kind": "core",
+          "note": "L3_5 → W2P6_4: WZ1: Normalize the C2 bound by vertical rescaling, p. 43. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "DAD",
+          "to": "L6_2",
+          "kind": "core",
+          "note": "DAD → L6_2: WZ1: Compare projection count with the AD upper bound, p. 44."
+        },
+        {
+          "from": "W2P6_2",
+          "to": "L6_4",
+          "kind": "core",
+          "note": "W2P6_2 → L6_4: WZ1: Cover at scale delta^epsilon_2, p. 47. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "W2L6_6",
+          "to": "L6_4",
+          "kind": "core",
+          "note": "W2L6_6 → L6_4: Replace WZ1 Lemma 6.3 and omit the direction-selection step."
+        },
+        {
+          "from": "L6_4",
+          "to": "W2P6_5",
+          "kind": "core",
+          "note": "L6_4 → W2P6_5: WZ2 proof of Proposition 6.5: inherited comparable-slope slab normalization."
+        },
+        {
+          "from": "W2P6_5",
+          "to": "W2L6_7",
+          "kind": "core",
+          "note": "W2P6_5 → W2L6_7: WZ1: Small projected union plus Holder, pp. 48-49. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "Dtwist",
+          "to": "W2L6_7",
+          "kind": "core",
+          "note": "Dtwist → W2L6_7: WZ1: Projection definition and projected shading mass. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "Icalc",
+          "to": "W2L6_6",
+          "kind": "api",
+          "note": "Icalc → W2L6_6: WZ1: C2 control spreads a small derivative over the slab. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "W2P6_4",
+          "to": "W1SlabPrep",
+          "kind": "assembly",
+          "note": "W2P6_4 → W1SlabPrep: Input global/local grains to WZ1 Lemma 6.3 Steps 1-3."
+        },
+        {
+          "from": "DAD",
+          "to": "W1SlabPrep",
+          "kind": "core",
+          "note": "DAD → W1SlabPrep: Global/local upper AD bounds."
+        },
+        {
+          "from": "W1SlabPrep",
+          "to": "W2SlabCount",
+          "kind": "core",
+          "note": "W1SlabPrep → W2SlabCount: The popular-square count and nondegenerate projected normal."
+        },
+        {
+          "from": "L6_2",
+          "to": "W2SlabCount",
+          "kind": "core",
+          "note": "L6_2 → W2SlabCount: WZ2 equation (6.10): shaded segments force near orthogonality."
+        },
+        {
+          "from": "W2CWA",
+          "to": "W2SlabCount",
+          "kind": "core",
+          "note": "W2CWA → W2SlabCount: Count full tubes inside the thin convex slab."
+        },
+        {
+          "from": "W2SlabCount",
+          "to": "W2L6_6",
+          "kind": "core",
+          "note": "DAD | WZ2 Section 6.1: ADset | Upper AD covering condition"
+        }
+      ],
+      "title": "Nonsingular slope: the new slab argument",
+      "description": "WZ2 Lemma 6.6 replaces only the direction-separated endpoint of WZ1 Lemma 6.3."
+    },
+    {
+      "id": "projection",
+      "nodes": [
+        "W2T5_2",
+        "W2Zero",
+        "W2P6_8",
+        "W2P7_1",
+        "W2L6_7",
+        "W2Iterate",
+        "W2L7_12",
+        "IcoarseTW",
+        "W2ImageUniform",
+        "W2AreaCompare",
+        "W2L7_9",
+        "W2TW",
+        "W2CWA",
+        "Iparams",
+        "Imass",
+        "Dtwist"
+      ],
+      "edges": [
+        {
+          "from": "Dtwist",
+          "to": "W2L6_7",
+          "kind": "core",
+          "note": "Dtwist → W2L6_7: WZ1: Projection definition and projected shading mass. CW interface transferred through WZ2 Sections 6.2-6.5."
+        },
+        {
+          "from": "W2L6_7",
+          "to": "W2Zero",
+          "kind": "core",
+          "note": "W2L6_7 → W2Zero: WZ2 Section 6.5: small projected union, in the audited loss-budget form."
+        },
+        {
+          "from": "W2CWA",
+          "to": "W2L6_7",
+          "kind": "api",
+          "note": "W2CWA → W2L6_7: Single-scale axiom inherited from the multi-scale configuration."
+        },
+        {
+          "from": "W2CWA",
+          "to": "W2TW",
+          "kind": "core",
+          "note": "W2CWA → W2TW: A radius-r convex tube has volume O(r^2)."
+        },
+        {
+          "from": "W2L7_9",
+          "to": "W2ImageUniform",
+          "kind": "core",
+          "note": "W2L7_9 → W2ImageUniform: Uniformize the target set after incidence-level pigeonholing."
+        },
+        {
+          "from": "Dtwist",
+          "to": "W2ImageUniform",
+          "kind": "api",
+          "note": "Dtwist → W2ImageUniform: Fibre-incidence map and target inverse images."
+        },
+        {
+          "from": "Imass",
+          "to": "W2ImageUniform",
+          "kind": "api",
+          "note": "Imass → W2ImageUniform: Mass and target area match on a selected incidence level."
+        },
+        {
+          "from": "Imass",
+          "to": "W2AreaCompare",
+          "kind": "api",
+          "note": "Imass → W2AreaCompare: Uniformly dense tubes give projected area mass."
+        },
+        {
+          "from": "Iparams",
+          "to": "W2AreaCompare",
+          "kind": "api",
+          "note": "Iparams → W2AreaCompare: Convert the delta-loss to a mesh-ratio loss."
+        },
+        {
+          "from": "W2AreaCompare",
+          "to": "W2L7_12",
+          "kind": "core",
+          "note": "W2AreaCompare → W2L7_12: Local area ratio plus uniform target-cell comparison."
+        },
+        {
+          "from": "W2ImageUniform",
+          "to": "W2L7_12",
+          "kind": "core",
+          "note": "W2ImageUniform → W2L7_12: Transfer the local comparison through the uniform projected set."
+        },
+        {
+          "from": "W2TW",
+          "to": "W2L7_12",
+          "kind": "api",
+          "note": "W2TW → W2L7_12: Tube-Wolff hypothesis of the one-step lemma."
+        },
+        {
+          "from": "W2L7_9",
+          "to": "IcoarseTW",
+          "kind": "core",
+          "note": "W2L7_9 → IcoarseTW: Uniformity in line-parameter space makes coarse child counts comparable."
+        },
+        {
+          "from": "W2TW",
+          "to": "IcoarseTW",
+          "kind": "core",
+          "note": "W2TW → IcoarseTW: Transfer the normalized radius-squared count to uniform coarse parents."
+        },
+        {
+          "from": "Imass",
+          "to": "IcoarseTW",
+          "kind": "api",
+          "note": "Imass → IcoarseTW: Coarse shading density and neighbourhood transport."
+        },
+        {
+          "from": "W2L7_12",
+          "to": "W2Iterate",
+          "kind": "core",
+          "note": "W2L7_12 → W2Iterate: One-step area ratios telescope."
+        },
+        {
+          "from": "IcoarseTW",
+          "to": "W2Iterate",
+          "kind": "core",
+          "note": "IcoarseTW → W2Iterate: Admissible coarse family and target-neighbourhood compatibility at every step."
+        },
+        {
+          "from": "W2Iterate",
+          "to": "W2P7_1",
+          "kind": "core",
+          "note": "W2Iterate → W2P7_1: The terminal coarse curve has positive neighbourhood area."
+        },
+        {
+          "from": "W2P7_1",
+          "to": "W2P6_8",
+          "kind": "core",
+          "note": "W2P7_1 → W2P6_8: The Tube-Wolff statement is stronger than the required convex-Wolff statement."
+        },
+        {
+          "from": "W2P6_8",
+          "to": "W2Zero",
+          "kind": "core",
+          "note": "W2P6_8 → W2Zero: Projected-area lower bound at exponent sigma/4."
+        },
+        {
+          "from": "W2Zero",
+          "to": "W2T5_2",
+          "kind": "core",
+          "note": "Dtwist | WZ1 Def. 6.1 / WZ2 Sec. 6.5 | Twisted projection"
+        }
+      ],
+      "title": "Twisted projection and scale iteration",
+      "description": "Section 7 proves a lower bound using only Tube Wolff; the two area bounds close the contradiction."
+    },
+    {
+      "id": "cinematic",
+      "nodes": [
+        "W2L7_12",
+        "W2AreaCompare",
+        "W2JetCount",
+        "W2Slice",
+        "W2ImageUniform",
+        "W2L7_11",
+        "W2L7_6",
+        "W2L7_10",
+        "W2L7_9",
+        "T7_2",
+        "L7_3",
+        "W2DKT",
+        "W2DFrost",
+        "W2DUnif",
+        "W2TW",
+        "Dcinematic",
+        "XFO",
+        "XOSuniform",
+        "XSWdecomp",
+        "XSWmerge",
+        "XPYZ",
+        "Iparams"
+      ],
+      "edges": [
+        {
+          "from": "Dcinematic",
+          "to": "T7_2",
+          "kind": "core",
+          "note": "Dcinematic → T7_2: WZ1: Hypotheses of the imported theorem, p. 49."
+        },
+        {
+          "from": "XPYZ",
+          "to": "T7_2",
+          "kind": "core",
+          "note": "XPYZ → T7_2: WZ1: Special case of [36, Theorem 1.7], p. 49."
+        },
+        {
+          "from": "Dcinematic",
+          "to": "L7_3",
+          "kind": "core",
+          "note": "Dcinematic → L7_3: WZ1: Check the cinematic-family definition, pp. 49-50."
+        },
+        {
+          "from": "W2TW",
+          "to": "W2DFrost",
+          "kind": "core",
+          "note": "W2TW → W2DFrost: WZ2 Remark 7.4: R4 line-parameter Frostman bound."
+        },
+        {
+          "from": "W2DFrost",
+          "to": "W2L7_6",
+          "kind": "core",
+          "note": "W2DFrost → W2L7_6: WZ2 Lemma 7.6 hypothesis."
+        },
+        {
+          "from": "W2DKT",
+          "to": "W2L7_6",
+          "kind": "api",
+          "note": "W2DKT → W2L7_6: Katz-Tao output contract."
+        },
+        {
+          "from": "XFO",
+          "to": "W2L7_6",
+          "kind": "core",
+          "note": "XFO → W2L7_6: WZ2 Lemma 7.7: content-to-net black box."
+        },
+        {
+          "from": "W2DUnif",
+          "to": "W2L7_9",
+          "kind": "api",
+          "note": "W2DUnif → W2L7_9: Uniform output convention."
+        },
+        {
+          "from": "XOSuniform",
+          "to": "W2L7_9",
+          "kind": "core",
+          "note": "XOSuniform → W2L7_9: WZ2 [11, Lemma 2.15]."
+        },
+        {
+          "from": "W2DUnif",
+          "to": "W2L7_10",
+          "kind": "core",
+          "note": "W2DUnif → W2L7_10: WZ2 Lemma 7.10 requires a uniform set."
+        },
+        {
+          "from": "XSWdecomp",
+          "to": "W2L7_10",
+          "kind": "core",
+          "note": "XSWdecomp → W2L7_10: Quoted scale-entropy decomposition."
+        },
+        {
+          "from": "XSWmerge",
+          "to": "W2L7_10",
+          "kind": "core",
+          "note": "XSWmerge → W2L7_10: Merge inversions before selecting the final Frostman scale."
+        },
+        {
+          "from": "W2DFrost",
+          "to": "W2L7_10",
+          "kind": "api",
+          "note": "W2DFrost → W2L7_10: Normalized Frostman conclusion at mesh delta/q."
+        },
+        {
+          "from": "W2DKT",
+          "to": "W2L7_11",
+          "kind": "core",
+          "note": "W2DKT → W2L7_11: The absolute local ball count survives separated replication."
+        },
+        {
+          "from": "W2L7_9",
+          "to": "W2ImageUniform",
+          "kind": "core",
+          "note": "W2L7_9 → W2ImageUniform: Uniformize the target set after incidence-level pigeonholing."
+        },
+        {
+          "from": "W2DFrost",
+          "to": "W2Slice",
+          "kind": "core",
+          "note": "W2DFrost → W2Slice: At least delta^(-2+loss) line-parameter cells."
+        },
+        {
+          "from": "W2ImageUniform",
+          "to": "W2Slice",
+          "kind": "assembly",
+          "note": "W2ImageUniform → W2Slice: Selected projected-incidence shadings are the slice input."
+        },
+        {
+          "from": "W2Slice",
+          "to": "W2JetCount",
+          "kind": "assembly",
+          "note": "W2Slice → W2JetCount: Uniform rich triple set supplied to the zoom/extraction construction."
+        },
+        {
+          "from": "W2L7_10",
+          "to": "W2JetCount",
+          "kind": "core",
+          "note": "W2L7_10 → W2JetCount: A parameter cube with Frostman rescaling."
+        },
+        {
+          "from": "W2L7_6",
+          "to": "W2JetCount",
+          "kind": "core",
+          "note": "W2L7_6 → W2JetCount: Extract near-saturated Katz-Tao triples."
+        },
+        {
+          "from": "W2L7_11",
+          "to": "W2JetCount",
+          "kind": "core",
+          "note": "W2L7_11 → W2JetCount: Replicate while retaining the saturation deficit."
+        },
+        {
+          "from": "L7_3",
+          "to": "W2JetCount",
+          "kind": "core",
+          "note": "L7_3 → W2JetCount: Parameter/jet bi-Lipschitz comparison and cinematic geometry."
+        },
+        {
+          "from": "W2JetCount",
+          "to": "W2AreaCompare",
+          "kind": "assembly",
+          "note": "W2JetCount → W2AreaCompare: The separated cinematic set and retained projected mass."
+        },
+        {
+          "from": "T7_2",
+          "to": "W2AreaCompare",
+          "kind": "core",
+          "note": "T7_2 → W2AreaCompare: Cinematic L3/2 maximal estimate with a separately reserved exponent."
+        },
+        {
+          "from": "Iparams",
+          "to": "W2AreaCompare",
+          "kind": "api",
+          "note": "Iparams → W2AreaCompare: Convert the delta-loss to a mesh-ratio loss."
+        },
+        {
+          "from": "W2AreaCompare",
+          "to": "W2L7_12",
+          "kind": "core",
+          "note": "Iparams | Quantifier API | Small-parameter and finite-iteration contracts"
+        }
+      ],
+      "title": "Parameter extraction and cinematic comparison",
+      "description": "Frostman in R4 is converted to an absolute one-dimensional count before applying the external maximal theorem."
+    },
+    {
+      "id": "bootstrap",
+      "nodes": [
+        "P8_5",
+        "L8_8",
+        "L8_4",
+        "C8_7",
+        "L8_1",
+        "T8_2",
+        "P8_6p",
+        "L8_3",
+        "P8_6",
+        "DFrost",
+        "Dsep",
+        "Iparams",
+        "Dhyp",
+        "DthinD",
+        "Dthin",
+        "XOSW"
+      ],
+      "edges": [
+        {
+          "from": "Dthin",
+          "to": "DthinD",
+          "kind": "api",
+          "note": "Dthin → DthinD: WZ1: Definition 8.5' is the grid counterpart."
+        },
+        {
+          "from": "Dhyp",
+          "to": "L8_1",
+          "kind": "core",
+          "note": "Dhyp → L8_1: WZ1: Prune all coordinate fibres, p. 53."
+        },
+        {
+          "from": "L8_1",
+          "to": "T8_2",
+          "kind": "core",
+          "note": "L8_1 → T8_2: WZ1: Uniform dense refinement at start of proof, p. 54."
+        },
+        {
+          "from": "DFrost",
+          "to": "T8_2",
+          "kind": "core",
+          "note": "DFrost → T8_2: WZ1: Energy estimates for normalized measures, pp. 54-55."
+        },
+        {
+          "from": "DthinD",
+          "to": "L8_3",
+          "kind": "core",
+          "note": "DthinD → L8_3: WZ1: Target grid good-pair set, pp. 55-56."
+        },
+        {
+          "from": "T8_2",
+          "to": "L8_4",
+          "kind": "core",
+          "note": "T8_2 → L8_4: WZ1: Kaufman projection estimate applied, p. 57."
+        },
+        {
+          "from": "DthinD",
+          "to": "L8_4",
+          "kind": "core",
+          "note": "DthinD → L8_4: WZ1: Construct many radial directions, p. 56."
+        },
+        {
+          "from": "Dsep",
+          "to": "L8_4",
+          "kind": "core",
+          "note": "Dsep → L8_4: WZ1: Standard separation gives |b1-b2|>=1/2."
+        },
+        {
+          "from": "XOSW",
+          "to": "P8_6",
+          "kind": "core",
+          "note": "XOSW → P8_6: WZ1: Imported specialized bootstrap, pp. 57-58."
+        },
+        {
+          "from": "Dthin",
+          "to": "P8_6",
+          "kind": "core",
+          "note": "Dthin → P8_6: WZ1: Both ordered measure pairs must be thin."
+        },
+        {
+          "from": "P8_6",
+          "to": "P8_6p",
+          "kind": "core",
+          "note": "P8_6 → P8_6p: WZ1: Normalize grid volumes to probability measures, p. 58."
+        },
+        {
+          "from": "L8_3",
+          "to": "P8_6p",
+          "kind": "core",
+          "note": "L8_3 → P8_6p: WZ1: Re-discretize after the measure bootstrap, p. 58."
+        },
+        {
+          "from": "P8_6p",
+          "to": "C8_7",
+          "kind": "core",
+          "note": "P8_6p → C8_7: WZ1: Repeated finite bootstrap, p. 58."
+        },
+        {
+          "from": "DFrost",
+          "to": "L8_8",
+          "kind": "core",
+          "note": "DFrost → L8_8: WZ1: Initial 1/4-thin-tube seed proof, pp. 59-60."
+        },
+        {
+          "from": "L8_8",
+          "to": "P8_5",
+          "kind": "core",
+          "note": "L8_8 → P8_5: WZ1: Produce the fixed-exponent seeds, p. 61."
+        },
+        {
+          "from": "C8_7",
+          "to": "P8_5",
+          "kind": "core",
+          "note": "C8_7 → P8_5: WZ1: Improve them to exponent 1, p. 61."
+        },
+        {
+          "from": "L8_4",
+          "to": "P8_5",
+          "kind": "core",
+          "note": "L8_4 → P8_5: WZ1: Conclude large dot-product image, p. 61."
+        },
+        {
+          "from": "Iparams",
+          "to": "C8_7",
+          "kind": "api",
+          "note": "XOSW | External [35, Lemma 2.9] | Radial thin-tube bootstrap"
+        }
+      ],
+      "title": "WZ1 radial bootstrap and dot products",
+      "description": "This internal WZ1 branch feeds C2 regularity, not any Hausdorff-dimension deduction."
+    },
+    {
+      "id": "reductions",
+      "nodes": [
+        "T5_2",
+        "L8_10",
+        "P8_9",
+        "T5_2p",
+        "L8_11",
+        "L8_13",
+        "P8_5",
+        "L8_1",
+        "T8_2",
+        "L8_12",
+        "Ientropy",
+        "Dsep",
+        "DAD",
+        "Iaffine",
+        "Dhyp",
+        "DFrost"
+      ],
+      "edges": [
+        {
+          "from": "Ientropy",
+          "to": "DAD",
+          "kind": "api",
+          "note": "Ientropy → DAD: WZ1: Definition 4.2, p. 18."
+        },
+        {
+          "from": "Dhyp",
+          "to": "L8_1",
+          "kind": "core",
+          "note": "Dhyp → L8_1: WZ1: Prune all coordinate fibres, p. 53."
+        },
+        {
+          "from": "L8_1",
+          "to": "T8_2",
+          "kind": "core",
+          "note": "L8_1 → T8_2: WZ1: Uniform dense refinement at start of proof, p. 54."
+        },
+        {
+          "from": "DFrost",
+          "to": "T8_2",
+          "kind": "core",
+          "note": "DFrost → T8_2: WZ1: Energy estimates for normalized measures, pp. 54-55."
+        },
+        {
+          "from": "DFrost",
+          "to": "L8_11",
+          "kind": "core",
+          "note": "DFrost → L8_11: WZ1: Input normalized ball bound, p. 62."
+        },
+        {
+          "from": "DFrost",
+          "to": "L8_12",
+          "kind": "core",
+          "note": "DFrost → L8_12: WZ1: Input normalized ball bound, pp. 62-63."
+        },
+        {
+          "from": "L8_11",
+          "to": "L8_13",
+          "kind": "core",
+          "note": "L8_11 → L8_13: WZ1: Restore rescaled F, p. 65."
+        },
+        {
+          "from": "L8_12",
+          "to": "L8_13",
+          "kind": "core",
+          "note": "L8_12 → L8_13: WZ1: Coarsen the rescaled F, p. 65."
+        },
+        {
+          "from": "T8_2",
+          "to": "L8_13",
+          "kind": "core",
+          "note": "T8_2 → L8_13: WZ1: Apply Kaufman to F and radial directions, p. 65."
+        },
+        {
+          "from": "Dsep",
+          "to": "L8_13",
+          "kind": "core",
+          "note": "Dsep → L8_13: WZ1: Separated uniform setup, p. 63."
+        },
+        {
+          "from": "L8_10",
+          "to": "P8_9",
+          "kind": "core",
+          "note": "L8_10 → P8_9: WZ1: Two-ends localization for each G set, p. 66."
+        },
+        {
+          "from": "L8_13",
+          "to": "P8_9",
+          "kind": "core",
+          "note": "L8_13 → P8_9: WZ1: Compare widths or obtain expansion, p. 66."
+        },
+        {
+          "from": "P8_5",
+          "to": "P8_9",
+          "kind": "core",
+          "note": "P8_5 → P8_9: WZ1: Expand after the strip reduction, p. 67."
+        },
+        {
+          "from": "P8_9",
+          "to": "T5_2p",
+          "kind": "core",
+          "note": "P8_9 → T5_2p: WZ1: Separated version after localization, pp. 68-69."
+        },
+        {
+          "from": "T5_2p",
+          "to": "T5_2",
+          "kind": "core",
+          "note": "T5_2p → T5_2: WZ1: Frostman generalization implies the AD version, p. 52."
+        },
+        {
+          "from": "DAD",
+          "to": "T5_2",
+          "kind": "core",
+          "note": "DAD → T5_2: WZ1: AD hypotheses and upper counts in the size dichotomy."
+        },
+        {
+          "from": "Ientropy",
+          "to": "L8_10",
+          "kind": "api",
+          "note": "Ientropy → L8_10: WZ1: Strip covering and scale-localized pruning."
+        },
+        {
+          "from": "Iaffine",
+          "to": "L8_11",
+          "kind": "api",
+          "note": "DFrost | WZ1 Definition 8.1 | Normalized discretized Frostman sets"
+        }
+      ],
+      "title": "WZ1 strip reduction to the projection dichotomy",
+      "description": "Expand the WZ1 Theorem 5.2 interface to the same granularity as the reference atlas."
+    }
+  ]
+}
